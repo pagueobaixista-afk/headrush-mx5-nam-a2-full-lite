@@ -155,9 +155,11 @@ Los modelos quedan listos en la memoria antes de que los necesites. En la v8 el 
 
 ### Drop Starcz × Drop Tune de fábrica
 
-El Drop Tune de fábrica retrasa el ataque de la nota ~12 ms. El Drop Starcz suelta el ataque en **~2,5 ms** (medido en la v9.1; en la v10 el Drop se rehízo para las notas graves).
+Mismo riff de bajo, 4 semitonos abajo. Con el Drop Tune de fábrica, la mitad de las notas sale con hasta **12 ms** de retraso. Con el Drop Starcz de la v10, con hasta **~3 ms**. En las notas más lentas la diferencia también es grande: 9 de cada 10 notas salen en 58 ms en la fábrica y en 30 ms en el Drop Starcz.
 
-![Retraso del ataque: drop de fábrica vs Drop Starcz](docs/v91/drop_es.png)
+![Retraso del ataque: drop de fábrica vs Drop Starcz](docs/v10/drop_es.png)
+
+*Fábrica: medido en la MX5. v10: el código del Drop Starcz ejecutado en el PC con el mismo audio. El número antiguo de 2,5 ms era de una versión de prueba, antes de las correcciones contra los chasquidos en las notas graves.*
 
 ### Gate del NAM: por qué −60 dB
 
@@ -195,7 +197,7 @@ El paquete trae el **MX-Edit portátil**, que no necesita instalación. Reconoce
 - [tone-3000/embedded](https://github.com/tone-3000/embedded): motores A2 Lite/Full (MIT).
 - [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): implementación de referencia del NAM (MIT).
 - [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): convolución usada en el IR largo (MIT).
-- MX5 Bridge 0.7 y MX-Edit, de TicT4x: acceso a la MX5 por USB y editor en el PC (MIT).
+- MX5 Bridge 0.7 y MX-Edit, de [TicT4x](https://github.com/TicT4x/MX-Edit): acceso a la MX5 por USB y editor en el PC (MIT).
 - En las primeras versiones: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3), que juntó NAM y Bridge en una sola imagen, y [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3), que mostró cómo cambiar las imágenes de los pedales en la pantalla.
 
 El código de la v10 está en este repositorio: `motor/` (motor y pedales; `motor/v10` tiene el código completo del hook), `firmware/v92/` (pantallas y armado del firmware) e `instalador/` (instalador y generación del paquete).

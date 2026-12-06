@@ -155,9 +155,11 @@ Os modelos ficam prontos na memória antes de você precisar deles. Na v8 o som 
 
 ### Drop Starcz × Drop Tune de fábrica
 
-O Drop Tune de fábrica atrasa o ataque da nota em ~12 ms. O Drop Starcz solta o ataque em **~2,5 ms** (medido na v9.1; na v10 o Drop foi refeito para as notas graves).
+Mesmo riff de baixo, 4 semitons abaixo. No Drop Tune de fábrica, metade das notas sai com até **12 ms** de atraso. No Drop Starcz da v10, com até **~3 ms**. Nas notas mais lentas a diferença também é grande: 9 de cada 10 notas saem em até 58 ms na fábrica e em até 30 ms no Drop Starcz.
 
-![Atraso do ataque: drop de fábrica vs Drop Starcz](docs/v91/drop_pt.png)
+![Atraso do ataque: drop de fábrica vs Drop Starcz](docs/v10/drop_pt.png)
+
+*Fábrica: medido na MX5. v10: o código do Drop Starcz rodado no PC com o mesmo áudio. O número antigo de 2,5 ms era de uma versão de teste, antes das correções contra pipocadas nas notas graves.*
 
 ### Gate do NAM: por que −60 dB
 
@@ -195,7 +197,7 @@ O pacote traz o **MX-Edit portátil**, que não precisa instalar. Ele reconhece 
 - [tone-3000/embedded](https://github.com/tone-3000/embedded): motores A2 Lite/Full (MIT).
 - [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): implementação de referência do NAM (MIT).
 - [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): convolução usada no IR longo (MIT).
-- MX5 Bridge 0.7 e MX-Edit, de TicT4x: acesso à MX5 pelo USB e editor no PC (MIT).
+- MX5 Bridge 0.7 e MX-Edit, de [TicT4x](https://github.com/TicT4x/MX-Edit): acesso à MX5 pelo USB e editor no PC (MIT).
 - Nas primeiras versões: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3), que juntou NAM e Bridge numa imagem só, e [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3), que mostrou como trocar as imagens dos pedais na tela.
 
 O código da v10 está neste repositório: `motor/` (motor e pedais; `motor/v10` tem o código completo do hook), `firmware/v92/` (telas e montagem do firmware) e `instalador/` (instalador e geração do pacote).

@@ -155,9 +155,11 @@ The models are ready in memory before you need them. On v8 the sound dropped out
 
 ### Drop Starcz × stock Drop Tune
 
-The stock Drop Tune delays the note attack by ~12 ms. Drop Starcz releases the attack in **~2.5 ms** (measured on v9.1; on v10 the Drop was redone for low notes).
+Same bass riff, 4 semitones down. With the stock Drop Tune, half of the notes come out with up to **12 ms** of delay. With Drop Starcz on v10, up to **~3 ms**. On the slowest notes the gap is big too: 9 out of 10 notes come out within 58 ms on stock and within 30 ms on Drop Starcz.
 
-![Attack delay: stock drop vs Drop Starcz](docs/v91/drop_en.png)
+![Attack delay: stock drop vs Drop Starcz](docs/v10/drop_en.png)
+
+*Stock: measured on the MX5. v10: the Drop Starcz code run on a PC with the same audio. The old 2.5 ms figure came from a test version, before the fixes against popping on low notes.*
 
 ### NAM gate: why −60 dB
 
@@ -195,7 +197,7 @@ The package brings the **portable MX-Edit**, which needs no installation. It rec
 - [tone-3000/embedded](https://github.com/tone-3000/embedded): A2 Lite/Full engines (MIT).
 - [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): NAM reference implementation (MIT).
 - [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): convolution used in the long IR (MIT).
-- MX5 Bridge 0.7 and MX-Edit, by TicT4x: access to the MX5 over USB and PC editor (MIT).
+- MX5 Bridge 0.7 and MX-Edit, by [TicT4x](https://github.com/TicT4x/MX-Edit): access to the MX5 over USB and PC editor (MIT).
 - In the first versions: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3), which put NAM and Bridge into a single image, and [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3), which showed how to swap the pedal images on the screen.
 
 The v10 code is in this repository: `motor/` (engine and pedals; `motor/v10` has the full hook code), `firmware/v92/` (screens and firmware assembly) and `instalador/` (installer and package generation).
