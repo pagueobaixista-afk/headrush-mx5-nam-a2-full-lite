@@ -1,7 +1,9 @@
 {
- "formato": 1,
- "descricao": "MX5 NAM A2 v9.1 sobre o firmware oficial HeadRush MX5 2.7",
+ "formato": 2,
+ "versao": "v10",
+ "descricao": "MX5 VENENO v10 sobre o firmware oficial HeadRush MX5 2.7",
  "firmware_oficial_sha1": "82b5639ceaba94d3c07b8880694d5de2e21b9f43",
+ "v10_update_img_sha1": "cde9d0985c40040642173263b81c8c8b33ce7aed",
  "arquivos": [
   {
    "caminho": "/usr/Evil/Assignments/f_midi_Assignments.qml",
@@ -17,7 +19,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "1aed1c0d2f654c24c14676f095045b651c185f4e",
+   "sha1": "a5bdedf372d8e8a98d99bf3fe8989db0737b8661",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Assignments/f_midi_Device.qml"
   },
@@ -26,12 +28,154 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "c00c646dd4e46913e8d79c67ebc081296a00190c",
+   "sha1": "0de45bd80f9c8911558e881dba4eb46359431a87",
    "tipo": "binario",
    "base_sha1": "b0f459e02f04e376e80acd209526f8e763ea6148",
-   "sha1_sem_arte": "f169be42b2f12386a0a0807745b6e2147478d1d2",
-   "fonte": "evil_core.bin",
-   "arte": "arte_starcz.bin"
+   "fonte": "evil_v10.bin"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/BddiV2.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "dac88365836dd10264d56a5dbab2243d12f1e21e",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/BddiV2.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.html",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "96ec99a32c58bb329382c8b79e7c0da895dcbdb4",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.html"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.txt",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "720700088deed8f8ba02fd6427b5de6960029452",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.txt"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.html",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "af05adbe18f6dc8f580c4b79fb159bacb232c3f5",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.html"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.txt",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "9070715d3fff4a09201b590e4f8b00e5f9fbd3e2",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.txt"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnBDist.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "7e1c74019b09632d4efe7082d656c11f069b284c",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnBDist.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnBigMuff.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "de5ea8694611c2549048fa8e4301174896bf564a",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnBigMuff.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnDrop.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "95e748e668a0eb199eee4f0a4713db670dc975ca",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnDrop.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnNam.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "1dcae8298fd39bd7c94b4acaac7a361242497ea6",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnNam.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnPanel.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "14d40688b77393cce7b64d096ec680ccdcb7b895",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnPanel.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnStarcz.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "e5f404085317bc063d783e448d78492e85a6b390",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnStarcz.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnSynth.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "c2014a47807af4718607aa0d710a80c4bcdc9738",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnSynth.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/b7000vx_presets.sql",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "dfc83b5d4f4c342b791c7a4a542be13b6ef950a4",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/b7000vx_presets.sql"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/bddi_cores.js",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "4136078110fbbc541dbc75a26595e7ff03643264",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/bddi_cores.js"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/bddi_presets.sql",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "eb7fee511c9aa58e9484bc7e12b953d1bfa18a84",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/bddi_presets.sql"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/bddi_v3c_presets.sql",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "03c1c27ff1e583f38210df0d760e11b84dd8f60c",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/bddi_v3c_presets.sql"
   },
   {
    "caminho": "/usr/Evil/Scripts/evil",
@@ -78,6 +222,15 @@
    ]
   },
   {
+   "caminho": "/usr/Evil/Scripts/gate60.sql",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "0bea8e47e6beca980f5761fc8defeae6c85d44fa",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/gate60.sql"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/mount_usb_img",
    "modo": 33261,
    "uid": 0,
@@ -96,6 +249,69 @@
      "# NAM: ao remontar o drive (partida e saida da transferencia USB) numera modelos e sincroniza presets\n[ -x /usr/Evil/Scripts/nam-sync.sh ] && /usr/Evil/Scripts/nam-sync.sh transfer >>/tmp/nam_sync.log 2>&1 </dev/null\n"
     ]
    ]
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-aplica",
+   "modo": 33261,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "94a4d5322789f3305c821775e70a7ff6b8889b70",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-aplica"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-es.patch",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "1844e2b4bc82b6ec84b1eded06c9881478ea49ca",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-es.patch"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-es.sha1",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "16d71e0aacc842401056d24a39a93a0b5f3247cf",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-es.sha1"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-fr.patch",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "ffca1b420f52b9021f9a3ac642ae5e3ae13f1596",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-fr.patch"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-fr.sha1",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "47180e056e97b1550e62b3f75983bccf669e5156",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-fr.sha1"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-pt.patch",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "8a977d73910b43b88af5e12c5214d763629502a2",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-pt.patch"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/mx5-lang-pt.sha1",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "c905e2510d1aaaf5869a7ce24a364b14a1da41f8",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/mx5-lang-pt.sha1"
   },
   {
    "caminho": "/usr/Evil/Scripts/mx5bridge-db.sh",
@@ -147,7 +363,7 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "3f3a90db499114dceac143fca35d74c15be678e2",
+   "sha1": "de9e4fe86d3f760b6a73a0ceee42fd5d4e8ce905",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/nam-sync.sh"
   },
@@ -224,7 +440,7 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "01878675b97e3dd0b06a0d83efc4d43caa3b8d88",
+   "sha1": "dd5602f1fddc86afe3a3f67d2082d04a0a14fde6",
    "tipo": "edicao",
    "base_sha1": "5eb2a46f31614b0bc2cf358551575618e4b941ef",
    "base_modo": 33261,
@@ -239,15 +455,7 @@
     ],
     [
      "=",
-     39
-    ],
-    [
-     "+",
-     "    ### MX5 Bridge: USB-MIDI-Funktion (nicht kritisch) ###\n    { ( mkdir -p functions/midi.mx5bridge &&\n        echo 1 >functions/midi.mx5bridge/in_ports &&\n        echo 1 >functions/midi.mx5bridge/out_ports &&\n        ln -s functions/midi.mx5bridge configs/c.1 ) ||\n      logger -t mx5bridge \"USB-MIDI-Funktion konnte nicht angelegt werden\"; true; } &&\n"
-    ],
-    [
-     "=",
-     3
+     42
     ]
    ]
   },
@@ -288,11 +496,20 @@
    ]
   },
   {
+   "caminho": "/usr/Evil/Scripts/vnnomes.js",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "eab6fdcfff4bcbb4c61969abe46e37efa12b42bd",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/vnnomes.js"
+  },
+  {
    "caminho": "/usr/Evil/libnam_hook.so",
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "b63a9932748c571038b913395a8f8d1853dfb21f",
+   "sha1": "64438cf524f875738061f994d0564afd4a4014f5",
    "tipo": "novo",
    "fonte": "files/usr/Evil/libnam_hook.so"
   },
@@ -304,6 +521,15 @@
    "sha1": "b8a5f008c48dc4183b19cc3a061b76541ee2443e",
    "tipo": "novo",
    "fonte": "files/usr/Evil/libnam_preload.so"
+  },
+  {
+   "caminho": "/usr/Evil/mx5mod.json",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "e692e39d8a1d5e2b625a46b17f768adea4b61e5a",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/mx5mod.json"
   }
  ]
 }

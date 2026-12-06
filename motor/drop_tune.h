@@ -1,3 +1,6 @@
+// MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+// Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+// Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 // Drop Tune para baixo (monofonico/acordes simples), dominio do tempo, sincrono ao periodo.
 // Ideia: tocar a entrada mais devagar (reamostragem pura = timbre de corda afrouxada) e, para nao
 // acumular atraso, pular exatamente um periodo da nota quando o atraso passa de um periodo.
@@ -39,7 +42,7 @@ public:
   int margin = 16;     // atraso minimo
   int W = 576;         // janela de comparacao (12 ms) sobre o sinal filtrado em graves
   int Lmin = 110;      // 436 Hz
-  int Dmax = 2400;     // 50 ms: atraso maximo antes de forcar uma emenda
+  int Dmax = 2880;     // [mx5-v92 Falcao] 60 ms: folga de periodo inteiro ate Drop F0 (21,8 Hz = 2199 smp) sem emenda forcada
   float thr = 0.80f;
   float thr_lo = 0.85f;
   float match_lp = 0.145f;
@@ -48,17 +51,23 @@ public:
   float align_min = 0.5f;   // abaixo disso o salto por estalo de agudos vai direto para a entrada
   float hf_energy = 3.0f;   // energia rapida dos agudos 5x a lenta (7 dB)
   float hf_ratio = 2.5f;    // ou estalo de palhetada: agudos (>1,5 kHz) 8 dB acima do pico recente de agudos
-  int pk_hold = 2160;       // pico recente fica retido 45 ms (cobre um periodo de 27 Hz)
+  int pk_hold = 2400;       // [mx5-v92 Falcao] 50 ms: cobre periodo completo de 20-23 Hz (Drop F/F# em 34")
   int onset_hold = 1920; // 40 ms
-  // PUNCH: em cada palhetada soma o estalo original (agudos > 1,5 kHz, sem deslocar e sem atraso) por ~10 ms.
-  // O drop toca tudo 26% mais devagar, inclusive o estalo; isto devolve o ataque seco. 0 = desligado, 1 = estalo natural.
+  // PUNCH: em cada palhetada soma o estalo original (agudos > 1,1 kHz via HPF dedicado, sem deslocar e sem atraso) por ~6 ms.
+  // O drop toca tudo 26% mais devagar, inclusive o estalo; isto devolve o ataque seco sem alterar o detector de onset. 0 = desligado, 1 = estalo natural.
   float punch = 0.f;
   // TIMBRE: o drop desloca tambem o "corpo" do som (medido: +3 dB em 80 Hz, -3 a -5 dB em 500-1250 Hz contra o seco).
   // Esta correcao devolve os medios e segura o subgrave. 0 = sem correcao, 1 = corpo do som seco, 2 = dobro.
-  void set_tone(float k)
+  // [mx5-v92] o botao so marca o alvo; o valor anda ate ele aos poucos dentro do process() (no maximo 0,04 por
+  // bloco de 1 ms = 0..2 em ~50 ms). Antes: coeficientes trocados de uma vez a cada passo do botao e a EQ desligada
+  // em k = 0 (ao religar, os filtros voltavam com estado velho) -> ruido ao girar o TIMBRE.
+  void set_tone(float k) { tone_t = k; }
+  void step_tone()
   {
-    if (k == tone_k) return;
-    tone_k = k;
+    if (tone_t == tone_k) return;
+    const float d = tone_t - tone_k;
+    tone_k = std::fabs(d) <= 0.04f ? tone_t : tone_k + (d > 0.f ? 0.04f : -0.04f);
+    const float k = tone_k;
     eq[0].shelf(120.f, -2.0f * k, false);
     eq[1].peak(650.f, 0.6f, 3.2f * k);
     eq[2].shelf(2500.f, 0.5f * k, true);
@@ -69,12 +78,22 @@ public:
   void reset()
   {
     std::memset(x, 0, sizeof x); std::memset(lp, 0, sizeof lp);
-    w = kBuf; rp = w - margin; xf_n = 0; lp1 = lp2 = 0; sub = 0; lo1 = lo2 = sublo = 0; std::memset(lo, 0, sizeof lo); envf = envs = 0; hold = 0; pk = 0; pk_t = 0; pk_lag1 = pk_lag2 = 0; h1 = h2 = hx1 = hx2 = 0; hpk = hpk_lag1 = hpk_lag2 = 0; hpk_t = 0; ck = ck_t = 0; ref = 0; ef = es = 0; efm = efm_lag1 = efm_lag2 = 0; efm_t = 0; since_sig = 0; sp1 = sp2 = hold_len = pk_hold; nl = 0; valley_armed = false; since_on = 0; since_strong = 0; vs1 = vs2 = vs3 = valley_wait = 1920;
+    w = kBuf; rp = w - margin; xf_n = 0; lp1 = lp2 = 0; sub = 0; lo1 = lo2 = sublo = 0; std::memset(lo, 0, sizeof lo); envf = envs = 0; hold = 0; pk = 0; pk_t = 0; pk_lag1 = pk_lag2 = 0; h1 = h2 = hx1 = hx2 = 0; ph1 = ph2 = phx1 = phx2 = 0; hpk = hpk_lag1 = hpk_lag2 = 0; hpk_t = 0; ck = ck_t = 0; ref = 0; ef = es = 0; efm = efm_lag1 = efm_lag2 = 0; efm_t = 0; since_sig = 0; sp1 = sp2 = hold_len = pk_hold; nl = 0; valley_armed = false; since_on = 0; since_strong = 0; vs1 = vs2 = vs3 = valley_wait = 1920;
     lag_next = Lmin; c_prev = c_prev2 = -1; best_c = -1; best_L = 0; top_c = -1; top_L = 0;
+    pend_on = pend_amp = false;
   }
 
   void process(const float* in, float* out, int n)
   {
+    step_tone();
+    // em k = 0 os filtros valem 1; so deixam de rodar depois que o estado deles esvaziou (sem degrau nem denormais)
+    if (tone_k != 0.f) eq_on = true;
+    else if (eq_on)
+    {
+      float m = 0.f;
+      for (auto& q : eq) m = std::max(m, std::max(std::fabs(q.z1), std::fabs(q.z2)));
+      if (m < 1e-6f) { eq_on = false; for (auto& q : eq) q.z1 = q.z2 = 0.f; }
+    }
     for (int i = 0; i < n; ++i)
     {
       const float s = in[i];
@@ -85,9 +104,8 @@ public:
       lp1 += match_lp * (s - lp1); lp2 += match_lp * (lp1 - lp2);
       sub += 0.0052f * (lp2 - sub);
       lp[w & kMask] = lp2 - sub;
-      // segunda opiniao so nos graves (40-300 Hz): num acorde, o periodo de uma das notas casa bem na faixa larga
-      // mas mal aqui; so vale a emenda que casa nas duas
-      lo1 += 0.0385f * (s - lo1); lo2 += 0.0385f * (lo1 - lo2); sublo += 0.0052f * (lo2 - sublo);
+      // segunda opiniao so nos graves (23-300 Hz): sublo em ~23 Hz (0.0030) preserva fundamentais B0/G0/F0 na verificacao e refino fino
+      lo1 += 0.0385f * (s - lo1); lo2 += 0.0385f * (lo1 - lo2); sublo += 0.0030f * (lo2 - sublo);
       lo[w & kMask] = lo2 - sublo;
       ++w;
       // envelopes para detectar ataque
@@ -95,10 +113,12 @@ public:
       envf = a > envf ? a : envf * 0.9931f; // ~3 ms (so para detectar silencio)
       // compara com o pico de 2-4 ms atras (o pico atual sobe junto com o proprio ataque)
       if ((w & 95) == 0) { pk_lag2 = pk_lag1; pk_lag1 = pk; }
-      // agudos (2 passa-altas de 1 polo em 1,5 kHz): a palhetada numa corda que ja esta soando quase nao
-      // muda o volume, mas da um estalo nos agudos
+      // agudos (2 passa-altas de 1 polo em 1,5 kHz) para deteccao de ataque/palhetada
       const float h1n = 0.822f * (h1 + s - hx1); hx1 = s; h1 = h1n;
       const float h2n = 0.822f * (h2 + h1n - hx2); hx2 = h1n; h2 = h2n;
+      // HPF dedicado do PUNCH (~1,1 kHz, 2 polos) para devolver o "tapa" da corda sem afetar o detector de onset
+      const float ph1n = 0.874f * (ph1 + s - phx1); phx1 = s; ph1 = ph1n;
+      const float ph2n = 0.874f * (ph2 + ph1n - phx2); phx2 = ph1n; ph2 = ph2n;
       const float ah = std::fabs(h2n);
       if ((w & 95) == 0) { hpk_lag2 = hpk_lag1; hpk_lag1 = hpk; }
       // os pisos acompanham o nivel de quem toca (pico dos ultimos segundos), para valer com sinal fraco ou forte
@@ -143,29 +163,35 @@ public:
       { // pulso forte da nota: mede o intervalo entre pulsos; "vale" = ficar 1,3x o maior intervalo recente sem pulso
         if (since_strong > 144)
         {
-          vs3 = vs2; vs2 = vs1; vs1 = since_strong < 2400 ? since_strong : 2400;
+          vs3 = vs2; vs2 = vs1; vs1 = since_strong < 2800 ? since_strong : 2800;
           const int mx = vs1 > vs2 ? (vs1 > vs3 ? vs1 : vs3) : (vs2 > vs3 ? vs2 : vs3);
           valley_wait = static_cast<int>(1.6f * mx);
           if (valley_wait < 384) valley_wait = 384;
-          if (valley_wait > 3800) valley_wait = 3800;
+          if (valley_wait > 4400) valley_wait = 4400;
         }
         since_strong = 0;
         valley_armed = true;
       }
 
       double d = static_cast<double>(w) - rp;
+      if (xf_n > 0 && onset)
+      { // [mx5-v10 drop] ataque no meio de uma emenda: antes se perdia (e o leitor seguia longe da entrada)
+        pend_on = true; pend_amp = pend_amp || amp_on; hold = onset_hold; ck_t = 1.f; since_on = 0;
+      }
       if (xf_n == 0)
       {
-        if (onset)
+        if (onset || pend_on)
         { // ataque: leitor volta para junto da entrada
-          hold = onset_hold; ++st.onsets; ck_t = 1.f; since_on = 0;
+          const bool amp_now = amp_on || pend_amp;
+          if (!pend_on) { hold = onset_hold; ck_t = 1.f; since_on = 0; }
+          pend_on = pend_amp = false; ++st.onsets;
           if (d > pre + 48)
           {
             // Ataque so pelos agudos (sem subida de volume) pode ser alarme falso no meio da nota: pular fora de
             // fase da um estalo ("pipoca"). Procura, entre o leitor e a entrada, o ponto onde a onda continua igual;
             // se achar, pula para ele (emenda limpa); se nao achar, a nota mudou mesmo: vai direto para a entrada.
             float cq = 0;
-            int back = amp_on ? -1 : continues_at(static_cast<int64_t>(rp), w - pre, &cq);
+            int back = amp_now ? -1 : continues_at(static_cast<int64_t>(rp), w - pre, &cq);
             if (back >= 0) { start_xfade(static_cast<double>(w - pre - back), cq >= 0.85f ? 96 : 192); ++st.aligned; }
             else start_xfade(static_cast<double>(w) - pre, 72);
           }
@@ -200,9 +226,9 @@ public:
         if (++xf_i >= xf_n) { rp = rp2; xf_n = 0; }
       }
       ck += (ck_t - ck) * 0.12f;  // sobe em ~0,3 ms
-      ck_t *= 0.9979f;            // cai com ~10 ms
-      y += punch * ck * h2n;
-      if (tone_k != 0.f) y = eq[2].run(eq[1].run(eq[0].run(y)));
+      ck_t *= 0.9965f;            // cai com ~6 ms (janela curta de ataque)
+      y += punch * ck * ph2n;
+      if (eq_on) y = eq[2].run(eq[1].run(eq[0].run(y)));
       out[i] = y;
     }
   }
@@ -214,10 +240,11 @@ private:
   const Tab* tab;
   int64_t w; double rp, rp2, ratio; int xf_n, xf_i;
   float lo[kBuf]; float lo1, lo2, sublo;
-  float sub; float lp1, lp2, envf, envs, pk, pk_lag1, pk_lag2, h1, h2, hx1, hx2, hpk, hpk_lag1, hpk_lag2, ck, ck_t, ref, ef, es, efm, efm_lag1, efm_lag2; int efm_t; int hold, pk_t, hpk_t, since_sig, sp1, sp2, hold_len;
+  float sub; float lp1, lp2, envf, envs, pk, pk_lag1, pk_lag2, h1, h2, hx1, hx2, ph1, ph2, phx1, phx2, hpk, hpk_lag1, hpk_lag2, ck, ck_t, ref, ef, es, efm, efm_lag1, efm_lag2; int efm_t; int hold, pk_t, hpk_t, since_sig, sp1, sp2, hold_len;
   float nl; bool valley_armed; int since_on; int since_strong, vs1, vs2, vs3, valley_wait;
-  Bq eq[3]; float tone_k = 0.f;
+  Bq eq[3]; float tone_k = 0.f, tone_t = 0.f; bool eq_on = false;
   int lag_next; float c_prev, c_prev2, best_c; int best_L; float top_c; int top_L;
+  bool pend_on = false, pend_amp = false; // [mx5-v10 drop] ataque que chegou durante uma emenda: tratado assim que ela termina
 
   static const Tab* table()
   {
@@ -297,12 +324,24 @@ private:
     }
     return ab / std::sqrt(aa * bb);
   }
+  bool lo_ok(int64_t r, int L, float limiar) const
+  {
+    float ab = 0, aa = 1e-12f, bb = 1e-12f, ee = 1e-12f;
+    const int Wl = std::min(std::max(W, 2 * L), 2880);
+    for (int k = 4; k <= Wl; k += 4)
+    {
+      const float a = lo[(r - k) & kMask], b = lo[(r + L - k) & kMask], p = lp[(r - k) & kMask];
+      ab += a * b; aa += a * a; bb += b * b; ee += p * p;
+    }
+    if (limiar < thr_lo && aa < 0.25f * ee) return true; // casamento quase perfeito e pouco grave (nota aguda): vale a faixa larga
+    return ab / std::sqrt(aa * bb) >= limiar;
+  }
   void do_splice(int64_t r, int L, float c, bool forced)
   {
     // refino fino em torno de L: primeiro nos graves (alinha a fundamental e as primeiras parciais, que carregam
     // a energia), depois +-1 amostra no sinal completo
     int bestL = L; float bc = -2;
-    const int Wr = std::max(W, L);
+    const int Wr = std::min(std::max(W, L), 1800); // [mx5-v10 drop] multiplo de periodo: janela limitada (custo)
     for (int dl = -6; dl <= 6; ++dl)
     {
       float ab = 0, aa = 1e-9f, bb = 1e-9f;
@@ -343,13 +382,31 @@ private:
         // Nota soando ha mais de 250 ms: sem pressa. Um casamento so "bom" (abaixo de 0,96) pode ser um harmonico;
         // segue procurando ate o periodo de verdade (casa com 0,96-1,00) ou ate o limite de atraso, e ai vale o melhor.
         const bool espera = since_on > 12000 && top_c < 0.96f;
-        if (!sub && !espera && (top_c >= 0.97f || corr(r, top_L, lo) >= thr_lo))
+        // [mx5-v10 drop] conferencia nos graves com janela de 2 periodos candidatos (antes: 12 ms). Em nota muito grave
+        // (A0/B0 do drop A, periodo 32-36 ms) a janela curta cabia numa rampa da onda e um pulo de 1/3 de periodo
+        // "casava" com 0,93-0,98: a nota saia desafinada (quinta/terca acima).
+        if (!sub && !espera && lo_ok(r, top_L, top_c >= 0.97f ? 0.7f : thr_lo))
         { do_splice(r, top_L, top_c, false); return; }
         top_c = -1; // rejeitado pela faixa de graves (acorde): segue procurando
       }
       c_prev2 = c_prev; c_prev = c; lag_next += 2;
     }
     if (d > Dmax && best_L > 0 && (lag_next > Lhi || d > Dmax + 480))
-      do_splice(r, best_L, best_c, best_c < thr);
+    {
+      // [mx5-v10 drop] emenda por atraso maximo. Antes pulava so best_L (as vezes ~110 amostras, porque a busca tinha
+      // acabado de recomecar): o atraso crescia mais que o pulo e disparava (71 -> 190 ms, emenda forcada a cada 10 ms,
+      // nota desafinada/embaralhada e ataques perdidos). Agora:
+      //  - sem periodo (casamento < 0,5: ruido, chiado entre notas) -> volta para junto da entrada, como no silencio;
+      //  - com periodo -> pula o maior multiplo dele que cabe no atraso (fica em fase e o atraso volta para baixo).
+      if (best_c < 0.5f)
+      {
+        start_xfade(static_cast<double>(w) - margin - 32, 480);
+        ++st.splices; ++st.forced; st.last_c = best_c; st.last_L = static_cast<int>(d); st.last_forced = true;
+        restart_search();
+        return;
+      }
+      const int k = std::max(1, (static_cast<int>(d) - margin - 8 - 6) / best_L);
+      do_splice(r, best_L * k, best_c, best_c < thr);
+    }
   }
 };

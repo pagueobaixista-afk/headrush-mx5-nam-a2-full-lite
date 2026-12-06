@@ -1,3 +1,6 @@
+# MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+# Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+# Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 """v8.3: Drop Tune proprio para baixo ("Drop Starcz") no pedal "Drop Tune"; o SEGUNDO Drop Tune do mesmo rig ("Drop Tune 2")
 fica com o original, para comparar. (No MX5 o "... 2" nao e um pedal a parte: e a segunda copia do mesmo pedal no rig,
 entao so da para escolher o "Drop Tune" no menu.)
@@ -41,6 +44,7 @@ std::atomic<uint32_t> g_blocks{0};
 struct Inst
 {
   std::atomic<void*> key{nullptr};
+  uint64_t last_use = 0;
   DropTune ch[2];
   bool was_off = true;
   float gain = 1.f, mix = 1.f;
@@ -73,7 +77,8 @@ int kind_of(void* this_)
   }
   return 0;
 }
-Inst g_inst[6];
+Inst g_inst[6]; // [mx5-v92 Falcao] 6 slots + reciclagem LRU (sem aumentar BSS; trocas infinitas de rig)
+uint64_t g_use_seq = 0;
 
 // Autoteste (diagnostico): com o arquivo /tmp/drop_test_in.f32 (float32 mono 48 kHz) presente, o pedal
 // processa esse sinal no lugar da entrada, grava o resultado em /tmp/drop_test_out.f32 e deixa a
@@ -166,16 +171,34 @@ inline float tone_of(float mix) { return mix * 2.f; }
 
 Inst* inst_for(void* key)
 {
+  const uint64_t now = ++g_use_seq;
   for (auto& i : g_inst)
     if (i.key.load(std::memory_order_relaxed) == key)
+    {
+      i.last_use = now;
       return &i;
+    }
   for (auto& i : g_inst)
   {
     void* e = nullptr;
     if (i.key.compare_exchange_strong(e, key))
+    {
+      i.last_use = now;
+      i.was_off = true;
+      i.kind = -1;
       return &i;
+    }
   }
-  return nullptr;
+  // Pool cheio: recicla o slot menos usado recentemente (LRU, mesmo fio de audio)
+  Inst* victim = &g_inst[0];
+  for (auto& i : g_inst)
+    if (i.last_use < victim->last_use)
+      victim = &i;
+  victim->key.store(key, std::memory_order_relaxed);
+  victim->last_use = now;
+  victim->was_off = true;
+  victim->kind = -1;
+  return victim;
 }
 
 void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, int32_t nf, uint32_t* flags, void* ctx)
@@ -227,7 +250,7 @@ void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, in
       g_test.store(0);
     else
     {
-      for (uint32_t c = 0; c < nch; ++c)
+      for (uint32_t c = 0; c < n2; ++c)
         if (out[c])
         {
           if (c < 2) std::memcpy(out[c], &g_tin[g_tpos], bytes);
@@ -253,7 +276,7 @@ void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, in
         static float tb_in[6][1024], tb_out[6][1024];
         float* ip[6];
         float* op[6];
-        const uint32_t nn = std::min<uint32_t>(nch, 6u);
+        const uint32_t nn = n2;
         for (uint32_t c = 0; c < nn; ++c)
         {
           std::memcpy(tb_in[c], &g_tin[g_tpos], bytes);
@@ -265,7 +288,7 @@ void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, in
         std::memcpy(&g_tnat[g_tpos], tb_out[0], bytes);
       }
       g_tpos += static_cast<size_t>(nf);
-      for (uint32_t c = 0; c < nch; ++c)
+      for (uint32_t c = 0; c < n2; ++c)
         if (out[c])
           std::memset(out[c], 0, bytes);
       return;
@@ -305,9 +328,8 @@ void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, in
   }
   I->gain = gain_t;
   I->mix = mix_t;
-  for (uint32_t c = 2; c < nch; ++c)
-    if (in[c] && out[c] && in[c] != out[c])
-      std::memcpy(out[c], in[c], bytes);
+  // [mx5-v92] canais acima do 2 NAO sao tocados: o Evil pode informar nch = 6 com so 2 ponteiros validos
+  // (travava o app ao trocar de rig: memcpy com ponteiro lixo, achado pelo registrador de travamento em 22/11)
   g_blocks.fetch_add(1, std::memory_order_relaxed);
 }
 

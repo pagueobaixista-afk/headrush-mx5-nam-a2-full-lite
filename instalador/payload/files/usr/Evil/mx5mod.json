@@ -1,0 +1,207 @@
+{
+ "formato": "mx5mod/1",
+ "mod": "MX5 VENENO",
+ "versao": "v10",
+ "autor": "@JOHNSTARCZ (Starcz)",
+ "aviso": {
+  "pt": "Mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo.",
+  "en": "Unofficial community mod by @JOHNSTARCZ (Starcz), 2026. Study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply."
+ },
+ "creditos": [
+  {
+   "nome": "MX5 VENENO / MX5 NAM A2",
+   "autor": "@JOHNSTARCZ (Starcz)",
+   "papel": "mod, motor, pedais Starcz, telas e arte"
+  },
+  {
+   "nome": "headrush-nam-mod",
+   "autor": "lolgab",
+   "licenca": "GPLv3",
+   "url": "https://github.com/lolgab/headrush-nam-mod"
+  },
+  {
+   "nome": "tone-3000/embedded 2.0.0 (A2 Lite/Full)",
+   "autor": "TONE3000",
+   "licenca": "MIT",
+   "url": "https://github.com/tone-3000/embedded"
+  },
+  {
+   "nome": "NeuralAmpModelerCore",
+   "autor": "Steven Atkinson",
+   "licenca": "MIT",
+   "url": "https://github.com/sdatkinson/NeuralAmpModelerCore"
+  },
+  {
+   "nome": "FFTConvolver",
+   "autor": "HiFi-LoFi",
+   "licenca": "MIT",
+   "url": "https://github.com/HiFi-LoFi/FFTConvolver"
+  },
+  {
+   "nome": "MX5 Bridge 0.7 e MX-Edit",
+   "autor": "TicT4x",
+   "licenca": "MIT"
+  },
+  {
+   "nome": "Forge-Patch",
+   "autor": "SiulGalvan",
+   "licenca": "GPLv3",
+   "url": "https://github.com/SiulGalvan/Forge-Patch"
+  },
+  {
+   "nome": "GIGBOARD_NAM_AMP_PNG",
+   "autor": "iosumurillo",
+   "licenca": "GPLv3",
+   "url": "https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG"
+  },
+  {
+   "nome": "Eigen, nlohmann/json, toolchains Bootlin",
+   "papel": "dependencias do NAM"
+  }
+ ],
+ "aparelho": "HeadRush MX5",
+ "base": {
+  "firmware_oficial": "2.7",
+  "bridge": "MX5 Bridge 0.7"
+ },
+ "montado_em": "2026-12-06",
+ "motor": {
+  "arquivo": "/usr/Evil/libnam_hook.so",
+  "conferir_carregado": "libnam_hook em /proc/<pid do Evil>/maps",
+  "desligado_pelo_vigia_se": "/media/az01-internal/Evil/mx5bridge/nam-aus com conteudo"
+ },
+ "pedais": {
+  "8-Bit Crush": {
+   "nome": "NAM A2 PRO",
+   "controles": {
+    "Drive": "INPUT",
+    "Crush Gain": "OUTPUT",
+    "Mix": "BLEND",
+    "Bit Power": "BASS",
+    "Resampling": "MODEL NAM",
+    "Res Smooth": "TREBLE",
+    "Threshold": "GATE",
+    "Crush Comp": "MID",
+    "Freq": "MID FREQ",
+    "Q": "MID Q"
+   }
+  },
+  "B Dist 7000": {
+   "nome": "B Dist 7000 vX",
+   "controles": {
+    "Drive": "DRIVE",
+    "Dist Level": "LEVEL",
+    "Blend": "BLEND",
+    "Master": "MASTER",
+    "Bass": "BASS",
+    "Low Mid": "LO MID",
+    "Low Mid Freq": "LO FREQ",
+    "High Mid": "HI MID",
+    "High Mid Freq": "HI FREQ",
+    "Treble": "TREBLE",
+    "Attack": "ATTACK",
+    "Grunt": "GRUNT"
+   }
+  },
+  "IR": {
+   "nome": "IR STARCZ"
+  },
+  "IR (1024)": {
+   "nome": "IR STARCZ (1024)"
+  },
+  "Panner": {
+   "nome": "Drop Starcz",
+   "controles": {
+    "L/R Pan": "TCHUG",
+    "Rate": "TIGHT",
+    "Delay": "LEVEL",
+    "Shape": "TIMBRE",
+    "Depth": "DROP",
+    "Intensidade": "DROP",
+    "Intensidad": "DROP",
+    "Intensité": "DROP"
+   }
+  },
+  "Pitch Delay": {
+   "nome": "BD DI V3",
+   "controles": {
+    "Delay": "N/A",
+    "Mix": "BLEND",
+    "Feedback": "DRIVE",
+    "Level": "LEVEL",
+    "Detune": "PRESENCE",
+    "Low Cut": "BASS",
+    "High Cut": "TREBLE",
+    "Width": "MID",
+    "Tails": "BASS SHIFT"
+   }
+  },
+  "Smart Harm": {
+   "nome": "Synth Starcz",
+   "controles": {
+    "Mix": "EFFECT",
+    "Voice 2 Vol": "DIRECT",
+    "Voice Detune 1": "FREQ",
+    "Voice Detune 2": "RES",
+    "Glide Time": "CTRL",
+    "Voice Delay 1": "DECAY",
+    "Voice Delay 2": "SUB"
+   }
+  },
+  "Tri Fuzz": {
+   "nome": "Bass Big Muffin",
+   "controles": {
+    "Sustain": "SUSTAIN",
+    "Tone": "TONE",
+    "Volume": "VOLUME"
+   }
+  }
+ },
+ "ajustes": {
+  "gate_nam_db": -30
+ },
+ "idiomas": [
+  "en",
+  "es",
+  "fr",
+  "pt"
+ ],
+ "sha1": {
+  "/usr/Evil/Assignments/f_midi_Device.qml": "a5bdedf372d8e8a98d99bf3fe8989db0737b8661",
+  "/usr/Evil/Evil": "0de45bd80f9c8911558e881dba4eb46359431a87",
+  "/usr/Evil/Scripts/BddiV2.qml": "dac88365836dd10264d56a5dbab2243d12f1e21e",
+  "/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.html": "96ec99a32c58bb329382c8b79e7c0da895dcbdb4",
+  "/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.txt": "720700088deed8f8ba02fd6427b5de6960029452",
+  "/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.html": "af05adbe18f6dc8f580c4b79fb159bacb232c3f5",
+  "/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.txt": "9070715d3fff4a09201b590e4f8b00e5f9fbd3e2",
+  "/usr/Evil/Scripts/VnBDist.qml": "7e1c74019b09632d4efe7082d656c11f069b284c",
+  "/usr/Evil/Scripts/VnBigMuff.qml": "de5ea8694611c2549048fa8e4301174896bf564a",
+  "/usr/Evil/Scripts/VnDrop.qml": "95e748e668a0eb199eee4f0a4713db670dc975ca",
+  "/usr/Evil/Scripts/VnNam.qml": "1dcae8298fd39bd7c94b4acaac7a361242497ea6",
+  "/usr/Evil/Scripts/VnPanel.qml": "14d40688b77393cce7b64d096ec680ccdcb7b895",
+  "/usr/Evil/Scripts/VnStarcz.qml": "e5f404085317bc063d783e448d78492e85a6b390",
+  "/usr/Evil/Scripts/VnSynth.qml": "c2014a47807af4718607aa0d710a80c4bcdc9738",
+  "/usr/Evil/Scripts/b7000vx_presets.sql": "dfc83b5d4f4c342b791c7a4a542be13b6ef950a4",
+  "/usr/Evil/Scripts/bddi_cores.js": "4136078110fbbc541dbc75a26595e7ff03643264",
+  "/usr/Evil/Scripts/bddi_presets.sql": "eb7fee511c9aa58e9484bc7e12b953d1bfa18a84",
+  "/usr/Evil/Scripts/bddi_v3c_presets.sql": "03c1c27ff1e583f38210df0d760e11b84dd8f60c",
+  "/usr/Evil/Scripts/gate60.sql": "0bea8e47e6beca980f5761fc8defeae6c85d44fa",
+  "/usr/Evil/Scripts/mx5-aplica": "94a4d5322789f3305c821775e70a7ff6b8889b70",
+  "/usr/Evil/Scripts/mx5-lang-es.patch": "1844e2b4bc82b6ec84b1eded06c9881478ea49ca",
+  "/usr/Evil/Scripts/mx5-lang-es.sha1": "16d71e0aacc842401056d24a39a93a0b5f3247cf",
+  "/usr/Evil/Scripts/mx5-lang-fr.patch": "ffca1b420f52b9021f9a3ac642ae5e3ae13f1596",
+  "/usr/Evil/Scripts/mx5-lang-fr.sha1": "47180e056e97b1550e62b3f75983bccf669e5156",
+  "/usr/Evil/Scripts/mx5-lang-pt.patch": "8a977d73910b43b88af5e12c5214d763629502a2",
+  "/usr/Evil/Scripts/mx5-lang-pt.sha1": "c905e2510d1aaaf5869a7ce24a364b14a1da41f8",
+  "/usr/Evil/Scripts/nam-sync.sh": "de9e4fe86d3f760b6a73a0ceee42fd5d4e8ce905",
+  "/usr/Evil/Scripts/usb-otg-audio-start.sh": "dd5602f1fddc86afe3a3f67d2082d04a0a14fde6",
+  "/usr/Evil/Scripts/vnnomes.js": "eab6fdcfff4bcbb4c61969abe46e37efa12b42bd",
+  "/usr/Evil/libnam_hook.so": "64438cf524f875738061f994d0564afd4a4014f5"
+ },
+ "sha1_evil_idioma": {
+  "es": "f411d35cacc16096048b1c8f607cb53b0e2141be",
+  "fr": "d245590ef770d2fa621dfdf4c27cf376ac3b689f",
+  "pt": "da33444c406e84e9af0ebc04e5d4b95591912189"
+ },
+ "observacao": "sha1 do /usr/Evil/Evil vale para a arte Starcz; com arte de fabrica ou idioma ativo o Evil muda. Para identificar o mod use este arquivo e o sha1 do motor."
+}

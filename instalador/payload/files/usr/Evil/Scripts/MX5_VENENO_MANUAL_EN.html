@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MX5 VENENO v10 — MANUAL AND FAQ (EN)</title>
+<style>body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.5;background:#111;color:#e8e8e8}h1{color:#44F511;font-size:1.5em}h2{color:#ff6a55;border-bottom:1px solid #333;padding-bottom:4px;margin-top:28px}pre{background:#1c1c1c;padding:10px;border-radius:6px;overflow:auto}li{margin:4px 0}</style></head>
+<body><h1>MX5 VENENO v10 — MANUAL AND FAQ (EN)</h1>
+<p>UNOFFICIAL community mod by @JOHNSTARCZ (Starcz), 2026. Use at your own risk.</p>
+<p>The MX5 puts this file back at every start-up: your edits to it are lost.</p>
+<h2>0. SPECIAL BASS EDITION</h2>
+<p>v10 is the MX5 VENENO edition made for BASS. GUITAR PLAYERS: NAM A2 PRO works the same for guitar</p>
+<p>(any .nam model). The bass-oriented features are grouped in the BASS tab of the Model Selector.</p>
+<h2>1. WHAT IT IS</h2>
+<p>MX5 VENENO is a mod for the HeadRush MX5 (official firmware 2.7 + MX5 Bridge 0.7) made for BASS:</p>
+<ul>
+<li>NAM A2 PRO: plays NAM models (.nam), A2 Full/Lite, with EQ, BLEND and GATE.<li>New bass pedals, replacing rarely used factory pedals:</ul>
+<pre>NAM A2 PRO ......... replaces 8-Bit Crush
+Drop Starcz ........ replaces Panner (tuning drop)
+Synth Starcz ....... replaces Smart Harm
+BD DI V3 ............ replaces Pitch Delay (bass SansAmp-style)
+B Dist 7000 vX ............ replaces B Dist 7000 (new engine)
+Bass Big Muffin ...... replaces Tri Fuzz (bass fuzz, NORMAL / DRY / BASS BOOST modes)
+</pre>
+<ul>
+<li>Long IRs, fast NAM model switching, languages (EN/PT/ES/FR) and page 4 in Global Settings.</ul>
+<h2>2. WHERE THE PEDALS ARE</h2>
+<p>In the Model Selector, above Amp:</p>
+<ul>
+<li>NAM A2 PRO: direct shortcut.<li>BASS: tap to open the list (DROP STARCZ, SYNTH STARCZ, BD DI V3, B DIST 7000 VX, BASS BIG MUFFIN).<li>CUSTOM IR: moved up, right below BASS (IR STARCZ and IR STARCZ (1024)).</ul>
+<p>The pedals also show in the factory categories (e.g. Drop Starcz under Expression, BD DI V3 under Reverb/Delay),</p>
+<p>because inside they are still the factory pedals.</p>
+<h2>3. NAM MODELS</h2>
+<ul>
+<li>Open USB Transfer (Global Settings) and copy .nam files into the NAM folder of the "HeadRush" drive.<li>When you leave USB Transfer (Sync), the MX5 numbers the new models ("NNN - name.nam") and creates NAM A2 PRO presets.<li>The app may restart once by itself after the Sync: this is normal.<li>Report: NAM/nam_sync_relatorio.txt. Broken models are moved to NAM/_com_defeito.<li>MODEL NAM picks the model; its name shows on the NAM A2 PRO screen.</ul>
+<h2>4. NAM GATE</h2>
+<p>Default: -60 dB (since v10). Knob at minimum = OFF. If notes die too early, lower the GATE.</p>
+<h2>4b. MODEL LOADING AFTER POWER-ON</h2>
+<p>After power-on the MX5 prepares the NAM models in the background so switching is instant (~25 s with 68 models).</p>
+<p>The NAM screen shows "CARREGANDO MODELOS: N/68 (~X S)" in yellow and then "MODELOS PRONTOS: 68/68" in green.</p>
+<p>Switching models before that works, it just takes a moment longer. Safe limit: 150 models (the screen shows</p>
+<p>"N / 150 MODELOS"); above that the MX5 does not crash, but some models are not ready for instant switching.</p>
+<h2>4c. NEW IN v10</h2><p>Drop Starcz: splices redone for very low notes (drop A on a 5-string bass) and the delay no longer builds up on large drops. Power off: if the app crashes while closing after the power button, the MX5 still powers off (before, it could restart by itself or only blank the screen). No click when switching the mod pedals (NAM, Drop, Synth, B Dist, Big Muffin) or the IR on/off, nor when changing NAM models. IR on the main screen: 1 tap turns it on/off (like the pedals), 2 taps open the editor. "Restore the last state?" (when the MX5 was not shut down properly) is answered YES by itself in ~3 s (not with USB Audio on; to turn this off, create NAM/auto_sim_off.txt on the drive). The name is now "NAM A2 PRO".</p>
+<h2>5. BASS BIG MUFFIN</h2>
+<p>SUSTAIN, TONE and VOLUME. MODE (NORMAL, DRY, BASS BOOST) is on the pedal screen and applies to ALL rigs</p>
+<p>(the factory pedal has only 3 controls). DRY blends the whole clean signal with the fuzz, like the real pedal.</p>
+<h2>6. USB AS AN AUDIO INTERFACE</h2>
+<ul>
+<li>Windows: install the HeadRush driver (headrushfx.com/support) and select the ASIO driver "HeadRush MX5 ASIO".<li>Sample rate: 48 kHz on the MX5 and in your software. Buffer 128 (256 if it crackles).<li>The MX5 sends 2 channels over USB (the processed sound, L/R). There is no separate DI channel.<li>To hear the computer on the MX5 headphones/outputs: on the rig's In screen, USB Level = 0 dB (at minimum it is muted). Lock the In (red padlock) so it applies to every rig.<li>CAREFUL live: with USB Mode = Live, computer sounds (notifications, videos) go to the PA.<li>USB Mode: Live (computer + outputs), DAW (computer only), Reamp (the computer sends a signal for the MX5 to process).</ul>
+<h2>7a. HOW TO UPDATE THE FIRMWARE (STEP BY STEP)</h2>
+<p>Read everything before you start. It takes about 10 minutes.</p>
+<p>BEFORE</p>
+<p>1. Use a Windows computer with the MX5 USB cable plugged DIRECTLY into the computer (avoid hubs and front ports).</p>
+<p>2. Close programs that use audio: Wave Link / Elgato, DAWs (Reaper, Cubase...), TONE3000, MX-Edit, OBS, Discord.</p>
+<p>3. Keep the package folder open. You will use FirmwareUpdater.exe from the 1_INSTALAR_... folder.</p>
+<p>4. You don't need to back up your rigs to update (they are kept), but backing up now and then is always good.</p>
+<p>PUT THE MX5 IN UPDATE MODE (pick one)</p>
+<ul>
+<li>Way 1 (menu): on the MX5 tap ... (three dots) &gt; Global Settings &gt; ... &gt; Firmware Update.<li>Way 2 (feet): with the MX5 off, HOLD footswitches 1 and 2 and power it on. Let go when the screen changes.</ul>
+<p>5. WAIT until the MX5 update screen is FULLY shown and still. Do not open the updater before that.</p>
+<p>INSTALL</p>
+<p>6. On the computer, right-click FirmwareUpdater.exe &gt; "Run as administrator".</p>
+<p>7. Wait for the program to open and find the MX5. Click the install button.</p>
+<p>8. Do NOT turn off the MX5 or unplug the cable until the program says it is done. The MX5 restarts by itself.</p>
+<p>9. The first start after updating may take a bit longer (it adjusts your rigs and copies this manual).</p>
+<p>IF YOU SEE "Update Error"</p>
+<ul>
+<li>Don't panic: nothing was erased. The MX5 still works as before.<li>Click OK and close the updater.<li>Check step 2 (audio programs closed, especially Wave Link / Elgato).<li>Put the MX5 in update mode again, WAIT for the full update screen, and only then run the updater as administrator (steps 5 and 6).<li>Try another USB port or cable if it keeps failing.<li>If it still fails: install the 2_RESTAURAR_ORIGINAL_2.7 package (official firmware) and try again later.</ul>
+<h2>7. RECOVERY (IF SOMETHING GOES WRONG)</h2>
+<ul>
+<li>Keep the OFFICIAL HeadRush 2.7 updater.<li>Hold footswitches 1 and 2 while powering on: update mode, to reinstall the firmware (official or the mod).<li>Hold 2 and 3 while powering on: ERASES the rigs (last resort; back up first).<li>If the app crashes 3 times in a row with the mod, the Bridge switches the mod off (the MX5 goes back to factory pedals).</ul>
+<h2>8. BACK TO THE ORIGINAL</h2>
+<p>Install the official HeadRush MX5 2.7 updater (folder 2_RESTAURAR_ORIGINAL_2.7 in the package).</p>
+<h2>9. EDITOR (MX-Edit Starcz)</h2>
+<p>The editor reads /usr/Evil/mx5mod.json and shows the mod's pedal names and the installed version.</p>
+<h2>10. CREDITS</h2>
+<p>MX5 VENENO / MX5 NAM A2: @JOHNSTARCZ (Starcz). headrush-nam-mod: lolgab (GPLv3). tone-3000/embedded (MIT).</p>
+<p>NeuralAmpModelerCore: Steven Atkinson (MIT). FFTConvolver: HiFi-LoFi (MIT). MX5 Bridge 0.7 and MX-Edit: TicT4x (MIT).</p>
+<p>Forge-Patch: SiulGalvan (GPLv3). GIGBOARD_NAM_AMP_PNG: iosumurillo (GPLv3). HeadRush and MX5 are inMusic trademarks;</p>
+<p>pedal names are style references only. Study and build on this with credit; do not copy it abusively.</p>
+</body></html>

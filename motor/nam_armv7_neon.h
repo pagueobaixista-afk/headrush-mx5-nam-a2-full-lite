@@ -1,3 +1,6 @@
+// MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+// Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+// Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 /* Camada ARMv7 para os motores A2 da tone-3000 (gerados para AArch64).
    O unico intrinsic usado que nao existe em ARMv7 e vfmaq_laneq_f32 (FMA por escalar de uma lane).
    NAM_V7_MLA=0: VFMA (fused, VFPv4) com a lane duplicada num registrador.

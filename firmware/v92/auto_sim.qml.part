@@ -1,0 +1,61 @@
+
+	// [MX5 VENENO v10b] "O MX5 nao foi desligado direito. Restaurar o ultimo estado?" -> SIM sozinho.
+	// So nos primeiros 60 s depois que a app carrega, uma vez, e so se a tela for um dialogo
+	// (BoardMode FreeText) com exatamente dois botoes: um "nao" e um "sim" (PT/EN/ES/FR).
+	// Desliga com o arquivo NAM/auto_sim_off.txt no drive USB da MX5 (/media/az01-internal/Evil/usb_mnt/NAM/).
+	property double autoSimDesde: Date.now()
+	property bool autoSimFeito: false
+	property string autoSimFs: ""
+	property Timer autoSimTimer: Timer {
+		interval: 400
+		repeat: true
+		running: true
+		onTriggered: device.autoSim()
+	}
+	property Timer autoSimSolta: Timer {
+		interval: 80
+		repeat: false
+		running: false
+		onTriggered: { try { device.translatorOf(device.autoSimFs).state = false; device.autoSimNota("solto " + device.autoSimFs); } catch (e) { device.autoSimNota("erro solta " + e); } }
+	}
+	property string autoSimLog: ""
+	function autoSimNota(m)
+	{
+		autoSimLog += Math.round((Date.now() - autoSimDesde) / 100) / 10 + "s " + m + "\n";
+		try { App.writeToFile(autoSimLog, "/tmp/autosim.log"); } catch (e) { }
+	}
+	function autoSim()
+	{
+		if (autoSimFeito || Date.now() - autoSimDesde > 60000) {
+			autoSimTimer.running = false;
+			return;
+		}
+		try {
+			if (App.isFileExist("/media/az01-internal/Evil/usb_mnt/NAM/auto_sim_off.txt")) {
+				autoSimTimer.running = false;
+				return;
+			}
+			var bm = String(translatorOf("/Engine/RedirCtrl/BoardMode").string);
+			if (bm !== "FreeText")
+				return;
+			var sim = ["sim", "yes", "s" + String.fromCharCode(237), "si", "oui"], nao = ["n" + String.fromCharCode(227) + "o", "nao", "no", "non"];
+			var ks = -1, kn = -1, cheios = 0;
+			for (var k = 1; k <= 3; k++) {
+				var s = String(translatorOf("/Engine/RedirCtrl/ButtonText" + k).string || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+				if (!s.length)
+					continue;
+				cheios++;
+				if (sim.indexOf(s) >= 0) ks = k;
+				else if (nao.indexOf(s) >= 0) kn = k;
+			}
+			if (cheios !== 2 || ks < 0 || kn < 0)
+				return;
+			autoSimFeito = true;
+			autoSimTimer.running = false;
+			autoSimFs = "/Engine/RedirCtrl/RawFootswitches/FS" + ks;
+			translatorOf(autoSimFs).state = true;
+			autoSimSolta.running = true;
+			autoSimNota("apertou " + autoSimFs);
+			logStatus("auto SIM: restaurar o ultimo estado (FS" + ks + ")");
+		} catch (e) { autoSimNota("erro " + e); }
+	}

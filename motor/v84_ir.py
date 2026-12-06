@@ -1,3 +1,6 @@
+# MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+# Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+# Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 """v8.4 (rumo a v9): IR longo = processamento original (primeiras 2048/1024 amostras) + a CAUDA que ele corta.
 A cauda (v84_cauda.inc) roda numa thread propria no nucleo 3 (FFTConvolver, MIT, pasta fftconvolver/) e entra somada
 na saida com os mesmos filtros, ganho e mix do bloco, lidos do proprio objeto do Evil: bypass +0x2b5; vetor das
@@ -88,7 +91,8 @@ void process(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, in
       // grava o canal com mais energia fora do instante do impulso (a convolucao), senao o canal 0
       std::memcpy(&g_tnat[g_tpos], tb_out[g_tsel < nn ? g_tsel : 0], bytes);
       g_tpos += static_cast<size_t>(nf);
-      for (uint32_t c = 0; c < nch; ++c)
+      const uint32_t n2 = std::min<uint32_t>(nch, 2u);
+      for (uint32_t c = 0; c < n2; ++c)
         if (out[c])
           std::memset(out[c], 0, bytes);
       return;

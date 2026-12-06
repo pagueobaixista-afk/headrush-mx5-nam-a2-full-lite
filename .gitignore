@@ -7,3 +7,6 @@ build/
 *.spec
 instalador/release/
 instalador/dist/
+docs/v10/PREVIA_*.html
+1_INSTALAR_MX5_VENENO_*/
+2_RESTAURAR_ORIGINAL_*/

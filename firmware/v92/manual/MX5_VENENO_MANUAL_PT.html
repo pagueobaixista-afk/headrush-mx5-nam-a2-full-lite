@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MX5 VENENO v10 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</title>
+<style>body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.5;background:#111;color:#e8e8e8}h1{color:#44F511;font-size:1.5em}h2{color:#ff6a55;border-bottom:1px solid #333;padding-bottom:4px;margin-top:28px}pre{background:#1c1c1c;padding:10px;border-radius:6px;overflow:auto}li{margin:4px 0}</style></head>
+<body><h1>MX5 VENENO v10 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</h1>
+<p>Mod comunitario NAO OFICIAL por @JOHNSTARCZ (Starcz), 2026. Use por sua conta e risco.</p>
+<p>Este arquivo e recolocado pela MX5 a cada partida: suas alteracoes nele se perdem.</p>
+<h2>0. EDICAO ESPECIAL PARA BAIXO</h2>
+<p>A v10 e a edicao da MX5 VENENO pensada para BAIXO. GUITARRISTAS: o NAM A2 PRO funciona igual para guitarra</p>
+<p>(qualquer modelo .nam). Os recursos pensados para baixo ficam reunidos na aba BASS do seletor de pedais.</p>
+<h2>1. O QUE E</h2>
+<p>A MX5 VENENO e um mod da HeadRush MX5 (firmware oficial 2.7 + MX5 Bridge 0.7) feito para BAIXO:</p>
+<ul>
+<li>NAM A2 PRO: toca modelos NAM (.nam), A2 Full/Lite, com EQ, BLEND e GATE.<li>Pedais de baixo novos, no lugar de pedais de fabrica pouco usados:</ul>
+<pre>NAM A2 PRO ......... no lugar do 8-Bit Crush
+Drop Starcz ........ no lugar do Panner (drop de afinacao)
+Synth Starcz ....... no lugar do Smart Harm
+BD DI V3 ............ no lugar do Pitch Delay (estilo SansAmp de baixo)
+B Dist 7000 vX ............ no lugar do B Dist 7000 (motor novo)
+Bass Big Muffin ...... no lugar do Tri Fuzz (fuzz de baixo, modos NORMAL / DRY / BASS BOOST)
+</pre>
+<ul>
+<li>IR longo, troca de modelo NAM rapida, idiomas (EN/PT/ES/FR) e pagina 4 no Global Settings.</ul>
+<h2>2. ONDE ACHAR OS PEDAIS</h2>
+<p>No seletor de pedais (Model Selector), acima de Amp:</p>
+<ul>
+<li>NAM A2 PRO: atalho direto.<li>BASS: toque para abrir a lista (DROP STARCZ, SYNTH STARCZ, BD DI V3, B DIST 7000 VX, BASS BIG MUFFIN).<li>CUSTOM IR: subiu para logo abaixo do BASS (IR STARCZ e IR STARCZ (1024)).</ul>
+<p>Os pedais tambem aparecem nas categorias de fabrica (ex.: o Drop Starcz fica em Expression, o BD DI V3 em Reverb/Delay),</p>
+<p>porque por dentro continuam sendo os pedais de fabrica.</p>
+<h2>3. MODELOS NAM</h2>
+<ul>
+<li>Abra o USB Transfer (Global Settings) e copie os arquivos .nam para a pasta NAM do drive "HeadRush".<li>Ao sair do USB Transfer (Sync), a MX5 numera os modelos novos ("NNN - nome.nam") e cria presets do NAM A2 PRO.<li>O app pode reiniciar sozinho uma vez depois do Sync: e normal.<li>Relatorio: NAM/nam_sync_relatorio.txt. Modelos com defeito vao para NAM/_com_defeito.<li>MODEL NAM escolhe o modelo; o nome aparece na tela do NAM A2 PRO.</ul>
+<h2>4. GATE DO NAM</h2>
+<p>Padrao: -60 dB (desde a v10). No minimo do botao = OFF. Se o som "morre" rapido, abaixe o GATE.</p>
+<h2>4b. CARREGAMENTO DOS MODELOS DEPOIS DE LIGAR</h2>
+<p>Depois de ligar, a MX5 prepara os modelos NAM em segundo plano para a troca ser instantanea (~25 s com 68 modelos).</p>
+<p>A tela do NAM mostra "CARREGANDO MODELOS: N/68 (~X S)" em amarelo e depois "MODELOS PRONTOS: 68/68" em verde.</p>
+<p>Trocar de modelo antes disso funciona, so demora um instante a mais. Limite seguro: 150 modelos (a tela mostra</p>
+<p>"N / 150 MODELOS"); acima disso a MX5 nao trava, mas parte dos modelos nao fica pronta para troca instantanea.</p>
+<h2>4c. NOVIDADES DA v10</h2><p>Drop Starcz: emendas refeitas para notas bem graves (drop A no baixo de 5 cordas) e o atraso nao cresce mais em drops grandes. Desligar: se o app travar ao fechar depois do botao de desligar, a MX5 desliga mesmo assim (antes podia religar sozinha ou so apagar a tela). Sem estalo ao ligar/desligar os pedais do mod (NAM, Drop, Synth, B Dist, Big Muffin) e o IR, nem ao trocar de modelo NAM. IR na tela principal: 1 toque liga/desliga (como os pedais), 2 toques abrem o editor. "Restaurar o ultimo estado?" (quando a MX5 nao foi desligada direito) e respondido SIM sozinho em ~3 s (nao vale com USB Audio ligado; para desligar, crie NAM/auto_sim_off.txt no drive). O nome agora e "NAM A2 PRO".</p>
+<h2>5. BASS BIG MUFFIN</h2>
+<p>SUSTAIN, TONE e VOLUME. O MODE (NORMAL, DRY, BASS BOOST) fica na tela do pedal e vale para TODOS os rigs</p>
+<p>(o pedal de fabrica so tem 3 controles). DRY mistura o som limpo inteiro com o fuzz, como no pedal real.</p>
+<h2>6. USB COMO PLACA DE SOM (INTERFACE)</h2>
+<ul>
+<li>Windows: instale o driver da HeadRush (headrushfx.com/support) e use o driver ASIO "HeadRush MX5 ASIO" no programa.<li>Taxa: 48 kHz na MX5 e no programa. Buffer 128 (se estalar, 256).<li>A MX5 manda 2 canais pelo USB (o som processado, L/R). Nao ha canal de DI separado.<li>Para ouvir o PC nos fones/saidas da MX5: na tela In do rig, USB Level = 0 dB (no minimo fica mudo). Trave o In (cadeado vermelho) para valer em todos os rigs.<li>CUIDADO ao vivo: com USB Mode = Live, sons do PC (notificacoes, videos) saem na mesa de som.<li>USB Mode: Live (PC + saidas), DAW (so PC), Reamp (o PC manda o sinal para a MX5 processar).</ul>
+<h2>7a. COMO ATUALIZAR O FIRMWARE (PASSO A PASSO)</h2>
+<p>Leia tudo antes de comecar. Leva uns 10 minutos.</p>
+<p>ANTES</p>
+<p>1. Use um computador com Windows e o cabo USB da MX5 ligado DIRETO no computador (evite hub e portas da frente).</p>
+<p>2. Feche programas que usam audio: Wave Link / Elgato, DAW (Reaper, Cubase...), TONE3000, MX-Edit, OBS, Discord.</p>
+<p>3. Deixe a pasta do pacote aberta. Voce vai usar o arquivo FirmwareUpdater.exe da pasta 1_INSTALAR_...</p>
+<p>4. Nao precisa fazer backup dos rigs para atualizar (eles ficam guardados), mas fazer de vez em quando e sempre bom.</p>
+<p>COLOCAR A MX5 NO MODO DE ATUALIZACAO (escolha um jeito)</p>
+<ul>
+<li>Jeito 1 (pelo menu): na MX5 toque em ... (tres pontos) &gt; Global Settings &gt; ... &gt; Firmware Update.<li>Jeito 2 (pelos pes): com a MX5 desligada, SEGURE os footswitches 1 e 2 e ligue a MX5. Solte quando a tela mudar.</ul>
+<p>5. ESPERE a tela de atualizacao da MX5 aparecer INTEIRA e ficar parada. Nao abra o atualizador antes disso.</p>
+<p>GRAVAR</p>
+<p>6. No computador, clique com o botao direito em FirmwareUpdater.exe &gt; "Executar como administrador".</p>
+<p>7. Espere o programa abrir e encontrar a MX5. Clique no botao de instalar.</p>
+<p>8. NAO desligue a MX5 nem tire o cabo ate o programa dizer que terminou. A MX5 reinicia sozinha.</p>
+<p>9. Na primeira partida depois de atualizar, a MX5 pode demorar um pouco mais (ela ajusta os rigs e copia este manual).</p>
+<p>SE APARECER "Update Error"</p>
+<ul>
+<li>Nao se assuste: nada foi apagado. A MX5 continua funcionando como antes.<li>Clique OK e feche o atualizador.<li>Confira o passo 2 (programas de audio fechados, principalmente Wave Link / Elgato).<li>Coloque a MX5 de novo no modo de atualizacao, ESPERE a tela aparecer inteira e so entao abra o atualizador como administrador (passos 5 e 6).<li>Troque de porta USB ou de cabo se continuar dando erro.<li>Se mesmo assim nao for: grave o pacote 2_RESTAURAR_ORIGINAL_2.7 (firmware oficial) e tente de novo depois.</ul>
+<h2>7. RECUPERACAO (SE ALGO DER ERRADO)</h2>
+<ul>
+<li>Guarde o atualizador OFICIAL da HeadRush 2.7.<li>Segure os footswitches 1 e 2 ao ligar: modo de atualizacao para regravar o firmware (oficial ou o mod).<li>Segure 2 e 3 ao ligar: APAGA os rigs (so em ultimo caso; faca backup antes).<li>Se o app travar 3 vezes seguidas com o mod, a Bridge desliga o mod sozinha (a MX5 volta aos pedais de fabrica).</ul>
+<h2>8. VOLTAR AO ORIGINAL</h2>
+<p>Grave o atualizador oficial HeadRush MX5 2.7 (pasta 2_RESTAURAR_ORIGINAL_2.7 do pacote).</p>
+<h2>9. EDITOR (MX-Edit Starcz)</h2>
+<p>O editor le o arquivo /usr/Evil/mx5mod.json e mostra os nomes dos pedais do mod e a versao instalada.</p>
+<h2>10. CREDITOS</h2>
+<p>MX5 VENENO / MX5 NAM A2: @JOHNSTARCZ (Starcz). headrush-nam-mod: lolgab (GPLv3). tone-3000/embedded (MIT).</p>
+<p>NeuralAmpModelerCore: Steven Atkinson (MIT). FFTConvolver: HiFi-LoFi (MIT). MX5 Bridge 0.7 e MX-Edit: TicT4x (MIT).</p>
+<p>Forge-Patch: SiulGalvan (GPLv3). GIGBOARD_NAM_AMP_PNG: iosumurillo (GPLv3). HeadRush e MX5 sao marcas da inMusic;</p>
+<p>nomes de pedais citados sao apenas referencia de estilo. Estude e se inspire com credito ao autor; nao copie de forma abusiva.</p>
+</body></html>

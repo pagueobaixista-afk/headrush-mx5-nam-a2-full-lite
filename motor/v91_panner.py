@@ -1,3 +1,6 @@
+# MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+# Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+# Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 """v9.1: o Drop Starcz sai do "Drop Tune" e passa a morar no pedal "Panner" (pedido do usuario: dois pedais separados
 no menu; o Drop Tune volta a ser 100% o original).  uso (WSL): python3 v91_panner.py <build>/patch/nam_hook.cpp [mapa]
 (aplica por ultimo, depois de v9_ajustes.py)
@@ -61,7 +64,8 @@ if not MAPA:
     import os
     TCH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v91_tchug.inc'), encoding='utf-8').read()
     troca('struct Inst\n{', TCH + '\nstruct Inst\n{\n  Tchug fx[2];\n  Tight tg[2];')
-    # caminho normal e autoteste: TCHUG depois do drop, antes do nivel
+    # caminho normal e autoteste: TCHUG depois do drop, antes do nivel (e estalo > 1,5 kHz reforcado com TCHUG)
+    troca('    I->ch[c].punch = 1.f;            // estalo seco da palhetada, natural\n', '    I->ch[c].punch = 1.f + 0.35f * tchug; // [mx5-v92 Falcao] estalo seco > 1,5 kHz pre-drop reforcado com TCHUG\n')
     troca('    I->ch[c].process(in[c], wet, nf);\n', '    I->ch[c].process(in[c], wet, nf);\n    I->fx[c].hard = false;\n    I->fx[c].set(tchug);\n    I->fx[c].run(wet, nf);\n    I->tg[c].set(tight);\n    I->tg[c].run(wet, nf);\n')
     troca('      I->ch[0].process(&g_tin[g_tpos], wet, nf);\n', '      I->ch[0].process(&g_tin[g_tpos], wet, nf);\n      I->fx[0].hard = false;\n      I->fx[0].set(tchug);\n      I->fx[0].run(wet, nf);\n      I->tg[0].set(tight);\n      I->tg[0].run(wet, nf);\n')
     troca('    I->ch[0].reset();\n    I->ch[1].reset();\n', '    I->ch[0].reset();\n    I->ch[1].reset();\n    I->fx[0].reset();\n    I->fx[1].reset();\n    I->tg[0].reset();\n    I->tg[1].reset();\n')

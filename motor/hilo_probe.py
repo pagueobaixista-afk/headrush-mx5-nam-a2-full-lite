@@ -1,3 +1,6 @@
+# MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+# Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+# Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 """hilo_probe.py <scratchpad> <memscan binario ARM>
 Envia o leitor para /tmp do MX5, acha o objeto do Anxiety OD (vtable 0x17ee460), e descobre
 qual byte muda quando a chave Hi-Lo e alternada pela Bridge. Restaura o valor original."""

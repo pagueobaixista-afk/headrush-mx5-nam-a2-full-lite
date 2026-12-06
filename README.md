@@ -1,201 +1,220 @@
-# HeadRush MX5 NAM A2 Pro + Drop Starcz (v9.1)
+<!-- MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
+# MX5 VENENO v10 — HeadRush MX5 with NAM, new pedals and its own screen
 
 **English** | [Português](README.pt-BR.md) | [Español](README.es.md)
 
-Custom firmware for the **HeadRush MX5 (2.7)** that runs **NAM (Neural Amp Modeler)** models, including full-size **A2** models, and brings pedals rebuilt for bass: the **Drop Starcz** and the **long IR**.
+**Works for bass and guitar.** It was made by a bass player, thinking of bass first. But the NAM A2 PRO plays any `.nam` model, bass or guitar, and everything else on the MX5 stays the same.
 
-**Made by a bass player, built for playing live.** v9.1 came out of rehearsals and shows: we fixed everything that got in the way on stage in the previous version. Changing the NAM model went silent for almost a second, the stock drop delayed the attack and took the weight away, the IR cut the tail and the gate killed the sound too early.
+Modified firmware for the **HeadRush MX5 (2.7)**. It plays **NAM (Neural Amp Modeler)** models, including full **A2** models, and brings new pedals, its own control screen and several fixes for playing live.
 
-It is a derivative of [lolgab/headrush-nam-mod](https://github.com/lolgab/headrush-nam-mod) (v0.1.6), with the A2 engines from [tone-3000/embedded](https://github.com/tone-3000/embedded) ported to ARMv7 NEON, plus the [MX5 Bridge](#sources-and-credits) for accessing the unit from a PC. Project developed and built with **Claude Fable 5.2** (Anthropic).
+<img src="docs/v10/rig.png" alt="Rig on the MX5 with NAM A2 PRO, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin and IR STARCZ" width="640">
 
-<img src="docs/v91/tela_rig.png" alt="MX5 rig with Drop Starcz, NAM A2 Pro and IR" width="640">
+*The MX5 screen on v10, with all the mod pedals in the same rig.*
 
-*The MX5 screen on v9.1: compressor, Drop Starcz, NAM A2 Pro, EQ and IR.*
+> 💚 **Support the project.** Each version takes many hours of testing and costs a lot in AI usage. If the mod helped you, see the [wallets at the end of the page](#support-the-project).
 
-> 💚 **Support the project.** Each version takes many hours of testing and costs a lot in AI usage. If the mod helped you, see the [donation wallets at the end of the page](#support-the-project).
+> **Warning.** Unofficial firmware, not affiliated with HeadRush/inMusic. Flashing modified firmware is at your own risk and may void the warranty. To go back to the original, flash the official 2.7 updater. If the MX5 does not turn on, hold footswitches 1+2 while powering on and flash the official updater (2+3 erases the rigs).
 
-> **Disclaimer.** Unofficial firmware, not affiliated with HeadRush/inMusic. Flashing modified firmware is at your own risk and may void your warranty; the authors are not responsible for any damage. This repository and the installer do **not** contain HeadRush firmware or the HeadRush updater: the installer starts from the official updater, downloaded from the inMusic website at install time. MX5 recovery: hold footswitches 1+2 while powering on and flash the official 2.7 updater (2+3 erases your rigs).
+## Download
 
-## What's new in v9.1, in plain words
+Go to **[Releases](../../releases/latest)** and download **`MX5_VENENO_v10.zip`**. Only the newest version is kept for download.
 
-### 1. Changing the NAM model with no gap in the sound
+The zip has only what belongs to the project: the **installer**, **MX-Edit** and the manuals. No HeadRush file is in the package.
 
-On v8, turning the MODEL NAM knob made the sound **disappear for almost a second** while the new model was built. Live, that is a hole in the middle of the song.
+1. Extract the whole zip into a folder.
+2. Double-click **`Instalar_MX5_VENENO_v10.exe`**. It downloads the **official** HeadRush MX5 2.7 updater from the inMusic site and builds v10 on your PC (1 to 3 minutes). If Windows warns you, click *More info* → *Run anyway*.
+3. Three things appear next to the installer:
+   - **`1_INSTALAR_MX5_VENENO_v10`**: the firmware ready to flash;
+   - **`2_RESTAURAR_ORIGINAL_2.7`**: the official updater, to go back to the original whenever you want;
+   - **`MX-Edit\arte`**: the pedal covers for the editor.
+4. Close Wave Link, DAW, MX-Edit and other audio programs. On the MX5: **Global Settings → … → Firmware Update**. Wait for the update screen to appear completely.
+5. Open `FirmwareUpdater.exe` in the `1_INSTALAR_MX5_VENENO_v10` folder and click **Instalar MX5 VENENO v10**. Do not disconnect until it finishes.
 
-On v9.1 the models are **ready in memory before you need them** (the MX5 has 1 GB of RAM to spare). The change became a quick **~18 ms** crossfade, with no silence. In 321 changes measured on the unit, none went silent.
+Your rigs and NAM models stay on the MX5 after the installation.
 
-![Model change: v8 vs v9.1](docs/v91/troca_en.png)
+## Does it work for guitar?
 
-### 2. Drop Starcz: a new drop for bass
+**Yes.** The NAM A2 PRO plays any `.nam` model (amp, pedal or amp + cab), bass or guitar. Stock amps, cabs, effects and rigs stay the same. The pedals made for bass (Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin) sit together in the **BASS** tab. If you play guitar, you can simply not use them.
 
-The stock Drop Tune delays the note's attack by ~12 ms and makes the sound "soft", bad for djent and industrial metal. **Drop Starcz** is a new algorithm made for bass:
+## What comes in v10
 
-- The attack comes out in **~2.5 ms** (the pick attack stays dry).
-- Correct pitch (±1 cent), highs preserved.
-- Light on the processor (~20 µs per block).
+| Pedal | Takes the place of | What it does |
+|---|---|---|
+| **NAM A2 PRO** | 8-Bit Crush | Plays NAM models, with EQ, BLEND and GATE |
+| **Drop Starcz** | Panner | Lowers the tuning by 1 to 12 semitones, with fast attack |
+| **Synth Starcz** | Smart Harm | Synth that follows what you play, with 3 sound banks |
+| **BD DI V3** | Pitch Delay | SansAmp-style bass preamp, with 9 presets |
+| **B Dist 7000 vX** | B Dist 7000 | Bass distortion with a new engine and 12 modern metal presets |
+| **Bass Big Muffin** | Tri Fuzz | Bass fuzz with NORMAL, DRY and BASS BOOST modes |
+| **IR STARCZ** | IR / IR (1024) | Plays the whole IR (up to 12 s), accepts 44.1 kHz and sets the volume by itself |
+
+The stock pedals that gave way to these are rarely used by bass players. The stock Drop Tune is still there, unchanged.
+
+### Where to find them
+
+In the pedal selector, above Amp, you find the **NAM A2 PRO** shortcut, the **BASS** tab (which opens the list of bass pedals) and **CUSTOM IR**.
+
+<img src="docs/v10/seletor_bass.png" alt="Pedal selector with NAM A2 PRO, BASS tab and CUSTOM IR" width="480">
+
+### Turn on, turn off and edit
+
+On the main screen, **1 tap** on the pedal turns it on or off and **2 quick taps** open the control screen. On v10 the IR works this way too.
+
+## The pedals, one by one
+
+### NAM A2 PRO
+
+<img src="docs/v10/nam.png" alt="NAM A2 PRO screen" width="560">
+
+| On screen | What it does |
+|---|---|
+| **MODEL NAM** | Picks the model (`<` and `>`). Shows the name, the number and the type (A2 FULL/LITE, rate). |
+| **LITE / AUTO / FULL** | Model size. **FULL** sounds the same as the official NAM. **LITE** is lighter. **AUTO** picks by itself. |
+| **INPUT / OUTPUT** | Gain going into the model and volume coming out. |
+| **BLEND** | Mixes the clean bass with the NAM. 100% = NAM only. |
+| **GATE** | Cuts the noise when you are not playing. Default −60 dB. At the minimum it is off. |
+| **BASS / MID / MID FREQ / MID Q / TREBLE** | NAM EQ. **PRE** or **POST** chooses whether it sits before or after the model. |
+
+At the bottom, the screen shows how many models you have and the **safe limit (150)**. After power on, it shows in yellow **LOADING MODELS: N/68 (~X S)** while the MX5 prepares the models so switching is instant, and in green **MODELS READY** when it is done (~25 s with 68 models). Switching before that works, it just takes a moment longer.
+
+**How to add models:** in Global Settings, open **USB Transfer**, copy the `.nam` files to the `NAM` folder of the MX5 drive and tap **Sync**. The MX5 numbers the new files (`NNN - name`), creates the presets and the app restarts by itself once. It is not frozen: do not power off.
+
+You can use **two NAMs in the same rig**, each with its own model.
+
+### Drop Starcz
+
+<img src="docs/v10/drop.png" alt="Drop Starcz screen" width="560">
+
+| On screen | What it does |
+|---|---|
+| **DROP** | How much it lowers: from −1 to −12 semitones (−12 = one octave). |
+| **TIMBRE** | 0% = raw, 50% = neutral, 100% = more mids and body. |
+| **LEVEL** | Volume, from −12 to +12 dB. |
+| **TCHUG** | Highlights the palm-muted pick: stronger attack, drier tail. 0% = off. |
+| **TIGHT** | Cuts the loose low end so the riff stays tight. |
+
+On v10 the splices were redone for very low notes (drop A on a 5-string bass), and the delay no longer grows on big drops.
+
+### Synth Starcz
+
+<img src="docs/v10/synth.png" alt="Synth Starcz screen" width="560">
+
+Bass synth that follows what you play, with 3 sound banks (**CLASSIC**, **DUBSTEP** and **STARCZ**) and ready-made presets. **EFFECT** and **DIRECT** set the mix between the synth and the clean bass, and **SENS** adjusts the sensitivity to the way you play (MIN, LOW, MED, HIGH).
+
+### BD DI V3
+
+<img src="docs/v10/bddi.png" alt="BD DI V3 screen" width="560">
+
+SansAmp-style bass preamp: LEVEL, BLEND, TREBLE, PRESENCE, DRIVE, BASS, MID, MID SHIFT (500 Hz / 1 kHz), BASS SHIFT (40 / 80 Hz) and 6 **VOICINGS**. Comes with 9 presets.
+
+### B Dist 7000 vX
+
+<img src="docs/v10/bdist.png" alt="B Dist 7000 vX screen" width="560">
+
+Bass distortion with a new engine: DRIVE, BLEND, LEVEL, MASTER, 6-band EQ, **ATTACK** (CUT / FLAT / BOOST) and **GRUNT** (LOW / FLAT / HIGH). Comes with 12 modern metal presets ("vX 01" to "vX 12").
+
+### Bass Big Muffin
+
+<img src="docs/v10/bigmuff.png" alt="Bass Big Muffin screen" width="560">
+
+SUSTAIN, TONE and VOLUME. The **MODE** (NORMAL, DRY, BASS BOOST) is on the pedal screen and applies to all rigs. DRY mixes the whole clean sound with the fuzz, like on the real pedal.
+
+### IR STARCZ
+
+<img src="docs/v10/ir.png" alt="IR STARCZ screen" width="560">
+
+From the factory, the MX5 uses only the start of the IR file (43 ms) and throws the rest away. On v10 the **whole IR plays (up to 12 s)**, **44.1 kHz** files work and the **volume is set by itself**.
+
+![Long IR: what the MX5 played and what v10 plays](docs/v10/ir_en.png)
+
+## Global Settings page 4
+
+<img src="docs/v10/pagina4.png" alt="Global Settings page 4" width="560">
+
+Everything about the mod in one place:
+- internal space and trash, with a button to empty it;
+- **EQUAL VOLUME**: same volume across NAM models (uses the volume recorded in each `.nam`);
+- how many NAM models are ready and how many IRs your rigs use but no longer exist;
+- warning and button to turn the NAM engine back on if the crash protection turns it off;
+- usage of each processor core, temperature, uptime and power supply voltage;
+- **language**: EN, PT, ES or FR. The technical terms every musician uses stay in English.
+
+## Comparisons
+
+### NAM: same as the official one
+
+![NAM A2 on the MX5: difference from the official NAM and processing time](docs/nam-a2-v8.png)
+
+**Left:** how much the sound differs from the official NAM, with the same model and the same DI. On **FULL** the difference is only floating-point rounding: it is the same sound. **Right:** how much of each 1 ms block of audio the NAM takes. The NAM engine has been the same since v8.
+
+### Model switch with no gap in the sound
+
+The models are ready in memory before you need them. On v8 the sound dropped out for more than 1 second. On v10 the volume dips and comes back in ~25 ms, with no silence and no pop.
+
+![Model switch: v8 vs v10](docs/v10/troca_en.png)
+
+### Drop Starcz × stock Drop Tune
+
+The stock Drop Tune delays the note attack by ~12 ms. Drop Starcz releases the attack in **~2.5 ms** (measured on v9.1; on v10 the Drop was redone for low notes).
 
 ![Attack delay: stock drop vs Drop Starcz](docs/v91/drop_en.png)
 
-![Inside the Drop Starcz](docs/v91/drop_fluxo_en.png)
+### NAM gate: why −60 dB
 
-| Knob | What it does |
-|---|---|
-| **DROP** | How far down: Down 1 to Down 12 (12 = one octave). |
-| **TIMBRE** | 0% = raw, 50% = neutral, 100% = more mids and body. |
-| **LEVEL** | Volume, -12 to +12 dB (center = 0 dB). |
-| **TCHUG** | Brings out palm-muted picking: stronger attack, drier tail. 0% = off. |
-| **TIGHT** | Cuts the loose low end (sub) so riffs stay tight. 0% = off. |
+With −40 dB (the old default), the gate cut a quarter of the note. With **−60 dB** the note stays almost whole (95%) and the idle noise drops to −95 dBFS, practically silence.
 
-It comes with presets: **+ DROP 1 to 7**, **+ OITAVA ABAIXO** (octave down), **DJENT -2/-4/-5**, **INDUSTRIAL -4**, **TCHUG MAX -4**, **SUB PESADO -4** (heavy sub) and **PALHETA SECA -4** (dry pick).
+![NAM gate: sound kept and noise](docs/v10/gate_en.png)
 
-Drop Starcz takes the place of the **Panner** pedal (rarely used on bass). The **stock Drop Tune is still there**, unchanged, under Modulation: you can compare both in the same rig.
+### How much processor each pedal uses
 
-<img src="docs/v91/tela_drop.png" alt="Drop Starcz screen" width="400"> <img src="docs/v91/tela_drop_presets.png" alt="Drop Starcz presets" width="400">
+The MX5 has 4 cores. From the factory almost everything runs on one. In the mod, the NAM has a core just for itself, the Synth runs on the audio core and the last core prepares the models and calculates the IR tail.
+![Processor usage per pedal](docs/v10/cpu_en.png)
 
-### 3. Long IR: the whole IR plays
+## Other v10 fixes
 
-Stock, the MX5 uses only the start of an IR file (2048 samples = 43 ms) and throws the rest away. Cabs with room, distant-mic IRs and reverbs lose their tail.
+- **No pop** when turning the mod pedals (NAM, Drop, Synth, B Dist, Big Muffin) and the IR on and off, or when switching NAM models.
+- **"Restore the last state?"** (when the MX5 was not shut down properly) is answered **YES** by itself in ~3 s. To turn this off, create `NAM/auto_sim_off.txt` on the drive. It does not work with USB Audio on.
+- **Power button:** if the app freezes on closing, the MX5 powers off anyway. Before, it could turn back on by itself or only blank the screen.
+- The mod names also show on the footswitch and in Hardware Assign.
 
-On v9.1 the **whole file plays (up to 12 s)**: the start stays in the stock block and the tail is computed separately, on processor core 3, without loading the audio (a 4.5 s reverb uses ~4% of that core).
+<img src="docs/v10/abertura_v10.png" alt="v10 startup screen" width="300">
 
-- On a 1 s cab, the difference from the full IR went from -33 dB to -55 dB.
-- **44.1 kHz** files work too.
-- **Level is set automatically**: IRs that came in +7 to +14 dB hot (and clipped) land at a middle level, and you adjust with the knob.
+## MX-Edit (editor on the PC)
 
-![Long IR: what the MX5 played vs what v9.1 plays](docs/v91/ir_en.png)
+The package brings the **portable MX-Edit**, which needs no installation. It recognizes v10 and shows the names, covers and controls of the mod pedals. Connect the MX5 by USB with **USB Audio off** and open `MX-Edit.exe`. Fork of [TicT4x's MX-Edit](https://github.com/TicT4x/MX-Edit) (MIT): [pagueobaixista-afk/MX-Edit](https://github.com/pagueobaixista-afk/MX-Edit).
 
-### 4. The whole processor put to work
+## Known limitations
 
-The MX5 has a **4-core** processor, but stock almost everything runs on one and two sit idle. Since v8 NAM has a core of its own; on v9.1 the last free core prepares the models and computes the IR tail.
-
-![The 4 cores on v9.1](docs/v91/nucleos_en.png)
-
-### 5. Better defaults for the stage
-
-- **NAM on FULL by default** (sounds identical to official NAM). Rigs saved on LITE become FULL.
-- **NAM gate at -40 dB** by default: on v8 it cut the end of the note too early.
-- **Model Selector shortcuts**: NAM A2 and DROP STARCZ at the top, before Amp.
-
-<img src="docs/v91/tela_menu.png" alt="Model Selector with NAM A2 and DROP STARCZ" width="400"> <img src="docs/v91/tela_menu_nam.png" alt="NAM model list" width="400">
-
-## NAM A2 Pro (in place of the 8-Bit Crush)
-
-<img src="docs/v91/tela_nam.png" alt="NAM A2 Pro, page 1" width="400"> <img src="docs/v91/tela_nam2.png" alt="NAM A2 Pro, page 2" width="400">
-
-| On the screen | What it does |
-|---|---|
-| **LITE / FULL / AUTO** | Model size. **FULL** sounds identical to official NAM; **LITE** is lighter on the processor; **AUTO** picks by itself. |
-| **MODEL NAM** | Picks the model. **1 knob click = 1 model.** You can also pick by name in the presets list. |
-| **INPUT / OUTPUT** | Gain into the model and volume out. |
-| **BLEND** | Mix of clean bass and NAM. 100% = only NAM. Below that, the clean low end stays tight under the distortion. |
-| **BASS / TREBLE / MID / MID FREQ / MID Q** | EQ after NAM. MID Q at 0% = EQ OFF. |
-| **GATE** | Cuts noise when you are not playing (OFF at minimum). |
-
-**How Sync works:** copy your `.nam` files to the `NAM` folder on the MX5 drive and tap **Sync**. The MX5 numbers new files by itself (`NNN - name`), and 10 to 60 seconds later the **app restarts by itself once** to create the presets and fix saved rigs. It is not a freeze: do not power off.
-
-## How to install (step by step)
-
-1. Go to **[Releases](../../releases/latest)** and download **`MX5_NAM_A2_v9.1.zip`**. Extract it.
-2. Double-click **`Instalar_MX5_NAM_A2_v9.1.exe`** (keep the `_instalador_arquivos` folder next to it). Pick the language and the art (1 = Starcz, 2 = factory). It downloads the official HeadRush 2.7 updater and builds the firmware (about 2 minutes). If Windows or your antivirus warns, click **More info > Run anyway** (no paid code-signing certificate; the source is here).
-3. Plug the MX5 into power and USB. On the MX5: **Global Settings > … > Firmware Update**.
-4. Open **`FirmwareUpdater.exe`** in the `MX5_NAM_A2_v9.1_ARTE_…_PRONTO_PARA_GRAVAR` folder ("ready to flash") and click **Instalar NAM A2 v9.1**. Do not disconnect until it finishes.
-5. Copy your `.nam` files to the **`NAM`** folder and tap **Sync**.
-6. PC editor: **`MX-Edit\MX-Edit.exe`** (portable, art included).
-
-**Coming from v8:** just flash over it. NAM presets created by v8 stay as they were (AUTO, gate off); to use FULL and the -40 dB gate on them, change them on the pedal and save. v8 is no longer offered for download: v9.1 replaces it.
-
-**To go back to stock:** flash the official HeadRush 2.7 updater. **If the MX5 does not boot:** hold footswitches 1+2 while powering on and flash the official updater.
-
-<img src="docs/v91/abertura-v9.png" alt="v9 boot screen" width="520">
-
-## How faithful it is to official NAM
-
-![NAM A2 on the MX5: sound difference from official NAM, and processing time used](docs/nam-a2-v8.png)
-
-**Left:** how much of the sound differs from official NAM, with the same A2 bass model (AGONY DG1) and the same DI for everyone. MX5 Full is identical; Lite is a smaller network and differs a little. For reference, the **Valeton GP-5** running the open third-party [OpenGP5 NAM-Loader](https://github.com/OpenGP5) only fits A2 Lite: 6.5% with the stock loader, 1.4% with a model retrained for its 44.1 kHz rate. **Right:** share of each 1 ms audio block that NAM takes on the MX5. With the NEON engines Full takes 45% and runs live, on its own core; the standard NAM engine would take 72% and fall back to Lite. The NAM engine is the same since v8, so this measurement still holds on v9.1.
-
-| Model (A2) | High (Full) vs official | Low (Lite) vs official |
-|---|---|---|
-| Tech 21 Sansamp Bass Driver 01 | residual -130.5 dB | -24.6 dB |
-| Darkglass Fuzz - OMEGA | -134.1 dB | -26.5 dB |
-| PP-DI-Only | -135.3 dB | -22.7 dB |
-| B7K 6505+ Distorted Bass | -125.8 dB | -16.1 dB |
-
-Residual is the energy of the difference from the official output. In **Full** it sits at 32-bit floating-point rounding: it is the same sound. To reproduce: `comparacao/run.sh`.
-
-## Known limitations (for the next round)
-
-- In **Hardware Assign**, NAM A2 Pro still shows as "8-Bit Crush" (Drop Starcz already shows correctly).
-- On the NAM A2 Pro screen, INPUT, OUTPUT and MID show the pedal's internal number (for example, MID -15 dB = neutral).
-- Drop Starcz still pops now and then on long notes on the lowest string.
-- Turning the Drop Starcz TIMBRE quickly makes a slight noise while it moves; the IR Gain does too, but that one comes from the stock firmware.
-- Stereo IR, IR2 and the mixer IR are still stock.
-
-## Next ideas
-
-- **Bass synth.**
-- Improve the other pedals the same way as the drop and the IR.
-
-## How we got here
-
-1. **Base.** lolgab's NAM (2 instances) and MX5 Bridge 0.7 to use MX-Edit on the PC. lolgab's build was reproduced byte for byte before any change.
-2. **v1, A2 engines.** Port of the A2 Lite/Full engines from tone-3000/embedded to ARMv7 NEON, with automatic selection on the unit.
-3. **v2, used live.** Lite/Full switch, mono collapse, loading off the audio path, `/tmp/nam_a2_stats.txt` meter.
-4. **v3 to v6.** Presets per model and automatic sync (`nam-sync.sh`), self-fixing rigs, discarding broken `.nam` files.
-5. **v7.** Own art for pedals, amps and cabs, new boot screen, NAM A2 shortcut in the Model Selector, installer with Starcz or factory art.
-6. **v8.** NAM A2 Pro on the 8-Bit Crush with bass-oriented controls; NAM on its own core; installer in three languages.
-7. **v9 / v9.1.** Model change with no silence (models ready on core 3), Drop Starcz in place of the Panner with TCHUG and TIGHT, long IR with FFTConvolver on core 3, FULL and -40 dB gate by default, new boot screen and IR icons.
-
-## Layout
-
-| Folder | Contents |
-|---|---|
-| `motor/` | Engine: patches on top of lolgab, A2 engines (`t3k_a2.cpp`, `nam_armv7_neon.h`), build and test scripts. v8: `v8_nucleos.py`, `v8_pro.py`. v9: `v81_troca.py` and `v82_reserva.py` (silent-free change), `drop_tune.h` + `v83_drop.py` (Drop Starcz), `v84_ir.py` + `v84_cauda.inc` + `fftconvolver/` (long IR), `v9_ajustes.py` (defaults). v9.1: `v91_panner.py` + `v91_tchug.inc` (Drop Starcz on the Panner, TCHUG and TIGHT), `v91_build.sh` |
-| `firmware/v3` to `v91` | `nam-sync.sh` and the scripts that build each version's image, with their tests (126 checks on v9.1) |
-| `ferramentas/` | Tools that talk to the unit over the Bridge |
-| `comparacao/` | Comparison against the official NeuralAmpModelerCore and the charts (`grafico.py`, `figuras_v91.py`) |
-| `instalador/` | Installer: `instalar.py` applies `payload/` to the official firmware; `dev/make_payload.py` generates `payload/`; `bridge/` holds the MX5 Bridge 0.7 libraries (MIT) |
-| `docs/` | Images for this page (screens captured straight from the MX5 in `docs/v91/`) |
-
-## How to build
-
-Environment used: WSL Ubuntu 24.04, Bootlin toolchain `arm-buildroot-linux-gnueabihf` (glibc 2.31) in `/opt/toolchain`, `qemu-arm`, Python 3.12.
-
-1. `motor/01_setup.sh` through `06_build.sh` fetch the sources, reproduce lolgab's build, apply the patches and produce `libnam_hook.so`. For v9.1, `motor/v91_build.sh` applies every step from v8 to v9.1 on top.
-2. `firmware/v91/gen_build_v91.py` generates `build_v91.py`, which builds the image from v6 and runs the tests.
-3. You must supply the original 2.7 `Update.img` yourself. The scripts contain paths from my machine; adjust them.
+- USB Audio on Windows needs the HeadRush driver.
+- The automatic YES of "Restore" does not work with USB Audio on.
+- Above 150 NAM models the MX5 does not crash, but some models are not ready for instant switching.
 
 ## Sources and credits
 
-- [lolgab/headrush-nam-mod](https://github.com/lolgab/headrush-nam-mod): the HeadRush NAM mod this is based on (GPLv3).
-- [tone-3000/embedded](https://github.com/tone-3000/embedded) 2.0.0: A2 Lite/Full engines (MIT).
+- [lolgab/headrush-nam-mod](https://github.com/lolgab/headrush-nam-mod): the NAM mod for HeadRush this one is based on (GPLv3).
+- [tone-3000/embedded](https://github.com/tone-3000/embedded): A2 Lite/Full engines (MIT).
 - [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): NAM reference implementation (MIT).
-- [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): partitioned convolution used for the long IR (MIT).
-- MX5 Bridge 0.7 and MX-Edit, by TicT4x: USB-MIDI access to the unit and PC editor (MIT). Current editor: [MX-Edit fork](https://github.com/pagueobaixista-afk/MX-Edit).
-- [SiulGalvan/Forge-Patch](https://github.com/SiulGalvan/Forge-Patch): package integrating NAM and Bridge; it was the basis of the image with the Bridge (GPLv3).
-- [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG): showed how to swap the on-screen pedal images (GPLv3).
-- [Eigen](https://eigen.tuxfamily.org) and [nlohmann/json](https://github.com/nlohmann/json), NAM dependencies. Toolchains from [Bootlin](https://toolchains.bootlin.com).
+- [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): convolution used in the long IR (MIT).
+- MX5 Bridge 0.7 and MX-Edit, by TicT4x: access to the MX5 over USB and PC editor (MIT).
+- In the first versions: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3), which put NAM and Bridge into a single image, and [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3), which showed how to swap the pedal images on the screen.
 
-**Pedal artwork:** option 1 of the installer is original art drawn for this mod (Starcz), including the Drop Starcz. Option 2 uses the factory images, taken at install time from the official firmware on your own PC; they are not shipped here.
+The v10 code is in this repository: `motor/` (engine and pedals; `motor/v10` has the full hook code), `firmware/v92/` (screens and firmware assembly) and `instalador/` (installer and package generation).
 
-HeadRush and MX5 are trademarks of inMusic; this project is not affiliated with the manufacturer.
+HeadRush and MX5 are trademarks of inMusic. The pedal names mentioned are only a style reference. This project is not affiliated with the manufacturer.
 
 ## License
 
-GPLv3, as a derivative of headrush-nam-mod. See `LICENSE`.
+GPLv3, as a derivative of headrush-nam-mod. See `LICENSE`. Study it and take inspiration with credit to the author; do not copy abusively ([AVISO_IA.md](AVISO_IA.md)).
 
 ## Support the project
 
-This mod is made in spare time, tested for real at rehearsals and on stage, with the help of a paid AI (Claude Fable 5.2). Each version takes many hours and a lot of money in AI usage. If the mod helped you and you want to support the next steps (bass synth, better pedals), any amount helps.
+This mod is made in free time and truly tested in rehearsal and on stage, with the help of a paid AI. Each version takes many hours and a lot of money in AI usage. If the mod helped you, any amount helps.
 
 | Network | Coins | Address |
 |---|---|---|
-| **EVM**: Ethereum, BNB Smart Chain, Base, Arbitrum One, Optimism, Polygon PoS, Avalanche C-Chain | ETH, BNB, POL, AVAX, USDC, USDT | `0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d` |
-| **Solana** | SOL, USDC, USDT (SPL) | `3PgJBYaCo3Ld3QAAksGwSnF2eEbF3n7SBtWyDEdz33NN` |
-| **TRON** | TRX, USDT (TRC-20) | `TL27vn9EFPSqyFDM9uUPNapDncqMBeVqfb` |
-| **Bitcoin** (Native SegWit) | BTC | `bc1q4q3x9jr53sk2p95q8y466g24cxccxcw9mctgm3` |
-| **Litecoin** (Native SegWit) | LTC | `ltc1q37rv4ue87myv29p8psk6ckrjpxjlpcln5gk35v` |
+| **EVM**: Ethereum, BNB Smart Chain, Base, Arbitrum One, Optimism, Polygon PoS, Avalanche C-Chain | ETH, BNB, POL, AVAX, USDC, USDT | `0x1770c92B3B7fD682d0Df14eAbd862C3af42eA063` |
+| **Solana** | SOL, USDC, USDT (SPL) | `4mgzTVfnSBbGwgm6JbHr3BuES8hZT8YWZDN3J5DJNNim` |
 
-Check the network before sending: coins sent on the wrong network can be lost. Explorers: [Etherscan](https://etherscan.io/address/0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d) · [BscScan](https://bscscan.com/address/0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d) · [BaseScan](https://basescan.org/address/0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d) · [Arbiscan](https://arbiscan.io/address/0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d) · [PolygonScan](https://polygonscan.com/address/0x8dbd2Cbc766bD97Cd256d6778b604a19b2Ea461d) · [Solscan](https://solscan.io/account/3PgJBYaCo3Ld3QAAksGwSnF2eEbF3n7SBtWyDEdz33NN) · [TronScan](https://tronscan.org/#/address/TL27vn9EFPSqyFDM9uUPNapDncqMBeVqfb) · [Mempool](https://mempool.space/address/bc1q4q3x9jr53sk2p95q8y466g24cxccxcw9mctgm3) · [Blockchair](https://blockchair.com/litecoin/address/ltc1q37rv4ue87myv29p8psk6ckrjpxjlpcln5gk35v)
+Check the network before sending: a coin sent on the wrong network can be lost. Explorers: [Etherscan](https://etherscan.io/address/0x1770c92B3B7fD682d0Df14eAbd862C3af42eA063) · [Solscan](https://solscan.io/account/4mgzTVfnSBbGwgm6JbHr3BuES8hZT8YWZDN3J5DJNNim)
 
 Thank you! 🤘

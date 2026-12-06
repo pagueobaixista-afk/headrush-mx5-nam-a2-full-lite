@@ -1,3 +1,6 @@
+# MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+# Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+# Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 """v9: ajustes de padrao no NAM A2 Pro.  uso (WSL): python3 v9_ajustes.py <build>/patch/nam_hook.cpp  (aplica por ultimo)
  - FULL por padrao: o valor de fabrica do Bit Mode e "A" (medido: pedal recem-adicionado entra em A), que era LITE.
    Agora A = FULL, B = FULL (rigs antigos salvos em FULL continuam FULL), C = LITE (novo), Off/outros = AUTO.

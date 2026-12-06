@@ -1,3 +1,6 @@
+// MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.
+// Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.
+// Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.
 // [mx5-v84] IR longo
 #include <semaphore.h>
 #include "fftconvolver/FFTConvolver.h"
@@ -31,6 +34,7 @@ struct Conv
 struct Tail
 {
   std::atomic<void*> key{nullptr};
+  std::atomic<uint64_t> last_use{0};
   float in[2][kR], out[2][kR];
   std::atomic<uint64_t> wpos{0}, done{0}, start{0};
   std::atomic<bool> ready{false};
@@ -44,23 +48,63 @@ struct Tail
   std::atomic<uint32_t> under{0};
   // nivel automatico: 1/raiz(energia do arquivo). Com Gain em 0 dB o bloco fica com o mesmo volume medio do som sem IR.
   std::atomic<float> norm{1.f};
+  float norm_cur = 1.f; // [mx5-v92 Falcao] rampa suave de ~5 ms para nao estalar ao carregar IR
 };
-Tail g_tail[8];
+Tail g_tail[8]; // [mx5-v92 Falcao] 8 slots + reciclagem LRU segura com try_lock (sem aumentar BSS; trocas infinitas de rig)
+uint64_t g_tail_seq = 0;
 sem_t g_sem;
 std::atomic<bool> g_worker_on{false};
 
 Tail* tail_for(void* key)
 {
+  const uint64_t now = ++g_tail_seq;
   for (auto& t : g_tail)
     if (t.key.load(std::memory_order_relaxed) == key)
+    {
+      t.last_use.store(now, std::memory_order_relaxed);
       return &t;
+    }
   for (auto& t : g_tail)
   {
     void* e = nullptr;
     if (t.key.compare_exchange_strong(e, key))
+    {
+      t.last_use.store(now, std::memory_order_relaxed);
+      t.norm_cur = 1.f;
       return &t;
+    }
   }
-  return nullptr;
+  // Pool cheio: recicla o slot menos usado cujo mutex esteja livre (nunca bloqueia a thread de audio)
+  Tail* victim = nullptr;
+  uint64_t best = UINT64_MAX;
+  for (auto& t : g_tail)
+  {
+    const uint64_t u = t.last_use.load(std::memory_order_relaxed);
+    if (u < best)
+    {
+      if (t.mx.try_lock())
+      {
+        if (victim) victim->mx.unlock();
+        victim = &t;
+        best = u;
+      }
+    }
+  }
+  if (!victim)
+    return nullptr;
+  victim->ready.store(false, std::memory_order_release);
+  victim->sig = 0;
+  victim->norm.store(1.f, std::memory_order_relaxed);
+  victim->norm_cur = 1.f;
+  victim->wpos.store(0, std::memory_order_relaxed);
+  victim->done.store(0, std::memory_order_relaxed);
+  victim->start.store(0, std::memory_order_relaxed);
+  std::memset(victim->zl, 0, sizeof(victim->zl));
+  std::memset(victim->zh, 0, sizeof(victim->zh));
+  victim->key.store(key, std::memory_order_release);
+  victim->last_use.store(now, std::memory_order_relaxed);
+  victim->mx.unlock();
+  return victim;
 }
 
 struct IrFile
@@ -399,8 +443,9 @@ void core(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, int32
               ? tail_for(this_) : nullptr;
   const bool tail = T && T->ready.load(std::memory_order_acquire);
   const float norm = T ? T->norm.load(std::memory_order_relaxed) : 1.f;
-  if (!T || (!tail && norm == 1.f))
+  if (!T || (!tail && norm == 1.f && std::fabs(T->norm_cur - 1.f) < 1e-4f))
   {
+    if (T) T->norm_cur = 1.f;
     g_orig(this_, p2, in, nch, out, nf, flags, ctx);
     return;
   }
@@ -440,6 +485,8 @@ void core(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, int32
   bool miss = false;
   float add[1024];
   const int outs = two ? 2 : 1;
+  const float norm0 = T->norm_cur;
+  float norm_end = norm0;
   for (int c = 0; c < outs; ++c)
   {
     const int sc = st ? c : 0; // mono: a mesma cauda nos dois canais
@@ -464,16 +511,23 @@ void core(void* this_, uint32_t p2, float** in, uint32_t nch, float** out, int32
       }
     float* o = out[c];
     const float* d = dryin[sc];
-    if (norm == 1.f)
+    float nc_s = norm0;
+    if (norm == 1.f && std::fabs(norm0 - 1.f) < 1e-4f)
+    {
       for (int32_t i = 0; i < nf; ++i)
         o[i] += add[i];
+      nc_s = 1.f;
+    }
     else
       for (int32_t i = 0; i < nf; ++i)
-      { // separa o som seco (mix) do som com IR e ajusta so o som com IR
+      { // separa o som seco (mix) do som com IR e ajusta so o som com IR com rampa suave (~5 ms)
+        nc_s += 0.004f * (norm - nc_s);
         const float dp = d[i] * dry * g;
-        o[i] = dp + (o[i] + add[i] - dp) * norm;
+        o[i] = dp + (o[i] + add[i] - dp) * nc_s;
       }
+    norm_end = nc_s;
   }
+  T->norm_cur = norm_end;
   if (miss)
     T->under.fetch_add(1, std::memory_order_relaxed);
 }
