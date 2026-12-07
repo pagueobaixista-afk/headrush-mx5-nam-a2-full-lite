@@ -15,6 +15,12 @@ Firmware modificado para a **HeadRush MX5 (2.7)**. Ele toca modelos **NAM (Neura
 
 > **Aviso.** Firmware não oficial, sem ligação com a HeadRush/inMusic. Gravar firmware modificado é por sua conta e risco e pode anular a garantia. Para voltar ao original, grave o atualizador oficial 2.7. Se a MX5 não ligar, segure os footswitches 1+2 ao ligar e grave o atualizador oficial (2+3 apaga os rigs).
 
+## 🎬 Como instalar e usar (vídeo)
+
+[<img src="https://i.ytimg.com/vi/OqAevjbUEBo/hqdefault.jpg" alt="Vídeo: como instalar e usar o MX5 VENENO v10" width="480">](https://youtu.be/OqAevjbUEBo)
+
+[Assistir no YouTube](https://youtu.be/OqAevjbUEBo): instalação completa e como usar os pedais.
+
 ## Baixar
 
 Vá em **[Releases](../../releases/latest)** e baixe **`MX5_VENENO_v10.zip`**. Só a versão mais nova fica para download.

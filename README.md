@@ -15,6 +15,12 @@ Modified firmware for the **HeadRush MX5 (2.7)**. It plays **NAM (Neural Amp Mod
 
 > **Warning.** Unofficial firmware, not affiliated with HeadRush/inMusic. Flashing modified firmware is at your own risk and may void the warranty. To go back to the original, flash the official 2.7 updater. If the MX5 does not turn on, hold footswitches 1+2 while powering on and flash the official updater (2+3 erases the rigs).
 
+## 🎬 How to install and use (video)
+
+[<img src="https://i.ytimg.com/vi/OqAevjbUEBo/hqdefault.jpg" alt="Video: how to install and use MX5 VENENO v10" width="480">](https://youtu.be/OqAevjbUEBo)
+
+[Watch on YouTube](https://youtu.be/OqAevjbUEBo): full installation and how to use the pedals (in Portuguese).
+
 ## Download
 
 Go to **[Releases](../../releases/latest)** and download **`MX5_VENENO_v10.zip`**. Only the newest version is kept for download.
