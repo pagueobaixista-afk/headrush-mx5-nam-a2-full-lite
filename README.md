@@ -45,7 +45,7 @@ Your rigs and NAM models stay on the MX5 after installing. Coming from v10, you 
 | Bass pedals | few | **Tynder, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin** |
 | Drop Tune | slow attack, dull highs | **Drop Starcz**: faster attack, steady pitch down to low A, highs kept |
 | IR | only the first 43 ms of the file, 48 kHz only | **whole IR (up to 12 s)**, 44.1 kHz accepted, level set automatically |
-| Tuner | shows nothing on low A (A0) | **BASS mode**: reads from A0 with note, octave and cents |
+| Tuner | one mode; shows nothing on low A (A0) | **2 modes**: NORMAL (stock) and **BASS**, which reads from A0 with note, octave and cents |
 | Footswitch | acts on release | **ON PRESS**: acts on press (FS1-2 or all) |
 | Bumping a switch | changes the rig | **RIG HOLD**: a short tap (< 150 ms) does not change the rig |
 | Rig header | — | **EXP A/B and BPM** with tempo pulse and on-screen TAP |
@@ -122,11 +122,16 @@ Engine rebuilt for very low notes. Measured on the MX5, Down 1 to Down 5:
 - **attack:** 9 out of 10 notes come out within ~14 ms, vs ~20 ms on the stock Drop Tune;
 - **highs:** −2.5 dB at 6–12 kHz, vs −9.8 dB on stock.
 
-### BASS tuner
+### Tuner with 2 modes: NORMAL and BASS
 
 <img src="docs/v11/afinador.png" alt="Tuner with the BASS switch" width="560">
 
-The stock tuner shows nothing on the **low A (A0)** of a 5-string bass. With **BASS** on, the MX5 reads from A0 up with note, octave and cents (measured: 0.0 cent error on A0, B0, D1, E1, A1, D2 and G2). **NORMAL** goes back to the stock tuner.
+The v11 tuner has **two modes**, picked with the switch on the tuner screen itself:
+
+- **NORMAL**: the stock MX5 tuner, same as in 2.7. Good for guitar and 4-string bass.
+- **BASS**: reads the **low A (A0)** of a 5-string bass, which the stock tuner does not show. It reads from A0 up with note, octave and cents (measured: 0.0 cent error on A0, B0, D1, E1, A1, D2 and G2).
+
+To go back to the stock tuner, set the switch to **NORMAL**.
 
 ### Stage: ON PRESS, RIG HOLD, EXP/BPM and meters
 

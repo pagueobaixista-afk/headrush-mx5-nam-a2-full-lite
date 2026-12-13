@@ -45,7 +45,7 @@ Seus rigs e modelos NAM continuam na MX5 depois da instalação. Quem vem da v10
 | Pedais de baixo | poucos | **Tynder, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin** |
 | Drop Tune | ataque lento, agudos abafados | **Drop Starcz**: ataque mais rápido, afinação firme até no Lá grave, agudos preservados |
 | IR | só os primeiros 43 ms do arquivo, só 48 kHz | **IR inteiro (até 12 s)**, aceita 44,1 kHz, volume acertado sozinho |
-| Afinador | não mostra o Lá grave (A0) | **modo BASS**: lê do A0 com nota, oitava e cents |
+| Afinador | um modo só; não mostra o Lá grave (A0) | **2 modos**: NORMAL (o de fábrica) e **BASS**, que lê do A0 com nota, oitava e cents |
 | Footswitch | age ao soltar | **ON PRESS**: age ao pisar (FS1-2 ou todos) |
 | Esbarrão no pedal | troca o rig | **RIG HOLD**: toque curto (< 150 ms) não troca o rig |
 | Cabeçalho do rig | — | **EXP A/B e BPM** com pulso do tempo e TAP na tela |
@@ -122,11 +122,16 @@ Motor refeito para notas muito graves. Medido na MX5 de Down 1 a Down 5:
 - **ataque:** 9 de cada 10 notas saem em até ~14 ms, contra ~20 ms no Drop Tune de fábrica;
 - **agudos:** −2,5 dB em 6–12 kHz, contra −9,8 dB na fábrica.
 
-### Afinador BASS
+### Afinador com 2 modos: NORMAL e BASS
 
 <img src="docs/v11/afinador.png" alt="Afinador com a chave BASS" width="560">
 
-O afinador de fábrica não mostra nada no **Lá grave (A0)** do baixo de 5 cordas. Com a chave **BASS** ligada, a MX5 lê do A0 para cima com nota, oitava e cents (medido: 0,0 cent de erro em A0, B0, D1, E1, A1, D2 e G2). A chave **NORMAL** volta ao afinador de fábrica.
+O afinador da v11 tem **dois modos**, escolhidos pela chave na própria tela do afinador:
+
+- **NORMAL**: o afinador de fábrica da MX5, igual ao da 2.7. Serve para guitarra e para baixo de 4 cordas.
+- **BASS**: lê o **Lá grave (A0)** do baixo de 5 cordas, que o afinador de fábrica não mostra. Lê do A0 para cima com nota, oitava e cents (medido: 0,0 cent de erro em A0, B0, D1, E1, A1, D2 e G2).
+
+Para voltar ao afinador de fábrica, é só pôr a chave em **NORMAL**.
 
 ### Palco: ON PRESS, RIG HOLD, EXP/BPM e medidores
 

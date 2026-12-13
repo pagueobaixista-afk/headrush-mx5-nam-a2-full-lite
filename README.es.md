@@ -45,7 +45,7 @@ Tus rigs y modelos NAM siguen en la MX5 después de instalar. Si vienes de la v1
 | Pedales de bajo | pocos | **Tynder, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin** |
 | Drop Tune | ataque lento, agudos apagados | **Drop Starcz**: ataque más rápido, afinación firme hasta el La grave, agudos conservados |
 | IR | solo los primeros 43 ms del archivo, solo 48 kHz | **IR entero (hasta 12 s)**, acepta 44,1 kHz, volumen ajustado solo |
-| Afinador | no muestra el La grave (A0) | **modo BASS**: lee desde A0 con nota, octava y cents |
+| Afinador | un solo modo; no muestra el La grave (A0) | **2 modos**: NORMAL (el de fábrica) y **BASS**, que lee desde A0 con nota, octava y cents |
 | Footswitch | actúa al soltar | **ON PRESS**: actúa al pisar (FS1-2 o todos) |
 | Rozar el pedal | cambia el rig | **RIG HOLD**: un toque corto (< 150 ms) no cambia el rig |
 | Cabecera del rig | — | **EXP A/B y BPM** con pulso del tempo y TAP en pantalla |
@@ -122,11 +122,16 @@ Motor rehecho para notas muy graves. Medido en la MX5, de Down 1 a Down 5:
 - **ataque:** 9 de cada 10 notas salen en hasta ~14 ms, contra ~20 ms en el Drop Tune de fábrica;
 - **agudos:** −2,5 dB en 6–12 kHz, contra −9,8 dB en fábrica.
 
-### Afinador BASS
+### Afinador con 2 modos: NORMAL y BASS
 
 <img src="docs/v11/afinador.png" alt="Afinador con la tecla BASS" width="560">
 
-El afinador de fábrica no muestra nada en el **La grave (A0)** del bajo de 5 cuerdas. Con **BASS** encendido, la MX5 lee desde A0 con nota, octava y cents (medido: 0,0 cent de error en A0, B0, D1, E1, A1, D2 y G2). **NORMAL** vuelve al afinador de fábrica.
+El afinador de la v11 tiene **dos modos**, que se eligen con la tecla en la propia pantalla del afinador:
+
+- **NORMAL**: el afinador de fábrica de la MX5, igual al de la 2.7. Sirve para guitarra y bajo de 4 cuerdas.
+- **BASS**: lee el **La grave (A0)** del bajo de 5 cuerdas, que el afinador de fábrica no muestra. Lee desde A0 hacia arriba con nota, octava y cents (medido: 0,0 cent de error en A0, B0, D1, E1, A1, D2 y G2).
+
+Para volver al afinador de fábrica, pon la tecla en **NORMAL**.
 
 ### Escenario: ON PRESS, RIG HOLD, EXP/BPM y medidores
 
