@@ -17,7 +17,7 @@ Modified firmware for the **HeadRush MX5 (2.7)**. It plays **NAM (Neural Amp Mod
 
 ## Download
 
-Go to **[Releases](../../releases/latest)** and download **`MX5_VENENO_v11.zip`**. Only the newest version is available.
+Go to **[Releases](../../releases/latest)** and download **`MX5_VENENO_v11.zip`**. v10 is still available in Releases if you prefer it.
 
 The zip contains only the project's own files: the **installer**, **MX-Edit** and the manuals. No HeadRush file is in the package.
 

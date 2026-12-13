@@ -17,7 +17,7 @@ Firmware modificado para a **HeadRush MX5 (2.7)**. Ele toca modelos **NAM (Neura
 
 ## Baixar
 
-Vá em **[Releases](../../releases/latest)** e baixe **`MX5_VENENO_v11.zip`**. Só a versão mais nova fica para download.
+Vá em **[Releases](../../releases/latest)** e baixe **`MX5_VENENO_v11.zip`**. A v10 continua disponível em Releases para quem preferir.
 
 O zip traz só o que é do projeto: o **instalador**, o **MX-Edit** e os manuais. Nenhum arquivo da HeadRush vai no pacote.
 
