@@ -20,11 +20,16 @@ VnPanel {
 
     property int nModels: parseInt(Evil.getTextFromFile("/tmp/mx5_nam_cnt") || "0")
     function info(line) { var s = (Evil.getTextFromFile("/tmp/mx5_nam.txt") || "").split("\n"); return s.length > line ? s[line] : ""; }
-    function model() { return Math.round(u("Resampling") * 1000) - 3; }
+    function modelRaw() { return Math.round(u("Resampling") * 1000) - 3; }
+    // [v15] o encoder nao tem fim: acima do ultimo modelo a tela fica no ultimo (o motor ja fazia isso) e o valor volta para ele
+    function model() { var n = p.modelRaw(); return p.nModels > 0 ? Math.max(0, Math.min(p.nModels - 1, n)) : n; }
+    Timer { interval: 400; repeat: true; running: p.visible && p.nModels > 0; onTriggered: if (p.modelRaw() > p.nModels - 1) p.setModel(p.nModels - 1) }
     // [v10] dois NAM no rig: /tmp/mx5_nam.txt guarda so o ULTIMO modelo carregado (de qualquer pedal).
     // O nome vem da lista do nam-sync (/tmp/mx5_nam_lista.txt) pelo numero deste pedal; os detalhes so se forem dele.
-    function nomeDe(n) { var l = (Evil.getTextFromFile("/tmp/mx5_nam_lista.txt") || "").split("\n"); var k = ("00" + n).slice(-3) + " - "; for (var i = 0; i < l.length; i++) if (l[i].indexOf(k) === 0) return l[i].substr(6).replace(/\.nam\s*$/i, ""); return ""; }
-    function meu() { return p.info(1) !== "" && parseInt(p.info(1), 10) === p.model(); }
+    // [v15] nome pela POSICAO na lista (a mesma ordem do motor), nao pelo numero do arquivo: numeros repetidos ou com buraco nao atrapalham
+    function linha(n) { var l = (Evil.getTextFromFile("/tmp/mx5_nam_lista.txt") || "").split("\n"); return n >= 0 && n < l.length ? l[n].replace(/\r$/, "").replace(/\.nam\s*$/i, "") : ""; }
+    function nomeDe(n) { return p.linha(n).replace(/^\d+\s*-\s*/, ""); }
+    function meu() { var a = p.info(1).replace(/~$/, ""); return a !== "" && p.linha(p.model()).indexOf(a) === 0; }
     function setModel(n) { var t = c("Resampling"); if (t) t.value = Math.max(0, Math.min(1, ((n + 3) / 1000 - 1 / 300) / (1 - 1 / 300))); }
     function m() { var t = c("Mode"); return t ? t.index : 1; }
     rows: [
@@ -45,7 +50,7 @@ VnPanel {
             k("BASS", "BitGainScale", function (v) { return p.db(0.24 * v - 12); }, 1, 5),
             k("MID", "ThresholdComp", function (v) { return p.db(0.8 * v + 12); }, 1, 9),
             k("MID FREQ", "Freq", null, 1, 10),
-            k("MID Q", "Q", null, 1, 11),
+            k("LOW CUT", "Q", function (v, t) { var n = t.value; return n < 0.02 ? "OFF" : Math.round(20 * Math.pow(6, (n - 0.02) / 0.98)) + " Hz"; }, 1, 11),
             k("TREBLE", "AntiAliasing", function (v) { return p.db(0.24 * v - 12); }, 1, 7),
             { kind: "switch", label: "EQ", w: 1.4, options: ["PRE", "POST"],
               index: function () { return p.m() > 3 ? 0 : 1; },

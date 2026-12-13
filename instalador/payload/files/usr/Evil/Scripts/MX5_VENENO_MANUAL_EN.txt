@@ -1,9 +1,9 @@
-MX5 VENENO v10 — MANUAL AND FAQ (EN)
+MX5 VENENO v11 — MANUAL AND FAQ (EN)
 UNOFFICIAL community mod by @JOHNSTARCZ (Starcz), 2026. Use at your own risk.
 The MX5 puts this file back at every start-up: your edits to it are lost.
 
 === 0. SPECIAL BASS EDITION ===
-v10 is the MX5 VENENO edition made for BASS. GUITAR PLAYERS: NAM A2 PRO works the same for guitar
+v11 is the MX5 VENENO edition made for BASS. GUITAR PLAYERS: NAM A2 PRO works the same for guitar
 (any .nam model). The bass-oriented features are grouped in the BASS tab of the Model Selector.
 
 === 1. WHAT IT IS ===
@@ -16,11 +16,13 @@ MX5 VENENO is a mod for the HeadRush MX5 (official firmware 2.7 + MX5 Bridge 0.7
     BD DI V3 ............ replaces Pitch Delay (bass SansAmp-style)
     B Dist 7000 vX ..... B Dist 7000 with new engine and modern metal presets
     Bass Big Muffin ...... replaces Tri Fuzz (bass fuzz, NORMAL / DRY / BASS BOOST modes)
+    NAM LITE ........... replaces Ring Mod (v16): the same NAM in LITE, only MODEL, IN GAIN and OUT GAIN; up to 2 PRO + 2 LITE per rig
 - Long IRs, fast NAM model switching, languages (EN/PT/ES/FR) and page 4 in Global Settings.
 
 === 2. WHERE THE PEDALS ARE ===
 In the Model Selector, above Amp:
 - NAM A2 PRO: direct shortcut.
+- NAM LITE: direct shortcut, right below NAM A2 PRO (v16).
 - CUSTOM IR: moved up, right below BASS (IR STARCZ and IR STARCZ (1024)).
 - BASS: tap to open the list (DROP STARCZ, SYNTH STARCZ, BD DI V3, B DIST 7000 VX, BASS BIG MUFFIN).
 The pedals also show in the factory categories (e.g. Drop Starcz under Expression, BD DI V3 under Reverb/Delay),
@@ -28,13 +30,20 @@ because inside they are still the factory pedals.
 
 === 3. NAM MODELS ===
 - Open USB Transfer (Global Settings) and copy .nam files into the NAM folder of the "HeadRush" drive.
-- When you leave USB Transfer (Sync), the MX5 numbers the new models ("NNN - name.nam") and creates NAM A2 PRO presets.
+- When you leave USB Transfer (Sync), the MX5 numbers the new models ("NNN - name.nam") and they show by name on the MODEL knob of NAM A2 PRO and NAM LITE (v16: the MX5 no longer creates one preset per model; presets are yours).
 - The app may restart once by itself after the Sync: this is normal.
 - Report: NAM/nam_sync_relatorio.txt. Broken models are moved to NAM/_com_defeito.
 - MODEL NAM picks the model; its name shows on the NAM A2 PRO screen.
 
 === 4. NAM GATE ===
 Default: -60 dB (since v10). Knob at minimum = OFF. If notes die too early, lower the GATE.
+
+=== 4a. LOW CUT AND BLEND (V15) ===
+The old MID Q knob is now LOW CUT: cuts lows from 20 to 120 Hz; at minimum = OFF. MID now has a fixed width.
+Rigs saved before V15: the old MID Q value now acts as LOW CUT. Check the low end of each rig.
+v16: on the first boot the "NNN - ..." presets made by older versions are removed (database copied first). Each NAM keeps a neutral "+DEFAULT" (model 0, 0 dB, flat EQ, LOW CUT OFF): pick it when you insert the pedal.
+BLEND: after power-on, the MX5 measures each model and aligns the clean signal with the NAM (delay and phase),
+so the lows add up instead of cancelling. The NAM screen shows "OFS" when a correction is applied ("INV" = inverted phase).
 
 === 4b. MODEL LOADING AFTER POWER-ON ===
 After power-on the MX5 prepares the NAM models in the background so switching is instant (~25 s with 68 models).
@@ -44,6 +53,9 @@ Switching models before that works, it just takes a moment longer. Safe limit: 1
 
 === 4c. NEW IN v10 ===
 Drop Starcz: splices redone for very low notes (drop A on a 5-string bass) and the delay no longer builds up on large drops. Power off: if the app crashes while closing after the power button, the MX5 still powers off (before, it could restart by itself or only blank the screen). No click when switching the mod pedals (NAM, Drop, Synth, B Dist, Big Muffin) or the IR on/off, nor when changing NAM models. IR on the main screen: 1 tap turns it on/off (like the pedals), 2 taps open the editor. "Restore the last state?" (when the MX5 was not shut down properly) is answered YES by itself in ~3 s (not with USB Audio on; to turn this off, create NAM/auto_sim_off.txt on the drive). The name is now "NAM A2 PRO".
+
+=== 4d. NEW IN v11 ===
+Tynder: new bass overdrive (it takes the place of Anxiety OD) (DRIVE, TONE, LEVEL and MODE TIGHT/RAW), with a large strip layout for touch. NAM A2 PRO: a .nam downloaded from TONE3000 sounds like its preview without much tweaking: the input/output level stored in the model is applied automatically (Page 4: "Calibrate dBu", on by default) and non-48 kHz models are resampled automatically. Rigs with NAM made in earlier versions may change level: adjust and save again. Bigger text on the mod's pedal screens. Expression pedal: wah, whammy and volume are auto-assigned to pedal A or B (whichever is free); the toe switch toggles A/B. ON PRESS (button at the top left of the tuner screen; tap to cycle OFF, FS1-2, ALL; OFF by default): FS1-2 = footswitches 1 and 2 act when you press down instead of on release (FS3 keeps its hold functions: tuner, looper); ALL = all three act on press. With On Press active, that switch has no hold or two-switch combos: set OFF to get them back. BASS tuner (on by default; the top right button on the tuner screen toggles BASS/NORMAL): reads down to B0 and Drop A0 with tenth-of-a-cent precision and shows note, octave and cents. Tynder presets: TY 01 Iron Tight to TY 08 Black Tar. NAM folder: if it is missing on the USB drive it is created automatically, with a LEIA-ME_NAM.txt; nothing that already exists is deleted. NEVER power on the MX5 holding FS2+FS3: that is the FACTORY RESET and erases rigs, NAM and IR.
 
 === 5. BASS BIG MUFFIN ===
 SUSTAIN, TONE and VOLUME. MODE (NORMAL, DRY, BASS BOOST) is on the pedal screen and applies to ALL rigs

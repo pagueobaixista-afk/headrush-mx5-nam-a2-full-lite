@@ -1,228 +1,230 @@
-<!-- MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
-# MX5 VENENO v10 — HeadRush MX5 con NAM, pedales nuevos y pantalla propia
+<!-- MX5 VENENO (MX5 NAM A2) - mod comunitario no oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
+# MX5 VENENO v11 — HeadRush MX5 con 4 NAM, pedales nuevos y pantallas propias
 
 [English](README.md) | [Português](README.pt-BR.md) | **Español**
 
-**Sirve para bajo y para guitarra.** Lo hizo un bajista, pensando primero en el bajo. Pero el NAM A2 PRO toca cualquier modelo `.nam`, de bajo o de guitarra, y todo lo demás de la MX5 sigue igual.
+**Sirve para bajo y para guitarra.** Lo hizo un bajista, pensando primero en el bajo. Pero el NAM toca cualquier modelo `.nam`, de bajo o de guitarra, y todo lo demás de la MX5 sigue igual.
 
-Firmware modificado para la **HeadRush MX5 (2.7)**. Toca modelos **NAM (Neural Amp Modeler)**, incluidos los **A2** completos, y trae pedales nuevos, una pantalla de control propia y varias correcciones para tocar en vivo.
+Firmware modificado para la **HeadRush MX5 (2.7)**. Toca modelos **NAM (Neural Amp Modeler)**, hasta **4 al mismo tiempo**, y trae pedales nuevos, pantallas propias, un afinador que lee el La grave y varias correcciones para tocar en vivo.
 
-<img src="docs/v10/rig.png" alt="Rig en la MX5 con NAM A2 PRO, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin e IR STARCZ" width="640">
+<img src="docs/v11/rig.png" alt="Rig en la MX5 con Tynder, Drop Starcz, Synth Starcz, B Dist 7000 vX, Bass Big Muffin, 2 NAM A2 PRO, 2 NAM LITE, BD DI V3 e IR STARCZ" width="640">
 
-*La pantalla de la MX5 en la v10, con todos los pedales del mod en el mismo rig.*
+*Un rig de la v11 con los 10 pedales del mod: 2 NAM A2 PRO y 2 NAM LITE sonando juntos.*
 
-> 💚 **Apoya el proyecto.** Cada versión lleva muchas horas de pruebas y cuesta mucho en uso de IA. Si el mod te ayudó, mira las [carteras al final de la página](#apoya-el-proyecto).
+> 💚 **Apoya el proyecto.** Cada versión lleva muchas horas de prueba y cuesta caro en uso de IA. Si el mod te ayudó, mira las [billeteras al final de la página](#apoya-el-proyecto).
 
 > **Aviso.** Firmware no oficial, sin relación con HeadRush/inMusic. Grabar firmware modificado es bajo tu propio riesgo y puede anular la garantía. Para volver al original, graba el actualizador oficial 2.7. Si la MX5 no enciende, mantén los footswitches 1+2 al encender y graba el actualizador oficial (2+3 borra los rigs).
 
-## 🎬 Cómo instalar y usar (video)
-
-[<img src="https://i.ytimg.com/vi/OqAevjbUEBo/hqdefault.jpg" alt="Video: cómo instalar y usar MX5 VENENO v10" width="480">](https://youtu.be/OqAevjbUEBo)
-
-[Ver en YouTube](https://youtu.be/OqAevjbUEBo): instalación completa y cómo usar los pedales (en portugués).
-
 ## Descargar
 
-Ve a **[Releases](../../releases/latest)** y descarga **`MX5_VENENO_v10.zip`**. Solo queda para descargar la versión más nueva.
+Ve a **[Releases](../../releases/latest)** y descarga **`MX5_VENENO_v11.zip`**. Solo la versión más nueva queda para descargar.
 
 El zip trae solo lo que es del proyecto: el **instalador**, el **MX-Edit** y los manuales. Ningún archivo de HeadRush va en el paquete.
 
-1. Extrae todo el zip en una carpeta.
-2. Haz doble clic en **`Instalar_MX5_VENENO_v10.exe`**. Descarga el actualizador **oficial** HeadRush MX5 2.7 del sitio de inMusic y arma la v10 en tu PC (1 a 3 minutos). Si Windows avisa, haz clic en *Más información* → *Ejecutar de todas formas*.
-3. Aparecen tres cosas junto al instalador:
-   - **`1_INSTALAR_MX5_VENENO_v10`**: el firmware listo para grabar;
+1. Extrae el zip entero en una carpeta.
+2. Haz doble clic en **`Instalar_MX5_VENENO_v11.exe`**. Descarga el actualizador **oficial** HeadRush MX5 2.7 del sitio de inMusic y arma la v11 en tu PC (1 a 3 minutos). Si Windows avisa, haz clic en *Más información* → *Ejecutar de todas formas*.
+3. Junto al instalador aparecen:
+   - **`1_INSTALAR_MX5_VENENO_v11`**: el firmware listo para grabar;
    - **`2_RESTAURAR_ORIGINAL_2.7`**: el actualizador oficial, para volver al original cuando quieras;
    - **`MX-Edit\arte`**: las portadas de los pedales para el editor.
-4. Cierra Wave Link, DAW, MX-Edit y otros programas de audio. En la MX5: **Global Settings → … → Firmware Update**. Espera a que la pantalla de actualización aparezca completa.
-5. Abre `FirmwareUpdater.exe` de la carpeta `1_INSTALAR_MX5_VENENO_v10` y haz clic en **Instalar MX5 VENENO v10**. No desconectes hasta que termine.
+4. Cierra Wave Link, el DAW, MX-Edit y otros programas de audio. En la MX5: **Global Settings → … → Firmware Update**. Espera a que la pantalla de actualización aparezca completa.
+5. Abre `FirmwareUpdater.exe` de la carpeta `1_INSTALAR_MX5_VENENO_v11` y haz clic en **Instalar MX5 VENENO v11**. No desconectes hasta que termine.
 
-Tus rigs y modelos NAM siguen en la MX5 después de la instalación.
+Tus rigs y modelos NAM siguen en la MX5 después de instalar. Si vienes de la v10, puedes grabar la v11 encima.
 
-## ¿Sirve para guitarra?
+> **Si vienes de la v10:** los presets automáticos "NNN - nombre" del NAM ya no existen (MODEL elige el modelo por el nombre) y el antiguo MID Q ahora es LOW CUT (apagado en tus presets y rigs antiguos). El primer arranque tarda un poco más por eso; la MX5 hace una copia de la base antes de cambiar nada. Aun así, guarda tu propio backup antes de actualizar.
 
-**Sí.** El NAM A2 PRO toca cualquier modelo `.nam` (ampli, pedal o ampli + caja), de bajo o de guitarra. Los amplis, cajas, efectos y rigs de fábrica siguen iguales. Los pedales pensados para bajo (Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin) quedan juntos en la pestaña **BASS**. Quien toca guitarra puede simplemente no usarlos.
+## MX5 2.7 original × MX5 VENENO v11
 
-## Qué trae la v10
+| | **2.7 original** | **VENENO v11** |
+|---|---|---|
+| Modelos NAM | no tiene | **hasta 4 por rig** (2 NAM A2 PRO + 2 NAM LITE), A2 FULL y LITE, igual al NAM oficial |
+| Cambio de modelo NAM | — | sin silencio y sin chasquido (~25 ms), modelos ya listos en memoria |
+| Archivos `.nam` de 44,1 / 96 kHz | — | convertidos a 48 kHz automáticamente |
+| Volumen entre modelos | — | calibración dBu del `.nam` + EQUAL VOLUME |
+| Pedales de bajo | pocos | **Tynder, Drop Starcz, Synth Starcz, BD DI V3, B Dist 7000 vX, Bass Big Muffin** |
+| Drop Tune | ataque lento, agudos apagados | **Drop Starcz**: ataque más rápido, afinación firme hasta el La grave, agudos conservados |
+| IR | solo los primeros 43 ms del archivo, solo 48 kHz | **IR entero (hasta 12 s)**, acepta 44,1 kHz, volumen ajustado solo |
+| Afinador | no muestra el La grave (A0) | **modo BASS**: lee desde A0 con nota, octava y cents |
+| Footswitch | actúa al soltar | **ON PRESS**: actúa al pisar (FS1-2 o todos) |
+| Rozar el pedal | cambia el rig | **RIG HOLD**: un toque corto (< 150 ms) no cambia el rig |
+| Cabecera del rig | — | **EXP A/B y BPM** con pulso del tempo y TAP en pantalla |
+| Medidor de entrada/salida | solo en la pantalla IN | **I/O METER** junto a los conectores IN y OUT |
+| Procesador | casi todo en 1 núcleo | NAM con núcleos propios; uso de cada núcleo y temperatura en la Página 4 |
+| Pantallas | portadas de fábrica | **portadas propias para todos los pedales**, pantallas nuevas de inicio, actualización y apagado |
+| Idioma | inglés | EN, PT, **ES** y FR |
+| Apagar | podía reiniciarse sola o solo apagar la pantalla | apaga siempre, con pantalla **SYSTEM OFF** |
+| Memoria interna | — | copias de seguridad de la base limitadas: la memoria ya no se llena |
+
+## Los pedales del mod
+
+<img src="docs/v11/pedais.png" alt="Portadas de los pedales del mod" width="800">
 
 | Pedal | Ocupa el lugar de | Para qué sirve |
 |---|---|---|
-| **NAM A2 PRO** | 8-Bit Crush | Toca modelos NAM, con EQ, BLEND y GATE |
+| **NAM A2 PRO** | 8-Bit Crush | Toca modelos NAM con EQ, **LOW CUT**, BLEND, GATE y LITE/AUTO/FULL |
+| **NAM LITE** 🆕 | Ring Mod | NAM liviano: MODEL, IN GAIN y OUT GAIN. Para tener más NAM en el mismo rig |
+| **Tynder** 🆕 | Anxiety OD | Overdrive de bajo con modo TIGHT o RAW y 8 presets |
 | **Drop Starcz** | Panner | Baja la afinación de 1 a 12 semitonos, con ataque rápido |
 | **Synth Starcz** | Smart Harm | Synth que sigue lo que tocas, con 3 bancos de sonidos |
-| **BD DI V3** | Pitch Delay | Previo de bajo estilo SansAmp, con 9 presets |
+| **BD DI V3** | Pitch Delay | Preamp de bajo estilo SansAmp, con 9 presets |
 | **B Dist 7000 vX** | B Dist 7000 | Distorsión de bajo con motor nuevo y 12 presets de metal moderno |
 | **Bass Big Muffin** | Tri Fuzz | Fuzz de bajo con los modos NORMAL, DRY y BASS BOOST |
 | **IR STARCZ** | IR / IR (1024) | Toca el IR entero (hasta 12 s), acepta 44,1 kHz y ajusta el volumen solo |
 
-Los pedales de fábrica que cedieron su lugar los usan poco los bajistas. El Drop Tune de fábrica sigue ahí, igual.
+Los pedales de fábrica que dejaron su lugar a estos son poco usados por bajistas. El Drop Tune y el Anxiety OD V2 de fábrica siguen ahí, iguales.
 
 ### Dónde encontrarlos
 
-En el selector de pedales, encima de Amp, están el atajo **NAM A2 PRO**, la pestaña **BASS** (que abre la lista de pedales de bajo) y el **CUSTOM IR**.
+En el selector de pedales, encima de Amp, están los atajos **NAM A2 PRO** y **NAM LITE**, la pestaña **BASS** (pedales de bajo) y **CUSTOM IR**.
 
-<img src="docs/v10/seletor_bass.png" alt="Selector de pedales con NAM A2 PRO, pestaña BASS y CUSTOM IR" width="480">
+<img src="docs/v11/seletor.png" alt="Selector de pedales con NAM A2 PRO, NAM LITE, pestaña BASS y CUSTOM IR" width="480">
 
-### Encender, apagar y editar
+En la pantalla principal, **1 toque** en el pedal lo enciende o apaga y **2 toques rápidos** abren su pantalla de control.
 
-En la pantalla principal, **1 toque** en el pedal lo enciende o lo apaga y **2 toques rápidos** abren la pantalla de control. En la v10 el IR también funciona así.
+## Qué hay de nuevo en la v11
 
-## Los pedales, uno por uno
+### NAM LITE: hasta 4 NAM en el mismo rig 🆕
 
-### NAM A2 PRO
+<img src="docs/v11/nam_lite.png" alt="Pantalla del NAM LITE" width="560">
 
-<img src="docs/v10/nam.png" alt="Pantalla del NAM A2 PRO" width="560">
+Un NAM liviano, solo con lo esencial: **MODEL**, **IN GAIN** y **OUT GAIN**, como en el plugin TONE3000. Siempre corre en tamaño LITE con el motor SIMD, unas 5 veces más liviano que el FULL (83 µs contra 462 µs por bloque en la prueba de la MX5).
 
-| En la pantalla | Qué hace |
-|---|---|
-| **MODEL NAM** | Elige el modelo (`<` y `>`). Muestra el nombre, el número y el tipo (A2 FULL/LITE, tasa). |
-| **LITE / AUTO / FULL** | Tamaño del modelo. **FULL** suena igual que el NAM oficial. **LITE** pesa menos. **AUTO** elige solo. |
-| **INPUT / OUTPUT** | Ganancia que entra al modelo y volumen que sale. |
-| **BLEND** | Mezcla el bajo limpio con el NAM. 100% = solo NAM. |
-| **GATE** | Corta el ruido cuando no tocas. Por defecto −60 dB. En el mínimo queda apagado. |
-| **BASS / MID / MID FREQ / MID Q / TREBLE** | EQ del NAM. **PRE** o **POST** elige si va antes o después del modelo. |
+- Caben **2 NAM A2 PRO + 2 NAM LITE** en el mismo rig. Medido en la MX5 con los 4 encendidos: promedio de ~270 µs por bloque de 1 ms y **ningún bloque atrasado** (con los pedales pesados apagados; ver Limitaciones).
+- El encoder físico cambia **1 modelo por clic**.
+- Abajo aparece **MODELOS LISTOS** o **CARGANDO MODELOS**, como en el PRO.
+- Solo los modelos A2 tienen versión LITE.
 
-Abajo, la pantalla muestra cuántos modelos tienes y el **límite seguro (150)**. Después de encender, muestra en amarillo **CARGANDO MODELOS: N/68 (~X S)** mientras la MX5 prepara los modelos para que el cambio sea instantáneo, y en verde **MODELOS LISTOS** cuando termina (~25 s con 68 modelos). Cambiar antes funciona, solo tarda un instante más.
+### NAM A2 PRO: LOW CUT y BLEND alineado
 
-**Cómo poner modelos:** en Global Settings, abre **USB Transfer**, copia los `.nam` a la carpeta `NAM` del drive de la MX5 y toca **Sync**. La MX5 numera los archivos nuevos (`NNN - nombre`), crea los presets y la app se reinicia sola una vez. No es un bloqueo: no apagues.
+<img src="docs/v11/nam_pro.png" alt="Pantalla del NAM A2 PRO con LOW CUT" width="560">
 
-Se pueden usar **dos NAM en el mismo rig**, cada uno con un modelo.
+> ⚠️ **MID Q pasó a ser LOW CUT.** En esta versión se sacrificó el control MID Q y se transformó en LOW CUT. Por eso el **primer arranque de la v11 tarda un poco más**: la MX5 hace una copia de la base y corrige los presets y rigs que usaban MID Q, dejando el LOW CUT apagado. Solo ocurre si venías de versiones anteriores con el NAM A2 PRO; una instalación desde cero no pasa por esto. Después, revisa el EQ de tus rigs con NAM.
 
-### Drop Starcz
+- **LOW CUT** (nuevo): corta graves de 20 a 120 Hz, 12 dB por octava. En el mínimo queda **OFF**. Ocupa el lugar del antiguo MID Q; el MID ahora tiene ancho fijo (Q 0,8).
+- **BLEND alineado:** muchos modelos (sobre todo de drive) invierten la fase y, al mezclar con el bajo limpio, el grave se cancelaba. Ahora la MX5 mide sola el retardo y la fase de cada modelo y alinea la señal limpia. Con BLEND al 50%, los graves de 35–90 Hz volvieron **+2 a +9 dB** en esos modelos.
+- **Nombre correcto en pantalla:** el nombre viene de la posición en la lista, y MODEL se detiene en el último modelo en vez de dar la vuelta.
+- **Sin preset por modelo:** MODEL elige el modelo por el nombre. Cada NAM tiene un preset **+DEFAULT** neutro para empezar.
+- **Cambio más rápido:** motor SIMD de TONE3000 en LITE y reserva de modelos lista en segundos.
+- **`.nam` de 44,1 o 96 kHz** ahora suenan en la afinación correcta (conversión a 48 kHz solo cuando hace falta).
+- **Calibración dBu:** si el `.nam` trae los niveles de calibración, la MX5 los usa. El modelo de TONE3000 suena como sonaba allí, sin ajustar mucho.
 
-<img src="docs/v10/drop.png" alt="Pantalla del Drop Starcz" width="560">
+### Tynder 🆕
 
-| En la pantalla | Qué hace |
-|---|---|
-| **DROP** | Cuánto baja: de −1 a −12 semitonos (−12 = una octava). |
-| **TIMBRE** | 0% = crudo, 50% = neutro, 100% = más medios y cuerpo. |
-| **LEVEL** | Volumen, de −12 a +12 dB. |
-| **TCHUG** | Realza la púa apagada con la palma: ataque más fuerte, cola más seca. 0% = apagado. |
-| **TIGHT** | Corta el grave suelto para que el riff quede firme. |
+<img src="docs/v11/tynder.png" alt="Pantalla del Tynder" width="560">
 
-En la v10 se rehicieron los empalmes para notas muy graves (drop A en el bajo de 5 cuerdas), y el retraso ya no crece en drops grandes.
+Overdrive de bajo con **DRIVE**, **TONE** y **LEVEL**, y **MODE** TIGHT (pasa bajos, grave firme) o RAW (pasa altos, más ataque). Trae 8 presets (TY 01 Iron Tight … TY 08 Black Tar).
 
-### Synth Starcz
+### Drop Starcz nuevo
 
-<img src="docs/v10/synth.png" alt="Pantalla del Synth Starcz" width="560">
+Motor rehecho para notas muy graves. Medido en la MX5, de Down 1 a Down 5:
+- **afinación firme:** error de hasta 1,3 cent (Down 1 a 4), sin que la nota "nade";
+- **ataque:** 9 de cada 10 notas salen en hasta ~14 ms, contra ~20 ms en el Drop Tune de fábrica;
+- **agudos:** −2,5 dB en 6–12 kHz, contra −9,8 dB en fábrica.
 
-Synth de bajo que sigue lo que tocas, con 3 bancos de sonidos (**CLASSIC**, **DUBSTEP** y **STARCZ**) y presets listos. **EFFECT** y **DIRECT** hacen la mezcla entre el synth y el bajo limpio, y **SENS** ajusta la sensibilidad a tu forma de tocar (MIN, BAJA, MED, ALTA).
+### Afinador BASS
 
-### BD DI V3
+<img src="docs/v11/afinador.png" alt="Afinador con la tecla BASS" width="560">
 
-<img src="docs/v10/bddi.png" alt="Pantalla del BD DI V3" width="560">
+El afinador de fábrica no muestra nada en el **La grave (A0)** del bajo de 5 cuerdas. Con **BASS** encendido, la MX5 lee desde A0 con nota, octava y cents (medido: 0,0 cent de error en A0, B0, D1, E1, A1, D2 y G2). **NORMAL** vuelve al afinador de fábrica.
 
-Previo de bajo estilo SansAmp: LEVEL, BLEND, TREBLE, PRESENCE, DRIVE, BASS, MID, MID SHIFT (500 Hz / 1 kHz), BASS SHIFT (40 / 80 Hz) y 6 **VOICINGS**. Viene con 9 presets.
+### Escenario: ON PRESS, RIG HOLD, EXP/BPM y medidores
 
-### B Dist 7000 vX
+<img src="docs/v11/in.png" alt="Pantalla IN con I/O METER, EXP/BPM, ON PRESS y RIG HOLD" width="560">
 
-<img src="docs/v10/bdist.png" alt="Pantalla del B Dist 7000 vX" width="560">
+Los cuatro botones están en la pantalla **IN** (2 toques en el bloque IN):
+- **ON PRESS** (OFF / FS1-2 / ALL): el footswitch actúa **al pisar**, no al soltar. Mantener 0,7 s deshace el toque y abre el menú del FS1, el Looper (FS2) o el afinador (FS3). *Experimental.*
+- **RIG HOLD**: protege contra roces. Un toque corto (menos de 150 ms) no cambia el rig. Mantener **FS2 1 s** abre el Looper y **FS3 1 s** abre el afinador, sin cambiar de rig.
+- **EXP / BPM** (OFF / ON / TAP): muestra en la cabecera qué pedal de expresión está activo (**A** amarillo, **B** rojo), el BPM con el pulso del tempo y, en TAP, acepta toques en pantalla para marcar el tempo.
+- **I/O METER**: medidores de entrada y salida junto a los conectores IN y OUT del rig.
 
-Distorsión de bajo con motor nuevo: DRIVE, BLEND, LEVEL, MASTER, EQ de 6 bandas, **ATTACK** (CUT / FLAT / BOOST) y **GRUNT** (LOW / FLAT / HIGH). Viene con 12 presets de metal moderno ("vX 01" a "vX 12").
+> 💬 **Pedidos de la comunidad:** la letra **A/B** en la cabecera, que cambia al pisar el clic del pedal de expresión, el **BPM en pantalla** y el **TAP tempo en pantalla** fueron pedidos de usuarios en los comentarios de YouTube. ¡Gracias a todos!
 
-### Bass Big Muffin
+### Pantallas nuevas
 
-<img src="docs/v10/bigmuff.png" alt="Pantalla del Bass Big Muffin" width="560">
+Portadas propias para todos los pedales, del mismo tamaño y con el nombre legible. Pantallas nuevas de inicio, actualización y apagado.
 
-SUSTAIN, TONE y VOLUME. El **MODE** (NORMAL, DRY, BASS BOOST) está en la pantalla del pedal y vale para todos los rigs. El DRY mezcla todo el sonido limpio con el fuzz, como en el pedal de verdad.
+<img src="docs/v11/abertura.png" alt="Inicio de la v11" width="380"> <img src="docs/v11/desliga.jpg" alt="Pantalla SYSTEM OFF" width="380">
 
-### IR STARCZ
+### Más seguro
 
-<img src="docs/v10/ir.png" alt="Pantalla del IR STARCZ" width="560">
+- **Memoria interna protegida:** antes de cada cambio en la base, la MX5 guarda como máximo 1 copia por tipo, solo copia si hay espacio libre y borra copias vacías o repetidas. Varios Factory Reset seguidos ya no llenan la memoria.
+- Idiomas **PT, ES y FR** rehechos y verificados.
 
-De fábrica, la MX5 usa solo el comienzo del archivo de IR (43 ms) y tira el resto. En la v10 **suena el IR entero (hasta 12 s)**, funcionan archivos de **44,1 kHz** y el **volumen se ajusta solo**.
+## Los pedales de la v10 siguen
 
-![IR largo: lo que tocaba la MX5 y lo que toca la v10](docs/v10/ir_es.png)
+**Synth Starcz**, **BD DI V3**, **B Dist 7000 vX**, **Bass Big Muffin** e **IR STARCZ** funcionan como en la v10. Detalles en el [manual](instalador/payload/files/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.txt).
+
+**Cómo poner modelos NAM:** en Global Settings, abre **USB Transfer**, copia los `.nam` a la carpeta `NAM` del disco de la MX5 y toca **Sync**. La MX5 numera los archivos nuevos (`NNN - nombre`) y la app se reinicia sola una vez. No es un cuelgue: no apagues.
 
 ## Página 4 de Global Settings
 
-<img src="docs/v10/pagina4.png" alt="Página 4 de Global Settings" width="560">
+<img src="docs/v11/pagina4.png" alt="Página 4 de Global Settings" width="560">
 
-Todo lo del mod en un solo lugar:
-- espacio interno y papelera, con botón para vaciarla;
-- **EQUAL VOLUME**: mismo volumen entre los modelos NAM (usa el volumen grabado en cada `.nam`);
-- cuántos modelos NAM están listos y cuántos IR usan tus rigs pero ya no existen;
-- aviso y botón para volver a encender el motor NAM si la protección contra bloqueos lo apaga;
-- uso de cada núcleo del procesador, temperatura, tiempo encendido y tensión de la fuente;
-- **idioma**: EN, PT, ES o FR. Los términos técnicos que todo músico usa quedan en inglés.
+Espacio interno y papelera, **EQUAL VOLUME** (mismo nivel entre modelos), **CALIBRATE DBU** (usa la calibración del `.nam`), modelos NAM listos e IRs que faltan, uso total y de cada núcleo (pantalla, audio, NAM, IR/reserva), temperatura, tiempo encendido, tensión de la fuente, cómo entrar en recuperación e **idioma** (EN, PT, ES, FR).
 
 ## Comparaciones
 
-### NAM: igual al oficial
+### NAM: mismo sonido que el oficial, más rápido
 
-![NAM A2 en la MX5: diferencia con el NAM oficial y tiempo de procesamiento](docs/nam-a2-v8.png)
+![NAM en la MX5 VENENO v11: diferencia con el NAM oficial y tiempo por bloque](docs/v11/nam_igual_es.png)
 
-**A la izquierda:** cuánto difiere el sonido del NAM oficial, con el mismo modelo y el mismo DI. En **FULL** la diferencia es solo redondeo de punto flotante: es el mismo sonido. **A la derecha:** cuánto de cada bloque de 1 ms de audio ocupa el NAM. El motor del NAM es el mismo desde la v8.
+En cada arranque la MX5 prueba sus motores contra el NAM oficial (NeuralAmpModelerCore) con el mismo modelo y usa el más rápido que da el mismo resultado. En la v11 el **LITE** usa el motor **SIMD** de TONE3000 y el **FULL** el MLA. La diferencia queda 123–126 dB bajo el pico, solo redondeo: el mismo sonido, con 28% (LITE) y 37% (FULL) menos proceso que el motor oficial.
 
-### Cambio de modelo sin hueco en el sonido
+### IR entero
 
-Los modelos quedan listos en la memoria antes de que los necesites. En la v8 el sonido desaparecía por más de 1 segundo. En la v10 el volumen baja y vuelve en ~25 ms, sin silencio y sin chasquido.
+![IR largo: lo que tocaba la MX5 y lo que toca el mod](docs/v10/ir_es.png)
 
-![Cambio de modelo: v8 vs v10](docs/v10/troca_es.png)
-
-### Drop Starcz × Drop Tune de fábrica
-
-Mismo riff de bajo, 4 semitonos abajo. Con el Drop Tune de fábrica, la mitad de las notas sale con hasta **12 ms** de retraso. Con el Drop Starcz de la v10, con hasta **~3 ms**. En las notas más lentas la diferencia también es grande: 9 de cada 10 notas salen en 58 ms en la fábrica y en 30 ms en el Drop Starcz.
-
-![Retraso del ataque: drop de fábrica vs Drop Starcz](docs/v10/drop_es.png)
-
-*Fábrica: medido en la MX5. v10: el código del Drop Starcz ejecutado en el PC con el mismo audio. El número antiguo de 2,5 ms era de una versión de prueba, antes de las correcciones contra los chasquidos en las notas graves.*
-
-### Gate del NAM: por qué −60 dB
-
-Con −40 dB (el valor antiguo), el gate cortaba un cuarto de la nota. Con **−60 dB** la nota queda casi entera (95%) y el ruido en reposo baja a −95 dBFS, prácticamente silencio.
-
-![Gate del NAM: sonido mantenido y ruido](docs/v10/gate_es.png)
-
-### Cuánto procesador usa cada pedal
-
-La MX5 tiene 4 núcleos. De fábrica casi todo corre en uno solo. En el mod, el NAM tiene un núcleo solo para él, el Synth corre en el núcleo del audio y el último núcleo prepara los modelos y calcula la cola del IR.
-![Uso del procesador por pedal](docs/v10/cpu_es.png)
-
-## Otras correcciones de la v10
-
-- **Sin chasquido** al encender y apagar los pedales del mod (NAM, Drop, Synth, B Dist, Big Muffin) y el IR, ni al cambiar de modelo NAM.
-- **"¿Restaurar el último estado?"** (cuando la MX5 no se apagó bien) se responde **SÍ** solo en ~3 s. Para desactivarlo, crea `NAM/auto_sim_off.txt` en el drive. No funciona con el USB Audio activado.
-- **Botón de apagado:** si la app se bloquea al cerrar, la MX5 se apaga igual. Antes podía volver a encender sola o solo apagar la pantalla.
-- Los nombres del mod aparecen también en el footswitch y en Hardware Assign.
-
-<img src="docs/v10/abertura_v10.png" alt="Pantalla de inicio de la v10" width="300">
+### Grabación por USB (probada)
+Probado en la v11 el 13/12/2026: la MX5 graba en el PC por USB con normalidad, con el looper y el NAM sonando.
+- Usa **Line 1/2 (HeadRush MX5)**: 44,1 kHz, estéreo, 24 bits. Es el sonido del rig ya procesado.
+- 30 segundos grabados sin huecos, cortes ni muestras perdidas.
+- La Line 3/4 trae solo ruido bajo, sin el sonido del rig. Para grabar el rig, usa la Line 1/2.
+- En Windows, usa el driver de HeadRush y elige la MX5 como entrada en tu programa de grabación. Activa el **USB Audio** en la MX5 antes de abrir el programa.
+- Pueden aparecer uno o dos clics en el primer segundo, al empezar la grabación; después el sonido queda limpio.
+- Con el USB Audio activado, MX-Edit no se comunica con la MX5. Desactiva el USB Audio para usar el editor.
 
 ## MX-Edit (editor en el PC)
 
-El paquete trae el **MX-Edit portátil**, que no necesita instalación. Reconoce la v10 y muestra los nombres, las portadas y los controles de los pedales del mod. Conecta la MX5 por USB con el **USB Audio apagado** y abre `MX-Edit.exe`. Fork del [MX-Edit de TicT4x](https://github.com/TicT4x/MX-Edit) (MIT): [pagueobaixista-afk/MX-Edit](https://github.com/pagueobaixista-afk/MX-Edit).
+El paquete trae el **MX-Edit portátil**, que no necesita instalación. Reconoce la v11 y muestra los nombres, las portadas y los controles de los pedales del mod. Conecta la MX5 por USB con el **USB Audio apagado** y abre `MX-Edit.exe`. Fork del [MX-Edit de TicT4x](https://github.com/TicT4x/MX-Edit) (MIT): [pagueobaixista-afk/MX-Edit](https://github.com/pagueobaixista-afk/MX-Edit).
 
 ## Limitaciones conocidas
 
+- **ON PRESS** manteniendo el pedal es experimental: el rig cambia y vuelve antes de abrir el menú.
+- **Límite del procesador:** con los 4 NAM encendidos, los pedales pesados (**Synth Starcz**, **Drop Starcz** y **BD DI V3**) hacen que el sonido se entrecorte o distorsione. Probado en la MX5: con todos los pedales del mod encendidos caben **3 NAM** (1 NAM A2 PRO en FULL + 2 NAM LITE); el cuarto NAM satura el procesador. Para usar los 4 NAM, deja esos pedales pesados apagados.
 - El USB Audio en Windows necesita el driver de HeadRush.
-- El SÍ automático de "Restaurar" no funciona con el USB Audio activado.
-- Por encima de 150 modelos NAM la MX5 no se bloquea, pero parte de los modelos no queda lista para el cambio instantáneo.
+- Por encima de 150 modelos NAM la MX5 no se cuelga, pero parte de los modelos no queda lista para el cambio instantáneo.
+
+## No lo intentes en casa 🎮
+
+<img src="docs/v11/limite_2lite.png" alt="Rig al límite: todos los pedales del mod encendidos, 3 NAM y solo el segundo NAM A2 PRO apagado" width="560">
+
+Este es el rig al límite: todos los pedales del mod encendidos, con 1 NAM A2 PRO en FULL y 2 NAM LITE sonando. Solo el segundo NAM A2 PRO está apagado. Si armas este rig y enciendes ese NAM, el procesador se satura y tu bajo se convierte en música de videojuego averiado. Es broma, no lo intentes en casa (y mucho menos en el show).
 
 ## Fuentes y créditos
 
-- [lolgab/headrush-nam-mod](https://github.com/lolgab/headrush-nam-mod): el mod de NAM para HeadRush en el que se basa este (GPLv3).
-- [tone-3000/embedded](https://github.com/tone-3000/embedded): motores A2 Lite/Full (MIT).
-- [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): implementación de referencia del NAM (MIT).
+- [lolgab/headrush-nam-mod](https://github.com/lolgab/headrush-nam-mod): el mod de NAM para HeadRush en el que se basa (GPLv3).
+- [tone-3000/nam-a2-engine](https://github.com/tone-3000/nam-a2-engine) (antes tone-3000/embedded): motores A2 Lite/Full y SIMD (MIT).
+- [sdatkinson/NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore): implementación de referencia de NAM (MIT).
 - [HiFi-LoFi/FFTConvolver](https://github.com/HiFi-LoFi/FFTConvolver): convolución usada en el IR largo (MIT).
 - MX5 Bridge 0.7 y MX-Edit, de [TicT4x](https://github.com/TicT4x/MX-Edit): acceso a la MX5 por USB y editor en el PC (MIT).
-- En las primeras versiones: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3), que juntó NAM y Bridge en una sola imagen, y [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3), que mostró cómo cambiar las imágenes de los pedales en la pantalla.
-
-El código de la v10 está en este repositorio: `motor/` (motor y pedales; `motor/v10` tiene el código completo del hook), `firmware/v92/` (pantallas y armado del firmware) e `instalador/` (instalador y generación del paquete).
+- En las primeras versiones: [SiulGalvan/Headrush-Forge-Patcher](https://github.com/SiulGalvan/Headrush-Forge-Patcher) (GPLv3) e [iosumurillo/GIGBOARD_NAM_AMP_PNG](https://github.com/iosumurillo/GIGBOARD_NAM_AMP_PNG) (GPLv3).
 
 HeadRush y MX5 son marcas de inMusic. Los nombres de pedales citados son solo referencia de estilo. Este proyecto no tiene relación con el fabricante.
 
 ## Licencia
 
-GPLv3, como derivado de headrush-nam-mod. Mira `LICENSE`. Estudia e inspírate dando crédito al autor; no copies de forma abusiva ([AVISO_IA.md](AVISO_IA.md)).
+GPLv3, como derivado de headrush-nam-mod. Ver `LICENSE`. Estudia e inspírate con crédito al autor; no copies de forma abusiva ([AVISO_IA.md](AVISO_IA.md)).
 
 ## Apoya el proyecto
 
-Este mod se hace en el tiempo libre y se prueba de verdad en ensayo y escenario, con la ayuda de una IA de pago. Cada versión lleva muchas horas y mucho dinero en uso de IA. Si el mod te ayudó, cualquier valor ayuda.
+Este mod se hace en el tiempo libre y se prueba de verdad en ensayo y escenario, con ayuda de una IA paga. Cada versión lleva muchas horas y mucho dinero en uso de IA. Si el mod te ayudó, cualquier monto ayuda.
 
 | Red | Monedas | Dirección |
 |---|---|---|
 | **EVM**: Ethereum, BNB Smart Chain, Base, Arbitrum One, Optimism, Polygon PoS, Avalanche C-Chain | ETH, BNB, POL, AVAX, USDC, USDT | `0x1770c92B3B7fD682d0Df14eAbd862C3af42eA063` |
 | **Solana** | SOL, USDC, USDT (SPL) | `4mgzTVfnSBbGwgm6JbHr3BuES8hZT8YWZDN3J5DJNNim` |
 
-Confirma la red antes de enviar: una moneda enviada por la red equivocada puede perderse. Exploradores: [Etherscan](https://etherscan.io/address/0x1770c92B3B7fD682d0Df14eAbd862C3af42eA063) · [Solscan](https://solscan.io/account/4mgzTVfnSBbGwgm6JbHr3BuES8hZT8YWZDN3J5DJNNim)
+Revisa la red antes de enviar: una moneda enviada por la red equivocada se puede perder. Exploradores: [Etherscan](https://etherscan.io/address/0x1770c92B3B7fD682d0Df14eAbd862C3af42eA063) · [Solscan](https://solscan.io/account/4mgzTVfnSBbGwgm6JbHr3BuES8hZT8YWZDN3J5DJNNim)
 
 ¡Gracias! 🤘

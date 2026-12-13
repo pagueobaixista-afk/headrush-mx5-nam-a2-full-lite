@@ -16,6 +16,7 @@ Item {
     property int selected: -1
     property int editing: -1
     property int tick: 0
+    property real fs: 1.0   // [v11] escala das letras (Tynder usa maior)
     // lista plana dos controles (ordem de navegacao do encoder)
     function flat() { var a = []; for (var r = 0; r < rows.length; ++r) for (var i = 0; i < rows[r].items.length; ++i) a.push(rows[r].items[i]); return a; }
     function rowStart(r) { var s = 0; for (var i = 0; i < r; ++i) s += rows[i].items.length; return s; }
@@ -78,42 +79,51 @@ Item {
                             border.color: panel.editing === uid ? "#fff0c9" : chosen ? panel.accent : "#3e4044"
                             border.width: chosen ? 2 : 1
 
+                            property bool strip: !!rowItem.row.strip   // [v11] tira na largura toda: nome a esquerda, valor a direita
+                            // [v11] letras ~2x, ajustadas ao tamanho de cada quadro (encolhem sozinhas se nao couber)
+                            property real ls: strip ? 14 * panel.fs : Math.max(14, Math.min(28, height * 0.24))
+                            property real vs: strip ? 20 * panel.fs : Math.max(20, Math.min(44, height * 0.40))
+                            property real ly: strip ? (height - ls) / 2 - 4 : height > 80 ? 8 : 5
                             Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                y: tile.height > 80 ? 10 : 6
+                                x: tile.strip ? 14 : 4; width: tile.strip ? tile.width * 0.4 : tile.width - 8
+                                y: tile.ly; height: tile.ls + 2
+                                horizontalAlignment: tile.strip ? Text.AlignLeft : Text.AlignHCenter
+                                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
                                 text: tile.c.label
-                                color: "#eee9dc"; font.pixelSize: 14; font.bold: true
+                                color: "#eee9dc"; font.pixelSize: tile.ls; font.bold: true
                             }
                             Text {
                                 visible: tile.c.kind === "knob"
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                y: tile.height > 80 ? 32 : 24
-                                width: tile.width - 8; height: 28; horizontalAlignment: Text.AlignHCenter
+                                x: tile.strip ? tile.width * 0.4 : 4
+                                y: tile.strip ? (tile.height - height) / 2 - 4 : tile.ly + tile.ls + 1
+                                width: tile.strip ? tile.width * 0.6 - 14 : tile.width - 8; height: tile.vs + 4
+                                horizontalAlignment: tile.strip ? Text.AlignRight : Text.AlignHCenter
                                 fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
                                 text: tile.t >= 0 && tile.c.kind === "knob" ? tile.c.text() : ""
-                                color: panel.accent; font.pixelSize: tile.height > 80 ? 24 : 20
+                                color: panel.accent; font.pixelSize: tile.vs
                             }
                             Rectangle {
                                 visible: tile.c.kind === "knob"
-                                x: 10; y: tile.height - 14; width: tile.width - 20; height: 5; radius: 2; color: "#44464a"
-                                Rectangle { height: 5; radius: 2; color: panel.accent
+                                x: 10; y: tile.height - 12; width: tile.width - 20; height: 6; radius: 3; color: "#44464a"
+                                Rectangle { height: 6; radius: 3; color: panel.accent
                                     width: parent.width * Math.max(0, Math.min(1, tile.t >= 0 && tile.c.kind === "knob" ? tile.c.pos() : 0)) }
                             }
                             Row {
                                 visible: tile.c.kind === "switch"
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                y: tile.height - height - 7
+                                x: tile.strip ? tile.width * 0.3 : (tile.width - width) / 2
+                                y: tile.strip ? 7 : tile.height - height - 6
                                 spacing: 3
                                 Repeater {
                                     model: tile.c.kind === "switch" ? tile.c.options.length : 0
                                     Rectangle {
                                         property bool on: tile.t >= 0 && tile.c.index() === index
-                                        width: (tile.width - 14 - 3 * (tile.c.options.length - 1)) / tile.c.options.length
-                                        height: Math.min(38, tile.height - 30); radius: 4
+                                        width: ((tile.strip ? tile.width * 0.7 : tile.width) - 14 - 3 * (tile.c.options.length - 1)) / tile.c.options.length
+                                        height: tile.strip ? tile.height - 14 : Math.max(26, tile.height - tile.ls - 20); radius: 4
                                         color: on ? panel.accent : "#303237"
-                                        Text { anchors.centerIn: parent; width: parent.width - 4; horizontalAlignment: Text.AlignHCenter
+                                        Text { anchors.centerIn: parent; width: parent.width - 6; height: parent.height; horizontalAlignment: Text.AlignHCenter
+                                            verticalAlignment: Text.AlignVCenter
                                             fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; text: tile.c.options[index]
-                                            color: parent.on ? "#151515" : "#e6e4de"; font.pixelSize: 14; font.bold: parent.on }
+                                            color: parent.on ? "#151515" : "#e6e4de"; font.pixelSize: Math.min(26, parent.height * 0.55); font.bold: parent.on }
                                         MouseArea { anchors.fill: parent; onClicked: { panel.selected = tile.uid; tile.c.pick(index); panel.tick++ } }
                                     }
                                 }
@@ -121,18 +131,20 @@ Item {
                             Item {
                                 visible: tile.c.kind === "step"
                                 anchors.fill: parent
-                                Text { x: 46; width: tile.width - 92; y: tile.height > 80 ? 32 : 24; horizontalAlignment: Text.AlignHCenter
-                                    fontSizeMode: Text.HorizontalFit; minimumPixelSize: 15; height: 28
+                                property real ss: Math.max(20, Math.min(40, tile.height * 0.34))
+                                Text { x: 46; width: tile.width - 92; y: tile.ly + tile.ls + 1; horizontalAlignment: Text.AlignHCenter
+                                    fontSizeMode: Text.HorizontalFit; minimumPixelSize: 15; height: parent.ss + 4
                                     elide: Text.ElideRight; text: tile.t >= 0 && tile.c.kind === "step" ? tile.c.text() : ""
-                                    color: panel.accent; font.pixelSize: 24 }
-                                Text { x: 46; width: tile.width - 92; y: tile.height > 80 ? 62 : 50; horizontalAlignment: Text.AlignHCenter
+                                    color: panel.accent; font.pixelSize: parent.ss }
+                                Text { x: 46; width: tile.width - 92; y: tile.ly + tile.ls + parent.ss + 6; horizontalAlignment: Text.AlignHCenter
+                                    fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; height: Math.min(20, tile.height * 0.18) + 2
                                     elide: Text.ElideRight; visible: !!tile.c.sub
-                                    text: tile.t >= 0 && tile.c.sub ? tile.c.sub() : ""; color: "#9a978f"; font.pixelSize: 13 }
+                                    text: tile.t >= 0 && tile.c.sub ? tile.c.sub() : ""; color: "#9a978f"; font.pixelSize: Math.min(20, tile.height * 0.18) }
                                 Repeater {
                                     model: tile.c.kind === "step" ? 2 : 0
                                     Rectangle { x: index ? tile.width - 44 : 6; y: (tile.height - 38) / 2 + 6; width: 38; height: 38; radius: 4
                                         color: "#303237"
-                                        Text { anchors.centerIn: parent; text: index ? ">" : "<"; color: panel.accent; font.pixelSize: 24; font.bold: true }
+                                        Text { anchors.centerIn: parent; text: index ? ">" : "<"; color: panel.accent; font.pixelSize: 30; font.bold: true }
                                         MouseArea { anchors.fill: parent; onClicked: { panel.selected = tile.uid; if (index) tile.c.next(); else tile.c.prev(); panel.tick++ } } }
                                 }
                             }

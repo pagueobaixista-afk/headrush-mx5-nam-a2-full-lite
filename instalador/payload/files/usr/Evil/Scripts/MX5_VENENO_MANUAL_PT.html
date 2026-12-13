@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!-- MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Ver AVISO_IA.md. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MX5 VENENO v10 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MX5 VENENO v11 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</title>
 <style>body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.5;background:#111;color:#e8e8e8}h1{color:#44F511;font-size:1.5em}h2{color:#ff6a55;border-bottom:1px solid #333;padding-bottom:4px;margin-top:28px}pre{background:#1c1c1c;padding:10px;border-radius:6px;overflow:auto}li{margin:4px 0}</style></head>
-<body><h1>MX5 VENENO v10 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</h1>
+<body><h1>MX5 VENENO v11 — MANUAL E PERGUNTAS FREQUENTES (PT-BR)</h1>
 <p>Mod comunitario NAO OFICIAL por @JOHNSTARCZ (Starcz), 2026. Use por sua conta e risco.</p>
 <p>Este arquivo e recolocado pela MX5 a cada partida: suas alteracoes nele se perdem.</p>
 <h2>0. EDICAO ESPECIAL PARA BAIXO</h2>
-<p>A v10 e a edicao da MX5 VENENO pensada para BAIXO. GUITARRISTAS: o NAM A2 PRO funciona igual para guitarra</p>
+<p>A v11 e a edicao da MX5 VENENO pensada para BAIXO. GUITARRISTAS: o NAM A2 PRO funciona igual para guitarra</p>
 <p>(qualquer modelo .nam). Os recursos pensados para baixo ficam reunidos na aba BASS do seletor de pedais.</p>
 <h2>1. O QUE E</h2>
 <p>A MX5 VENENO e um mod da HeadRush MX5 (firmware oficial 2.7 + MX5 Bridge 0.7) feito para BAIXO:</p>
@@ -17,6 +17,7 @@ Drop Starcz ........ no lugar do Panner (drop de afinacao)
 Synth Starcz ....... no lugar do Smart Harm
 BD DI V3 ............ no lugar do Pitch Delay (estilo SansAmp de baixo)
 B Dist 7000 vX ............ no lugar do B Dist 7000 (motor novo)
+NAM LITE .................. no lugar do Ring Mod (v16: NAM em LITE, MODEL / IN GAIN / OUT GAIN)
 Bass Big Muffin ...... no lugar do Tri Fuzz (fuzz de baixo, modos NORMAL / DRY / BASS BOOST)
 </pre>
 <ul>
@@ -24,20 +25,27 @@ Bass Big Muffin ...... no lugar do Tri Fuzz (fuzz de baixo, modos NORMAL / DRY /
 <h2>2. ONDE ACHAR OS PEDAIS</h2>
 <p>No seletor de pedais (Model Selector), acima de Amp:</p>
 <ul>
-<li>NAM A2 PRO: atalho direto.<li>BASS: toque para abrir a lista (DROP STARCZ, SYNTH STARCZ, BD DI V3, B DIST 7000 VX, BASS BIG MUFFIN).<li>CUSTOM IR: subiu para logo abaixo do BASS (IR STARCZ e IR STARCZ (1024)).</ul>
+<li>NAM A2 PRO: atalho direto.<li>NAM LITE: atalho direto, logo abaixo do NAM A2 PRO (v16).<li>BASS: toque para abrir a lista (DROP STARCZ, SYNTH STARCZ, BD DI V3, B DIST 7000 VX, BASS BIG MUFFIN).<li>CUSTOM IR: subiu para logo abaixo do BASS (IR STARCZ e IR STARCZ (1024)).</ul>
 <p>Os pedais tambem aparecem nas categorias de fabrica (ex.: o Drop Starcz fica em Expression, o BD DI V3 em Reverb/Delay),</p>
 <p>porque por dentro continuam sendo os pedais de fabrica.</p>
 <h2>3. MODELOS NAM</h2>
 <ul>
-<li>Abra o USB Transfer (Global Settings) e copie os arquivos .nam para a pasta NAM do drive "HeadRush".<li>Ao sair do USB Transfer (Sync), a MX5 numera os modelos novos ("NNN - nome.nam") e cria presets do NAM A2 PRO.<li>O app pode reiniciar sozinho uma vez depois do Sync: e normal.<li>Relatorio: NAM/nam_sync_relatorio.txt. Modelos com defeito vao para NAM/_com_defeito.<li>MODEL NAM escolhe o modelo; o nome aparece na tela do NAM A2 PRO.</ul>
+<li>Abra o USB Transfer (Global Settings) e copie os arquivos .nam para a pasta NAM do drive "HeadRush".<li>Ao sair do USB Transfer (Sync), a MX5 numera os modelos novos ("NNN - nome.nam") e eles aparecem pelo nome no knob MODEL do NAM A2 PRO e do NAM LITE (v16: a MX5 nao cria mais um preset por modelo; os presets ficam livres para voce).<li>O app pode reiniciar sozinho uma vez depois do Sync: e normal.<li>Relatorio: NAM/nam_sync_relatorio.txt. Modelos com defeito vao para NAM/_com_defeito.<li>MODEL NAM escolhe o modelo; o nome aparece na tela do NAM A2 PRO.</ul>
 <h2>4. GATE DO NAM</h2>
 <p>Padrao: -60 dB (desde a v10). No minimo do botao = OFF. Se o som "morre" rapido, abaixe o GATE.</p>
+<h2>4a. LOW CUT E BLEND (V15)</h2>
+<p>O antigo MID Q virou LOW CUT: corta graves de 20 a 120 Hz; no minimo = OFF. O MID agora tem largura fixa.<br>
+Rigs salvos antes da V15: o valor que estava no MID Q passa a valer como LOW CUT. Confira o grave de cada rig.<br>
+v16: na primeira partida saem os presets "NNN - ..." que versoes antigas criaram (copia do banco antes). Fica o "+DEFAULT" de cada NAM, neutro (modelo 0, 0 dB, EQ plano, LOW CUT OFF): escolha ele ao inserir o pedal.<br>
+BLEND: depois de ligar, a MX5 mede cada modelo e alinha o sinal limpo com o NAM (atraso e fase),<br>
+para o grave somar em vez de cancelar. A tela do NAM mostra "OFS" quando ha correcao ("INV" = fase invertida).</p>
 <h2>4b. CARREGAMENTO DOS MODELOS DEPOIS DE LIGAR</h2>
 <p>Depois de ligar, a MX5 prepara os modelos NAM em segundo plano para a troca ser instantanea (~25 s com 68 modelos).</p>
 <p>A tela do NAM mostra "CARREGANDO MODELOS: N/68 (~X S)" em amarelo e depois "MODELOS PRONTOS: 68/68" em verde.</p>
 <p>Trocar de modelo antes disso funciona, so demora um instante a mais. Limite seguro: 150 modelos (a tela mostra</p>
 <p>"N / 150 MODELOS"); acima disso a MX5 nao trava, mas parte dos modelos nao fica pronta para troca instantanea.</p>
 <h2>4c. NOVIDADES DA v10</h2><p>Drop Starcz: emendas refeitas para notas bem graves (drop A no baixo de 5 cordas) e o atraso nao cresce mais em drops grandes. Desligar: se o app travar ao fechar depois do botao de desligar, a MX5 desliga mesmo assim (antes podia religar sozinha ou so apagar a tela). Sem estalo ao ligar/desligar os pedais do mod (NAM, Drop, Synth, B Dist, Big Muffin) e o IR, nem ao trocar de modelo NAM. IR na tela principal: 1 toque liga/desliga (como os pedais), 2 toques abrem o editor. "Restaurar o ultimo estado?" (quando a MX5 nao foi desligada direito) e respondido SIM sozinho em ~3 s (nao vale com USB Audio ligado; para desligar, crie NAM/auto_sim_off.txt no drive). O nome agora e "NAM A2 PRO".</p>
+<h2>4d. NOVIDADES DA v11</h2><p>Tynder: novo overdrive de baixo (fica no lugar do Anxiety OD) (DRIVE, TONE, LEVEL e MODE TIGHT/RAW), com tela de tiras grandes para o toque. NAM A2 PRO: o modelo .nam baixado do TONE3000 soa como no preview, sem regular muito: o nivel de entrada/saida gravado no modelo e aplicado sozinho (Pagina 4: &quot;Calibrate dBu&quot;, ligado por padrao) e modelos que nao sao de 48 kHz sao convertidos sozinhos. Rigs com NAM feitos em versoes anteriores podem mudar de volume: ajuste e salve de novo. Letras maiores nas telas dos pedais do mod. Pedal de expressao: wah, whammy e volume se ligam sozinhos ao pedal A ou B (o que estiver livre); a ponta do pedal troca entre A e B. ON PRESS (botao no canto esquerdo da tela do afinador; toque para trocar OFF, FS1-2, ALL; OFF por padrao): FS1-2 = os footswitches 1 e 2 agem ao pisar, e nao ao soltar (o FS3 mantem as funcoes de segurar: afinador, looper); ALL = os tres agem ao pisar. Com o modo ligado, aquele footswitch perde o segurar e as combinacoes de dois botoes: volte para OFF para recuperar. Afinador BASS (ligado por padrao; botao no canto direito da tela do afinador troca BASS/NORMAL): le ate o B0 e o A0 de Drop com precisao de decimo de cent e mostra nota, oitava e cents. Presets do Tynder: TY 01 Iron Tight a TY 08 Black Tar. Pasta NAM: se faltar no drive USB ela e criada sozinha, com um LEIA-ME_NAM.txt; nada que ja exista e apagado. NUNCA ligue a MX5 segurando FS2+FS3: isso e o RESET DE FABRICA e apaga rigs, NAM e IR.</p>
 <h2>5. BASS BIG MUFFIN</h2>
 <p>SUSTAIN, TONE e VOLUME. O MODE (NORMAL, DRY, BASS BOOST) fica na tela do pedal e vale para TODOS os rigs</p>
 <p>(o pedal de fabrica so tem 3 controles). DRY mistura o som limpo inteiro com o fuzz, como no pedal real.</p>

@@ -5,6 +5,7 @@
 // cada item usa o atalho do ListSelectorPanel (p.namGo: procura o bloco nativo nas categorias e abre a lista dele).
 // v9.6: a aba passa a se chamar BASS; o NAM A2 PRO sai dela e vira um atalho proprio, acima da aba (toque direto).
 // v10: atalho IR STARCZ entre o NAM A2 PRO e o BASS (tirado na v10b: abria Reverb).
+// v16: atalho NAM LITE (Ring Mod) logo abaixo do NAM A2 PRO e acima do BASS (pedido do usuario 12/12).
 // v10b: a categoria nativa Custom IR sobe para logo abaixo do BASS (a linha original dela e escondida no ListSelectorPanel).
 import QtQuick 2.2
 
@@ -16,16 +17,18 @@ Column {
     property bool aberta: false
     spacing: sp
     // altura explicita: o Loader do ListSelectorPanel usa item.height para empurrar o botao Amp
-    height: 3 * bh + 2 * sp + (aberta ? pedais.length * (bh + sp) : 0)
+    height: 4 * bh + 3 * sp + (aberta ? pedais.length * (bh + sp) : 0)
     readonly property var todas: ["Distortion", "Modulation", "Expression", "Dynamics/EQ", "Reverb/Delay", "Pitch"]
     readonly property var nam: ["NAM A2 PRO", "8-Bit Crush", ["Distortion"]]
+    readonly property var lite: ["NAM LITE", "Ring Mod", ["Modulation"]]
     readonly property string ci: "Custom IR"   // nome nativo da categoria
     readonly property var pedais: [
         ["DROP STARCZ", "Panner", ["Modulation", "Expression", "Dynamics/EQ"]],
         ["SYNTH STARCZ", "Smart Harm", ["Modulation"]],
         ["BD DI V3", "Pitch Delay", todas],
         ["B DIST 7000 VX", "B Dist 7000", ["Distortion"]],
-        ["BASS BIG MUFFIN", "Tri Fuzz", ["Distortion"]]
+        ["BASS BIG MUFFIN", "Tri Fuzz", ["Distortion"]],
+        ["TYNDER", "Anxiety OD", ["Distortion"]]
     ]
 
     function botao(item, aperto) { return aperto ? "#44F511" : item ? "#2c2d30" : "#3b3b3d"; }
@@ -45,6 +48,24 @@ Column {
         Text {
             anchors.right: parent.right; anchors.rightMargin: 14; height: parent.height; verticalAlignment: Text.AlignVCenter
             text: ">"; color: atNam.pressed ? "black" : "white"; font.pixelSize: 26; font.bold: true
+        }
+    }
+
+    // v16: atalho proprio do NAM LITE (Ring Mod), mesma cara do NAM A2 PRO, beirada na cor da tela dele
+    MouseArea {
+        id: atLite
+        width: aba.width; height: aba.bh
+        onClicked: if (aba.p) aba.p.namGo(aba.lite[1], aba.lite[2])
+        Rectangle { anchors.fill: parent; color: aba.botao(false, atLite.pressed) }
+        Rectangle { width: 6; height: parent.height; color: "#3fd0c9"; visible: !atLite.pressed }
+        Text {
+            x: 20; height: parent.height; verticalAlignment: Text.AlignVCenter
+            text: aba.lite[0]; color: atLite.pressed ? "black" : "white"
+            font.pixelSize: 28; font.letterSpacing: 1.8
+        }
+        Text {
+            anchors.right: parent.right; anchors.rightMargin: 14; height: parent.height; verticalAlignment: Text.AlignVCenter
+            text: ">"; color: atLite.pressed ? "black" : "white"; font.pixelSize: 26; font.bold: true
         }
     }
 

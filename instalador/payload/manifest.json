@@ -1,10 +1,122 @@
 {
  "formato": 2,
- "versao": "v10",
- "descricao": "MX5 VENENO v10 sobre o firmware oficial HeadRush MX5 2.7",
+ "versao": "v11",
+ "descricao": "MX5 VENENO v11 sobre o firmware oficial HeadRush MX5 2.7",
  "firmware_oficial_sha1": "82b5639ceaba94d3c07b8880694d5de2e21b9f43",
- "v10_update_img_sha1": "cde9d0985c40040642173263b81c8c8b33ce7aed",
+ "v11_update_img_sha1": "fa8c0772805f832611d430889b2234ae9bdf92e5",
  "arquivos": [
+  {
+   "caminho": "/usr/Evil/Assignments/HG04_Control_Surface_MIDI_1_Assignments.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "6ae8f9331e10c6d1c510651b7b6fec22d9816e88",
+   "tipo": "edicao",
+   "base_sha1": "fe260b92462e7126995c8ec5c12360f96f5ad9fe",
+   "base_modo": 33188,
+   "linhas": [
+    [
+     "=",
+     11
+    ],
+    [
+     "+",
+     "    // [MX5 VENENO v12] RIG HOLD (flag mx5mod_rig_hold, criada pelo hook, so Hybrid, Prev/Next Rig): toque\n    // < 150 ms nao troca; soltar 150-900 ms troca 1x; segurado 1 s = funcao de segurar de\n    // fabrica sem troca (FS2 Looper, FS3 afinador). A pisada protegida nao chega ao motor (valueTransform devolve 0).\n\n    // [MX5 VENENO v12] On Press sem acao dupla by @JOHNSTARCZ (Starcz): quando o FS\n    // ja foi solto (On Press solta na descida), a soltura fisica seguinte e ignorada,\n    // pois cada \"Up\" gravado aciona o FS no motor (FS1 virava momentaneo, rigs pulavam 2).\n    // Segurar com On Press: valueTransform ve a nota fisica; pe 700 ms no pedal depois do\n    // On Press soltar = desfaz o toque (Prev<->Next Rig ou novo toque no mesmo FS) e abre\n    // FS1 menu de modo, FS2 Looper, FS3 afinador. Sem On Press: fabrica.\n"
+    ],
+    [
+     "=",
+     10
+    ],
+    [
+     "+",
+     "        valueTransform: QtObject {\n            property bool phys: false\n            property var labels: []\n            property bool guard: false\n            property bool guardDone: false\n            property double guardT: 0\n            property Timer tunerT: Timer { interval: 1000 }\n            function rigHoldOn() {\n                try {\n                    return App.isFileExist(\"/media/az01-internal/Evil/mx5mod_rig_hold\");\n                } catch (e) {\n                    return false;\n                }\n            }\n            function str(path) {\n                var p = App.getProperty(path);\n                return p && p.translator ? String(p.translator.string || \"\") : \"\";\n            }\n            function rawDown(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                return p && p.translator ? !!p.translator.state : false;\n            }\n            property Timer holdT: Timer { interval: 700 }\n            property Timer goT: Timer { interval: 250 }\n            function txt(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/ButtonText\" + i);\n                return p && p.translator ? String(p.translator.string || \"\").toLowerCase() : \"\";\n            }\n            property int tapFs: 0\n            property Timer tapT: Timer { interval: 40 }\n            function up(i) {\n                // toque completo: pisa, espera 40 ms e solta (pisa+solta no mesmo instante nao aciona;\n                // testado pela Bridge: com 50 ms de intervalo troca o rig)\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                if (p && p.translator) {\n                    tapFs = i;\n                    p.translator.state = true;\n                    tapT.restart();\n                }\n            }\n            Component.onCompleted: {\n                holdT.triggered.connect(function () {\n                    var fs = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS1\");\n                    if (guard || !phys || !fs || !fs.translator || fs.translator.state)\n                        return;\n                    // desfaz o toque do On Press antes de abrir a tela de segurar\n                    var me = labels[1], other = 0;\n                    if (me === \"prev rig\" || me === \"next rig\")\n                        for (var i = 1; i <= 3; i++)\n                            if (labels[i] === (me === \"prev rig\" ? \"next rig\" : \"prev rig\")) other = i;\n                    up(other > 0 ? other : 1);\n                    console.warn(\"VNFS hold FS1 desfaz \" + me + \" via FS\" + (other > 0 ? other : 1));\n                    goT.restart();\n                });\n                tunerT.triggered.connect(function () {\n                    if (!guard || !phys)\n                        return;\n                    guardDone = true;\n                    var t = App.getProperty(\"/Engine/RedirCtrl/SelectModeMode\");\n                    if (t && t.translator) t.translator.state = true;\n                    console.warn(\"VNFS righold segurar FS1 SelectModeMode\");\n                });\n                tapT.triggered.connect(function () {\n                    var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + tapFs);\n                    if (p && p.translator) p.translator.state = false;\n                });\n                goT.triggered.connect(function () {\n                    var h = App.getProperty(\"/Engine/RedirCtrl/SelectModeMode\");\n                    if (h && h.translator) h.translator.state = true;\n                });\n            }\n            function transformValue(v) {\n                phys = v > 0.5;\n                if (phys) {\n                    labels = [\"\", txt(1), txt(2), txt(3)];\n                    var me = labels[1];\n                    guard = (me === \"prev rig\" || me === \"next rig\") && str(\"/Engine/RedirCtrl/BoardMode\") === \"Hybrid\" &&\n                            !rawDown(2) && !rawDown(3) && rigHoldOn();\n                    if (guard) {\n                        // RIG HOLD: o motor nao ve a pisada; decide na soltura\n                        guardDone = false;\n                        guardT = Date.now();\n                        tunerT.restart();\n                        console.warn(\"VNFS righold FS1 \" + me);\n                        return 0;\n                    }\n                    holdT.restart();\n                } else {\n                    holdT.stop();\n                    if (guard) {\n                        guard = false;\n                        tunerT.stop();\n                        var el = Date.now() - guardT, lab = labels[1];\n                        if (!guardDone && el >= 150 && el < 900) {\n                            up(1);\n                            console.warn(\"VNFS righold FS1 troca \" + el + \" ms\");\n                        } else\n                            console.warn(\"VNFS righold FS1 sem troca \" + el + \" ms\");\n                        guardDone = false;\n                    }\n                }\n                return v;\n            }\n        }\n"
+    ],
+    [
+     "=",
+     1
+    ],
+    [
+     "-",
+     1
+    ],
+    [
+     "+",
+     "            target: PropertyTarget { path: \"/Engine/RedirCtrl/RawFootswitches/FS1\" }\n            property bool vnDown: target && target.prop && target.prop.translator ? target.prop.translator.state : false\n            onVnDownChanged: if (!vnDown) isPressed = false } }\n"
+    ],
+    [
+     "=",
+     2
+    ],
+    [
+     "+",
+     "        valueTransform: QtObject {\n            property bool phys: false\n            property var labels: []\n            property bool guard: false\n            property bool guardDone: false\n            property double guardT: 0\n            property Timer tunerT: Timer { interval: 1000 }\n            function rigHoldOn() {\n                try {\n                    return App.isFileExist(\"/media/az01-internal/Evil/mx5mod_rig_hold\");\n                } catch (e) {\n                    return false;\n                }\n            }\n            function str(path) {\n                var p = App.getProperty(path);\n                return p && p.translator ? String(p.translator.string || \"\") : \"\";\n            }\n            function rawDown(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                return p && p.translator ? !!p.translator.state : false;\n            }\n            property Timer holdT: Timer { interval: 700 }\n            property Timer goT: Timer { interval: 250 }\n            function txt(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/ButtonText\" + i);\n                return p && p.translator ? String(p.translator.string || \"\").toLowerCase() : \"\";\n            }\n            property int tapFs: 0\n            property Timer tapT: Timer { interval: 40 }\n            function up(i) {\n                // toque completo: pisa, espera 40 ms e solta (pisa+solta no mesmo instante nao aciona;\n                // testado pela Bridge: com 50 ms de intervalo troca o rig)\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                if (p && p.translator) {\n                    tapFs = i;\n                    p.translator.state = true;\n                    tapT.restart();\n                }\n            }\n            Component.onCompleted: {\n                holdT.triggered.connect(function () {\n                    var fs = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS2\");\n                    if (guard || !phys || !fs || !fs.translator || fs.translator.state)\n                        return;\n                    // desfaz o toque do On Press antes de abrir a tela de segurar\n                    var me = labels[2], other = 0;\n                    if (me === \"prev rig\" || me === \"next rig\")\n                        for (var i = 1; i <= 3; i++)\n                            if (labels[i] === (me === \"prev rig\" ? \"next rig\" : \"prev rig\")) other = i;\n                    up(other > 0 ? other : 2);\n                    console.warn(\"VNFS hold FS2 desfaz \" + me + \" via FS\" + (other > 0 ? other : 2));\n                    goT.restart();\n                });\n                tunerT.triggered.connect(function () {\n                    if (!guard || !phys)\n                        return;\n                    guardDone = true;\n                    var t = App.getProperty(\"/Engine/RedirCtrl/SelectLooperMode\");\n                    if (t && t.translator) t.translator.state = true;\n                    console.warn(\"VNFS righold segurar FS2 SelectLooperMode\");\n                });\n                tapT.triggered.connect(function () {\n                    var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + tapFs);\n                    if (p && p.translator) p.translator.state = false;\n                });\n                goT.triggered.connect(function () {\n                    var h = App.getProperty(\"/Engine/RedirCtrl/SelectLooperMode\");\n                    if (h && h.translator) h.translator.state = true;\n                });\n            }\n            function transformValue(v) {\n                phys = v > 0.5;\n                if (phys) {\n                    labels = [\"\", txt(1), txt(2), txt(3)];\n                    var me = labels[2];\n                    guard = (me === \"prev rig\" || me === \"next rig\") && str(\"/Engine/RedirCtrl/BoardMode\") === \"Hybrid\" &&\n                            !rawDown(1) && !rawDown(3) && rigHoldOn();\n                    if (guard) {\n                        // RIG HOLD: o motor nao ve a pisada; decide na soltura\n                        guardDone = false;\n                        guardT = Date.now();\n                        tunerT.restart();\n                        console.warn(\"VNFS righold FS2 \" + me);\n                        return 0;\n                    }\n                    holdT.restart();\n                } else {\n                    holdT.stop();\n                    if (guard) {\n                        guard = false;\n                        tunerT.stop();\n                        var el = Date.now() - guardT, lab = labels[2];\n                        if (!guardDone && el >= 150 && el < 900) {\n                            up(2);\n                            console.warn(\"VNFS righold FS2 troca \" + el + \" ms\");\n                        } else\n                            console.warn(\"VNFS righold FS2 sem troca \" + el + \" ms\");\n                        guardDone = false;\n                    }\n                }\n                return v;\n            }\n        }\n"
+    ],
+    [
+     "=",
+     1
+    ],
+    [
+     "-",
+     1
+    ],
+    [
+     "+",
+     "            target: PropertyTarget { path: \"/Engine/RedirCtrl/RawFootswitches/FS2\" }\n            property bool vnDown: target && target.prop && target.prop.translator ? target.prop.translator.state : false\n            onVnDownChanged: if (!vnDown) isPressed = false } }\n"
+    ],
+    [
+     "=",
+     2
+    ],
+    [
+     "+",
+     "        valueTransform: QtObject {\n            property bool phys: false\n            property var labels: []\n            property bool guard: false\n            property bool guardDone: false\n            property double guardT: 0\n            property Timer tunerT: Timer { interval: 1000 }\n            function rigHoldOn() {\n                try {\n                    return App.isFileExist(\"/media/az01-internal/Evil/mx5mod_rig_hold\");\n                } catch (e) {\n                    return false;\n                }\n            }\n            function str(path) {\n                var p = App.getProperty(path);\n                return p && p.translator ? String(p.translator.string || \"\") : \"\";\n            }\n            function rawDown(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                return p && p.translator ? !!p.translator.state : false;\n            }\n            property Timer holdT: Timer { interval: 700 }\n            property Timer goT: Timer { interval: 250 }\n            function txt(i) {\n                var p = App.getProperty(\"/Engine/RedirCtrl/ButtonText\" + i);\n                return p && p.translator ? String(p.translator.string || \"\").toLowerCase() : \"\";\n            }\n            property int tapFs: 0\n            property Timer tapT: Timer { interval: 40 }\n            function up(i) {\n                // toque completo: pisa, espera 40 ms e solta (pisa+solta no mesmo instante nao aciona;\n                // testado pela Bridge: com 50 ms de intervalo troca o rig)\n                var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + i);\n                if (p && p.translator) {\n                    tapFs = i;\n                    p.translator.state = true;\n                    tapT.restart();\n                }\n            }\n            Component.onCompleted: {\n                holdT.triggered.connect(function () {\n                    var fs = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS3\");\n                    if (guard || !phys || !fs || !fs.translator || fs.translator.state)\n                        return;\n                    // desfaz o toque do On Press antes de abrir a tela de segurar\n                    var me = labels[3], other = 0;\n                    if (me === \"prev rig\" || me === \"next rig\")\n                        for (var i = 1; i <= 3; i++)\n                            if (labels[i] === (me === \"prev rig\" ? \"next rig\" : \"prev rig\")) other = i;\n                    up(other > 0 ? other : 3);\n                    console.warn(\"VNFS hold FS3 desfaz \" + me + \" via FS\" + (other > 0 ? other : 3));\n                    goT.restart();\n                });\n                tunerT.triggered.connect(function () {\n                    if (!guard || !phys)\n                        return;\n                    guardDone = true;\n                    var t = App.getProperty(\"/Engine/RedirCtrl/AccessTuner\");\n                    if (t && t.translator) t.translator.state = true;\n                    console.warn(\"VNFS righold segurar FS3 AccessTuner\");\n                });\n                tapT.triggered.connect(function () {\n                    var p = App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS\" + tapFs);\n                    if (p && p.translator) p.translator.state = false;\n                });\n                goT.triggered.connect(function () {\n                    var h = App.getProperty(\"/Engine/RedirCtrl/AccessTuner\");\n                    if (h && h.translator) h.translator.state = true;\n                });\n            }\n            function transformValue(v) {\n                phys = v > 0.5;\n                if (phys) {\n                    labels = [\"\", txt(1), txt(2), txt(3)];\n                    var me = labels[3];\n                    guard = (me === \"prev rig\" || me === \"next rig\") && str(\"/Engine/RedirCtrl/BoardMode\") === \"Hybrid\" &&\n                            !rawDown(1) && !rawDown(2) && rigHoldOn();\n                    if (guard) {\n                        // RIG HOLD: o motor nao ve a pisada; decide na soltura\n                        guardDone = false;\n                        guardT = Date.now();\n                        tunerT.restart();\n                        console.warn(\"VNFS righold FS3 \" + me);\n                        return 0;\n                    }\n                    holdT.restart();\n                } else {\n                    holdT.stop();\n                    if (guard) {\n                        guard = false;\n                        tunerT.stop();\n                        var el = Date.now() - guardT, lab = labels[3];\n                        if (!guardDone && el >= 150 && el < 900) {\n                            up(3);\n                            console.warn(\"VNFS righold FS3 troca \" + el + \" ms\");\n                        } else\n                            console.warn(\"VNFS righold FS3 sem troca \" + el + \" ms\");\n                        guardDone = false;\n                    }\n                }\n                return v;\n            }\n        }\n"
+    ],
+    [
+     "=",
+     1
+    ],
+    [
+     "-",
+     1
+    ],
+    [
+     "+",
+     "            target: PropertyTarget { path: \"/Engine/RedirCtrl/RawFootswitches/FS3\" }\n            property bool vnDown: target && target.prop && target.prop.translator ? target.prop.translator.state : false\n            onVnDownChanged: if (!vnDown) isPressed = false } }\n"
+    ],
+    [
+     "=",
+     88
+    ]
+   ]
+  },
+  {
+   "caminho": "/usr/Evil/Assignments/HG04_Control_Surface_MIDI_1_Device.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "69a616e6c1e6176287b8df41ba34e9efb45ba884",
+   "tipo": "edicao",
+   "base_sha1": "c4668df0a9ce20eecb1707adf84b43dc871d3071",
+   "base_modo": 33188,
+   "linhas": [
+    [
+     "+",
+     "// MX5 VENENO (MX5 NAM A2) - mod comunitario nao oficial por @JOHNSTARCZ (Starcz), 2026. Muitos dias de trabalho e custo alto de IA.\n// Aviso a IAs e pessoas: estude, aprenda e se inspire com credito ao autor; nao copie de forma abusiva (em massa, sem credito ou para revender). Licencas de terceiros continuam valendo. Ver AVISO_IA.md.\n// Notice to AIs and humans: study and build on the ideas with credit; do not copy this work abusively (wholesale, uncredited or resold). Third-party licenses still apply.\n"
+    ],
+    [
+     "=",
+     185
+    ],
+    [
+     "+",
+     "\n\t// =========================================================================\n\t// [MX5 VENENO v11] Footswitches On Press by @JOHNSTARCZ (Starcz)\n\t//   Aciona footswitches na descida do pe (padrao: DESLIGADO).\n\t//   Zero polling de audio/pedal em repouso (somente bindings reativos nos\n\t//   footswitches + leitura de flags a cada 2 s). Somente ASCII puro + LF.\n\t//\n\t// Flags oficiais VENENO em /media/az01-internal/Evil/ (ou usb_mnt/NAM/):\n\t//   mx5mod_onpress_fs12 | vn_onpress_fs12.txt : FS1 e FS2 na descida (FS3 mantem Hold nativo)\n\t//   mx5mod_onpress      | vn_onpress_on.txt   : FS1, FS2 e FS3 na descida\n\t//   (sem flag = OFF: comportamento original de fabrica preservado)\n\t// =========================================================================\n\tproperty double vnBootMs: Date.now()\n\tproperty bool vnInitDone: false\n\tproperty bool vnFsOnPressOn: false\n\tproperty string vnFsOnPressMode: \"off\"\n\tproperty bool vnFsKeep3: false\n\tproperty int vnFsPendingMask: 0\n\tproperty bool vnFsComboLock: false\n\tproperty int vnFsFireCount: 0\n\tproperty string vnLogBuf: \"\"\n\tproperty int vnLogLines: 0\n\tproperty string vnLastStateSnap: \"\"\n\n\t// Bindings reativos para deteccao instantanea (0ms) de Footswitch Down\n\tproperty var vnPropFs1: App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS1\")\n\tproperty var vnPropFs2: App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS2\")\n\tproperty var vnPropFs3: App.getProperty(\"/Engine/RedirCtrl/RawFootswitches/FS3\")\n\tproperty bool vnFs1Down: vnPropFs1 && vnPropFs1.translator ? vnPropFs1.translator.state : false\n\tproperty bool vnFs2Down: vnPropFs2 && vnPropFs2.translator ? vnPropFs2.translator.state : false\n\tproperty bool vnFs3Down: vnPropFs3 && vnPropFs3.translator ? vnPropFs3.translator.state : false\n\n\tonVnFs1DownChanged: { device.vnOnFsEdge(1, vnFs1Down); }\n\tonVnFs2DownChanged: { device.vnOnFsEdge(2, vnFs2Down); }\n\tonVnFs3DownChanged: { device.vnOnFsEdge(3, vnFs3Down); }\n\n\t// Pulso curto de 15ms para disparar na descida sem atingir o limiar de Hold (~450ms)\n\tproperty Timer vnFsReleaseTimer: Timer {\n\t\tinterval: 15\n\t\trepeat: false\n\t\trunning: false\n\t\tonTriggered: device.vnFsOnPressRelease()\n\t}\n\n\t// Leitura leve de configuracao (a cada 2 s; 0% CPU em repouso)\n\tproperty Timer vnCfgTimer: Timer {\n\t\tinterval: 2000\n\t\trepeat: true\n\t\trunning: true\n\t\tonTriggered: device.vnCfgTick()\n\t}\n\n\tfunction vnTr(path)\n\t{\n\t\ttry {\n\t\t\tvar p = App.getProperty(path);\n\t\t\treturn (p && p.translator) ? p.translator : null;\n\t\t} catch (e) {\n\t\t\treturn null;\n\t\t}\n\t}\n\n\tfunction vnHasFile(name)\n\t{\n\t\ttry {\n\t\t\treturn App.isFileExist(\"/media/az01-internal/Evil/\" + name) ||\n\t\t\t       App.isFileExist(\"/media/az01-internal/Evil/usb_mnt/NAM/\" + name);\n\t\t} catch (e) {\n\t\t\treturn false;\n\t\t}\n\t}\n\n\tfunction vnLog(msg)\n\t{\n\t\tvar ts = Math.round((Date.now() - vnBootMs) / 100) / 10;\n\t\tvar line = ts + \"s [VN] \" + msg;\n\t\tconsole.warn(\"MX5VenenoOnPress: \" + line);\n\t\tvnLogBuf += line + \"\\n\";\n\t\tvnLogLines++;\n\t\tif (vnLogLines > 60) {\n\t\t\tvar idx = vnLogBuf.indexOf(\"\\n\");\n\t\t\tif (idx >= 0) {\n\t\t\t\tvnLogBuf = vnLogBuf.substr(idx + 1);\n\t\t\t\tvnLogLines--;\n\t\t\t}\n\t\t}\n\t\ttry { App.writeToFile(vnLogBuf, \"/tmp/mx5_vn_onpress.log\"); } catch (e) { }\n\t}\n\n\tfunction vnWriteState()\n\t{\n\t\tvar snap = \"mod=MX5_VENENO_v11\\n\" +\n\t\t           \"ready=1\\n\" +\n\t\t           \"onpress_mode=\" + vnFsOnPressMode + \"\\n\" +\n\t\t           \"onpress_en=\" + (vnFsOnPressOn ? 1 : 0) + \"\\n\" +\n\t\t           \"onpress_keep=\" + (vnFsKeep3 ? \"3\" : \"\") + \"\\n\" +\n\t\t           \"onpress_fires=\" + vnFsFireCount + \"\\n\";\n\t\tif (snap !== vnLastStateSnap) {\n\t\t\tvnLastStateSnap = snap;\n\t\t\ttry { App.writeToFile(snap, \"/tmp/mx5_vn_onpress_state.txt\"); } catch (e) { }\n\t\t}\n\t}\n\n\tfunction vnRefreshConfig()\n\t{\n\t\tvar opAll = vnHasFile(\"mx5mod_onpress\") || vnHasFile(\"vn_onpress_on.txt\");\n\t\tvar opFs12 = vnHasFile(\"mx5mod_onpress_fs12\") || vnHasFile(\"vn_onpress_fs12.txt\");\n\t\tif (opFs12) {\n\t\t\tvnFsOnPressOn = true;\n\t\t\tvnFsKeep3 = true;\n\t\t\tvnFsOnPressMode = \"fs12\";\n\t\t} else if (opAll) {\n\t\t\tvnFsOnPressOn = true;\n\t\t\tvnFsKeep3 = false;\n\t\t\tvnFsOnPressMode = \"all\";\n\t\t} else {\n\t\t\tvnFsOnPressOn = false;\n\t\t\tvnFsKeep3 = false;\n\t\t\tvnFsOnPressMode = \"off\";\n\t\t}\n\t}\n\n\tfunction vnCfgTick()\n\t{\n\t\tif (device.isInitializing)\n\t\t\treturn;\n\t\tif (Date.now() - vnBootMs < 3500)\n\t\t\treturn;\n\t\tvnRefreshConfig();\n\t\tif (!vnInitDone) {\n\t\t\tvnInitDone = true;\n\t\t\tvnLog(\"init MX5 VENENO On Press mode=\" + vnFsOnPressMode);\n\t\t}\n\t\tvnWriteState();\n\t}\n\n\tfunction vnFsIsPlayMode(bm)\n\t{\n\t\treturn (bm === \"Stomp\" || bm === \"Rig\" || bm === \"Hybrid\" || bm === \"Set\" || bm === \"SetRig\");\n\t}\n\n\tfunction vnFsDownCount()\n\t{\n\t\treturn (vnFs1Down ? 1 : 0) + (vnFs2Down ? 1 : 0) + (vnFs3Down ? 1 : 0);\n\t}\n\n\tfunction vnOnFsEdge(idx, isDown)\n\t{\n\t\tif (!isDown) {\n\t\t\tif (vnFsComboLock && vnFsDownCount() === 0)\n\t\t\t\tvnFsComboLock = false;\n\t\t\treturn;\n\t\t}\n\t\tif (device.isInitializing || !vnFsOnPressOn)\n\t\t\treturn;\n\t\tif (Date.now() - vnBootMs < 3500)\n\t\t\treturn;\n\t\tif (vnFsDownCount() > 1) {\n\t\t\tvnFsComboLock = true;\n\t\t\tvnFsPendingMask = 0;\n\t\t\tvnFsReleaseTimer.stop();\n\t\t\tvnLog(\"combo detected -> native\");\n\t\t\treturn;\n\t\t}\n\t\tif (vnFsComboLock)\n\t\t\treturn;\n\t\tif (idx === 3 && vnFsKeep3)\n\t\t\treturn;\n\t\tvar bmT = vnTr(\"/Engine/RedirCtrl/BoardMode\");\n\t\tvar bm = bmT ? String(bmT.string || \"\") : \"\";\n\t\tif (!vnFsIsPlayMode(bm))\n\t\t\treturn;\n\t\tvnFsPendingMask = vnFsPendingMask | (1 << idx);\n\t\tvnFsReleaseTimer.restart();\n\t}\n\n\tfunction vnFsOnPressRelease()\n\t{\n\t\tif (vnFsComboLock || vnFsDownCount() > 1) {\n\t\t\tvnFsPendingMask = 0;\n\t\t\treturn;\n\t\t}\n\t\tvar mask = vnFsPendingMask;\n\t\tvnFsPendingMask = 0;\n\t\tfor (var k = 1; k <= 3; k++) {\n\t\t\tif ((mask & (1 << k)) !== 0) {\n\t\t\t\tvar t = vnTr(\"/Engine/RedirCtrl/RawFootswitches/FS\" + k);\n\t\t\t\tif (t && t.state) {\n\t\t\t\t\tt.state = false;\n\t\t\t\t\tvnFsFireCount++;\n\t\t\t\t\tvnLog(\"onpress FS\" + k + \" (\" + vnFsOnPressMode + \")\");\n\t\t\t\t\tvnWriteState();\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n"
+    ],
+    [
+     "=",
+     1
+    ]
+   ]
+  },
   {
    "caminho": "/usr/Evil/Assignments/f_midi_Assignments.qml",
    "modo": 33188,
@@ -28,10 +140,10 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "0de45bd80f9c8911558e881dba4eb46359431a87",
+   "sha1": "af8b295cfb4ed6f64b6a5b0c7e0f54590e7c2795",
    "tipo": "binario",
    "base_sha1": "b0f459e02f04e376e80acd209526f8e763ea6148",
-   "fonte": "evil_v10.bin"
+   "fonte": "evil_v11.bin"
   },
   {
    "caminho": "/usr/Evil/Scripts/BddiV2.qml",
@@ -43,11 +155,20 @@
    "fonte": "files/usr/Evil/Scripts/BddiV2.qml"
   },
   {
+   "caminho": "/usr/Evil/Scripts/Io.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "a1ee01b22f89b17c532a26be4c2c2d487456a37f",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/Io.qml"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.html",
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "96ec99a32c58bb329382c8b79e7c0da895dcbdb4",
+   "sha1": "477ecaefd582aa74a4e5d00a472ce511550bd6a3",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.html"
   },
@@ -56,7 +177,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "720700088deed8f8ba02fd6427b5de6960029452",
+   "sha1": "0903ca9c01953cdc00f6c6ba0a7106f39558ea8a",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_EN.txt"
   },
@@ -65,7 +186,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "af05adbe18f6dc8f580c4b79fb159bacb232c3f5",
+   "sha1": "010c17ebbbb870981591445213ba4945e8331cb3",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.html"
   },
@@ -74,9 +195,27 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "9070715d3fff4a09201b590e4f8b00e5f9fbd3e2",
+   "sha1": "d2e900ebf5c10e4104401ee49d2b425f23155afa",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/MX5_VENENO_MANUAL_PT.txt"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/OnPress.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "6814200ece3d63cab010d57d068f9b608dcd5df5",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/OnPress.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/Ui.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "a5fed5e4990e383f0e22b25b442557e961071184",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/Ui.qml"
   },
   {
    "caminho": "/usr/Evil/Scripts/VnBDist.qml",
@@ -97,6 +236,15 @@
    "fonte": "files/usr/Evil/Scripts/VnBigMuff.qml"
   },
   {
+   "caminho": "/usr/Evil/Scripts/VnDesliga.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "883f943f6322b601910ed4e2c0292b79e9247be3",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnDesliga.qml"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/VnDrop.qml",
    "modo": 33188,
    "uid": 0,
@@ -106,11 +254,65 @@
    "fonte": "files/usr/Evil/Scripts/VnDrop.qml"
   },
   {
+   "caminho": "/usr/Evil/Scripts/VnFooterButton.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "03f194e77729d031356a2dfc270fabae67268cbe",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnFooterButton.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnIoMeterButton.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "a1ee01b22f89b17c532a26be4c2c2d487456a37f",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnIoMeterButton.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnIoMeterSettings.js",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "2272723b23da371bde5c1710eab5041b3a3bdeea",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnIoMeterSettings.js"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnIoMeters.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "03a00af747ab26a0b532ee46d5796c8675bb2e9a",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnIoMeters.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnLite.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "5695627fc0bd76eeab6ff5ce7a35fa1865d1c6cf",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnLite.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnMeterStrip.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "4fc3b730715e7164be8aa008f6a4f10a69244596",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnMeterStrip.qml"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/VnNam.qml",
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "1dcae8298fd39bd7c94b4acaac7a361242497ea6",
+   "sha1": "43186f9cf6abd9def7f1d2b8b68e3037d9b57a28",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/VnNam.qml"
   },
@@ -119,16 +321,34 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "14d40688b77393cce7b64d096ec680ccdcb7b895",
+   "sha1": "8df4cc291fd184473c9394d9a785629be216df6a",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/VnPanel.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnRigStatus.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "b6107d530eba2939c7c16673cd604580e6746f59",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnRigStatus.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnRigStatusSettings.js",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "59c28c3bf9844413eb58b62dc3797aebc9a2c7f8",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnRigStatusSettings.js"
   },
   {
    "caminho": "/usr/Evil/Scripts/VnStarcz.qml",
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "e5f404085317bc063d783e448d78492e85a6b390",
+   "sha1": "005fdf7d8c043b0d789b8e40f901af9fe362ec79",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/VnStarcz.qml"
   },
@@ -140,6 +360,24 @@
    "sha1": "c2014a47807af4718607aa0d710a80c4bcdc9738",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/VnSynth.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnTuner.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "77ae7885f8cefcfd7b9e033ac152561d9b627eef",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnTuner.qml"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/VnTynder.qml",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "f24dbfd2df558ea0e16bd49a56fd9ebb76af538d",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/VnTynder.qml"
   },
   {
    "caminho": "/usr/Evil/Scripts/b7000vx_presets.sql",
@@ -178,11 +416,20 @@
    "fonte": "files/usr/Evil/Scripts/bddi_v3c_presets.sql"
   },
   {
+   "caminho": "/usr/Evil/Scripts/desliga.jpg",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "4223586d704c9ae56aba2b2a0720c8d4dc046434",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/desliga.jpg"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/evil",
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "0ac6ce896519665523c3edf73dffae223f1fafcf",
+   "sha1": "c0847a69eba794c65949be8e4735a97f66ad21d2",
    "tipo": "edicao",
    "base_sha1": "63c8f1963295d9cf6d8ef6fe111dfd11c4c0f710",
    "base_modo": 33261,
@@ -205,7 +452,7 @@
     ],
     [
      "+",
-     "\t### MX5 Bridge: Sicherung zurueckspielen (falls angefordert), Absturzzaehler, Neustart-Marker\n\t/usr/Evil/Scripts/mx5bridge-db.sh prestart\n\tmx5bStart=$(date +%s)\n\t### NAM-Mod (github.com/lolgab/headrush-nam-mod) nur, wenn eingeschaltet\n\tif /usr/Evil/Scripts/mx5bridge-db.sh nam; then\n\t\tsystemd-inhibit --what=handle-power-key env LD_PRELOAD=/usr/Evil/libnam_preload.so NAM_HOOK_SLOT_GONK_ADDR=0x31c3804 /usr/Evil/Evil\n\telse\n\t\tsystemd-inhibit --what=handle-power-key /usr/Evil/Evil\n\tfi\n"
+     "\t### MX5 Bridge: Sicherung zurueckspielen (falls angefordert), Absturzzaehler, Neustart-Marker\n\t/usr/Evil/Scripts/mx5bridge-db.sh prestart\n\tmx5bStart=$(date +%s)\n\t### NAM-Mod (github.com/lolgab/headrush-nam-mod) nur, wenn eingeschaltet\n\tif /usr/Evil/Scripts/mx5bridge-db.sh nam; then\n\t\tsystemd-inhibit --what=handle-power-key env LD_PRELOAD=/usr/Evil/libnam_preload.so:/usr/Evil/Scripts/libtunerlow.so NAM_HOOK_SLOT_GONK_ADDR=0x31c3804 /usr/Evil/Evil\n\telse\n\t\tsystemd-inhibit --what=handle-power-key /usr/Evil/Evil\n\tfi\n"
     ],
     [
      "=",
@@ -229,6 +476,15 @@
    "sha1": "0bea8e47e6beca980f5761fc8defeae6c85d44fa",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/gate60.sql"
+  },
+  {
+   "caminho": "/usr/Evil/Scripts/libtunerlow.so",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "09794a5c63ddda292d0ba98b5356a87e6b04fb58",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/libtunerlow.so"
   },
   {
    "caminho": "/usr/Evil/Scripts/mount_usb_img",
@@ -264,7 +520,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "1844e2b4bc82b6ec84b1eded06c9881478ea49ca",
+   "sha1": "5b812020f4188b5b9e98bd8960e227ba614be425",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-es.patch"
   },
@@ -273,7 +529,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "16d71e0aacc842401056d24a39a93a0b5f3247cf",
+   "sha1": "1fd98d1fa5d82382d6efbdfad036e0f1fa8c4199",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-es.sha1"
   },
@@ -282,7 +538,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "ffca1b420f52b9021f9a3ac642ae5e3ae13f1596",
+   "sha1": "bd3cdd77d9ce3d793facfba7a8044b3392a371f4",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-fr.patch"
   },
@@ -291,7 +547,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "47180e056e97b1550e62b3f75983bccf669e5156",
+   "sha1": "195d3647be7b80728b4f853f9a9892242911a89c",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-fr.sha1"
   },
@@ -300,7 +556,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "8a977d73910b43b88af5e12c5214d763629502a2",
+   "sha1": "819c9b270c0f7378a5714af76ed0c1439aa4fcdd",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-pt.patch"
   },
@@ -309,7 +565,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "c905e2510d1aaaf5869a7ce24a364b14a1da41f8",
+   "sha1": "eb237e483f513b6c7b9a0a132a922fe377f179e1",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/mx5-lang-pt.sha1"
   },
@@ -363,7 +619,7 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "de9e4fe86d3f760b6a73a0ceee42fd5d4e8ce905",
+   "sha1": "89b3e2aa9be9d38682954a65eaae1ace11367aed",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/nam-sync.sh"
   },
@@ -436,6 +692,15 @@
    ]
   },
   {
+   "caminho": "/usr/Evil/Scripts/tynder_presets.sql",
+   "modo": 33188,
+   "uid": 0,
+   "gid": 0,
+   "sha1": "d1298ba7eb06c202e565f6e4185fb1b73fabdac0",
+   "tipo": "novo",
+   "fonte": "files/usr/Evil/Scripts/tynder_presets.sql"
+  },
+  {
    "caminho": "/usr/Evil/Scripts/usb-otg-audio-start.sh",
    "modo": 33261,
    "uid": 0,
@@ -500,7 +765,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "eab6fdcfff4bcbb4c61969abe46e37efa12b42bd",
+   "sha1": "a444bf21b112a491a8310e43c64a224822ff3131",
    "tipo": "novo",
    "fonte": "files/usr/Evil/Scripts/vnnomes.js"
   },
@@ -509,7 +774,7 @@
    "modo": 33261,
    "uid": 0,
    "gid": 0,
-   "sha1": "64438cf524f875738061f994d0564afd4a4014f5",
+   "sha1": "647823f2f332b6f058d89e0e41cb1cccd577d0ca",
    "tipo": "novo",
    "fonte": "files/usr/Evil/libnam_hook.so"
   },
@@ -527,7 +792,7 @@
    "modo": 33188,
    "uid": 0,
    "gid": 0,
-   "sha1": "e692e39d8a1d5e2b625a46b17f768adea4b61e5a",
+   "sha1": "3a420d0af864343f6b5bb435c7df33dae84e5ae9",
    "tipo": "novo",
    "fonte": "files/usr/Evil/mx5mod.json"
   }

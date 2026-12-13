@@ -9,10 +9,11 @@
 #  2) .nam que nao e um modelo valido (arquivo truncado, vazio, nao-JSON) vai para NAM/_com_defeito
 #  3) rigs: se a posicao de um modelo mudou (ex.: apagaram um do meio), o Resample do 8-Bit Crush
 #     (NAM A2 Pro) nos rigs salvos e corrigido para continuar no MESMO modelo (com copia do banco antes)
-#  4) um preset do 8-Bit Crush por modelo (nome = arquivo sem .nam, Resample = posicao/1000 (1 clique = 1 modelo) na ordem
-#     alfabetica, a mesma do libnam_hook), tudo neutro: INPUT/OUTPUT 0 dB, EQ plano, BLEND 100%,
-#     gate em -60 dB (valor guardado -30; a v9.6 aplica 30 dB abaixo), NAM A2 em FULL (Bit Mode A). Sem nivelamento de volume (cada um ajusta).
-#     Presets "NNN - ..." sem arquivo sao removidos; os "NNN - ..." antigos do Anxiety OD (v7) tambem
+#  4) [v16] NAO cria mais um preset por modelo: o knob MODEL do NAM A2 Pro e do NAM LITE anda 1 modelo por clique
+#     e mostra o nome. Os presets ficam livres para o usuario. Na primeira partida da v16, uma vez so (com copia),
+#     saem os presets "NNN - ..." que versoes antigas criaram no 8-Bit Crush e os de fabrica do Ring Mod (agora NAM LITE).
+#     Fica um "+DEFAULT" neutro em cada um (sem ele o pedal entra com os valores de fabrica: OUTPUT +12 dB etc.).
+#     Os "NNN - ..." antigos do Anxiety OD (v7) tambem saem
 #  5) com o aplicativo aberto (saida da transferencia USB) so os passos 1 e 2 rodam na hora: o
 #     aplicativo regrava o banco a partir da memoria ao terminar o proprio Sync, e o que fosse
 #     gravado antes disso se perderia. Os passos 3 e 4 rodam depois, num processo separado
@@ -88,54 +89,160 @@ OFSF=${NAM_SYNC_OFS:-/media/az01-internal/Evil/mx5mod_ofs3}; OFS0=0; [ -f "$OFSF
 BAK=${NAM_SYNC_BAK:-/media/az01-internal/Evil/nam_sync_antes_dos_rigs.db}
 SQL=/usr/Evil/Scripts/mx5bridge-sqlite3
 T=/tmp/nam_sync.$$
+# [v16] copia de seguranca antes de cada migracao (issue #4: copias repetidas lotaram a memoria interna):
+# no maximo 1 copia por tipo, reaproveita a que ja existe e confere, so copia com espaco livre (2x o banco + 1 MB)
+# e apaga a copia nova se a migracao falhar. Resultado em MIG_BAK.
+MIG_BAK=; MIG_NOVO=
+mig_backup() {
+    MIG_BAK=; MIG_NOVO=
+    _p="$DB.antes_$1"
+    for _f in "$_p".*; do [ -f "$_f" ] && [ ! -s "$_f" ] && rm -f "$_f"; done
+    _k=$(ls -t "$_p".* 2>/dev/null | head -n 1)
+    for _f in "$_p".*; do [ -f "$_f" ] && [ "$_f" != "$_k" ] && rm -f "$_f"; done
+    if [ -n "$_k" ] && [ "$("$SQL" -readonly "$_k" 'pragma quick_check' 2>/dev/null)" = ok ]; then MIG_BAK=$_k; return 0; fi
+    [ -n "$_k" ] && rm -f "$_k"
+    _need=$(( $(wc -c < "$DB") / 512 + 1024 ))
+    _free=$(df -k "${DB%/*}" 2>/dev/null | awk 'NR==2{print $4}')
+    [ "${_free:-0}" -gt "$_need" ] || { echo "$1: sem espaco livre para a copia de seguranca (${_free:-?} KB livres, precisa $_need KB)"; return 1; }
+    MIG_NOVO=$(mktemp "$_p.XXXXXX") || return 1
+    if "$SQL" -bail -cmd ".timeout 4000" -readonly "$DB" ".backup '$MIG_NOVO'" && [ "$("$SQL" -readonly "$MIG_NOVO" 'pragma quick_check')" = ok ]; then
+        MIG_BAK=$MIG_NOVO; return 0
+    fi
+    rm -f "$MIG_NOVO"; MIG_NOVO=; return 1
+}
+# copia nova apagada so se o banco continuar integro (migracao recusada inteira); banco com erro fica com a copia
+mig_falhou() {
+    [ -n "$MIG_NOVO" ] && [ "$("$SQL" -readonly "$DB" 'pragma quick_check' 2>/dev/null)" = ok ] && rm -f "$MIG_NOVO"
+    MIG_NOVO=; MIG_BAK=
+}
+# na partida: limpa copias vazias e repetidas de versoes antigas (mantem a mais nova de cada tipo)
+if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ]; then
+    for _t in bddi_v2 bddi_v3c b7000vx tynder gate60 grindco sem_presets_nam lowcut15; do
+        _p="$DB.antes_$_t"
+        for _f in "$_p".*; do [ -f "$_f" ] && [ ! -s "$_f" ] && rm -f "$_f"; done
+        _k=$(ls -t "$_p".* 2>/dev/null | head -n 1)
+        for _f in "$_p".*; do [ -f "$_f" ] && [ "$_f" != "$_k" ] && rm -f "$_f"; done
+    done
+fi
 # Migracao do BDDI na partida, antes de abrir o Evil, inclusive sem modelos NAM.
 # A marca faz parte da transacao e acompanha restauracoes do proprio banco.
+# v15/v11: o botao do antigo MID Q virou LOW CUT. [v11 rev3] Quem vem de versao com o NAM PRO antigo (sem a marca):
+# TODO MID Q dos presets e dos rigs do NAM A2 PRO vira 0 (= LOW CUT desligado), senao o valor antigo viraria um corte de
+# grave que ninguem escolheu. Uma vez so, com copia de seguranca ANTES; sem copia nao mexe (tenta na proxima partida).
+LCF=/media/az01-internal/Evil/mx5mod_lowcut15
+if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ ! -f "$LCF" ] && [ -f "$DB" ] && [ -x "$SQL" ]; then
+    cat > $T.lcq <<'EOF_LCQ'
+select (select count(*) from blocks where type = '8-BIT CRUSH' and ifnull(json_extract(content, '$.data."8-Bit Crush".children.Q.value'), 0) <> 0)
+     + (select count(*) from rigs where ifnull(json_extract(content, '$.data.Patch.children."8-Bit Crush".children.Q.value'), 0) <> 0)
+     + (select count(*) from rigs where ifnull(json_extract(content, '$.data.Patch.children."8-Bit Crush 2".children.Q.value'), 0) <> 0);
+EOF_LCQ
+    cat > $T.lcu <<'EOF_LCU'
+begin;
+update blocks set content = json_set(content, '$.data."8-Bit Crush".children.Q.value', 0) where type = '8-BIT CRUSH' and ifnull(json_extract(content, '$.data."8-Bit Crush".children.Q.value'), 0) <> 0;
+update rigs set content = json_set(content, '$.data.Patch.children."8-Bit Crush".children.Q.value', 0) where ifnull(json_extract(content, '$.data.Patch.children."8-Bit Crush".children.Q.value'), 0) <> 0;
+update rigs set content = json_set(content, '$.data.Patch.children."8-Bit Crush 2".children.Q.value', 0) where ifnull(json_extract(content, '$.data.Patch.children."8-Bit Crush 2".children.Q.value'), 0) <> 0;
+commit;
+EOF_LCU
+    _n=$("$SQL" -readonly "$DB" < $T.lcq)
+    if [ "$_n" = 0 ]; then
+        touch "$LCF"
+    elif [ -n "$_n" ] && mig_backup lowcut15 && "$SQL" -bail -cmd ".timeout 4000" "$DB" < $T.lcu; then
+        touch "$LCF"; echo "v11: MID Q antigo virou LOW CUT desligado em $_n presets/rigs, backup em $MIG_BAK"
+    else
+        mig_falhou; echo "v11: troca MID Q -> LOW CUT pendente"
+    fi
+    rm -f $T.lcq $T.lcu
+fi
+# v16: presets por modelo do NAM nao existem mais (o knob MODEL escolhe pelo nome). Uma vez so, com copia:
+# saem os "NNN - ..." do 8-Bit Crush (NAM A2 Pro) criados pelas versoes antigas e os de fabrica do Ring Mod (NAM LITE).
+# [v11b] (parecer do Codex 12/12) so sai preset com o conteudo EXATO do que o mod criava (modelo e Q a parte) e os 4 de
+# fabrica do Ring Mod com o conteudo de fabrica. Preset do usuario com nome parecido ou valores mexidos fica.
+PRF=/media/az01-internal/Evil/mx5mod_sem_presets16
+if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ ! -f "$PRF" ] && [ -f "$DB" ] && [ -x "$SQL" ]; then
+    cat > $T.prw <<'EOF_PRW'
+(type = '8-BIT CRUSH' and (name glob '[0-9][0-9][0-9] - *' and json_set(content, '$.data."8-Bit Crush".children.Resampling.value', 0.003, '$.data."8-Bit Crush".children.Q.value', 0) = json('{"data":{"8-Bit Crush":{"childorder":["Freq","Q","Drive","FXOut","Mix","ThresholdExp","ThresholdComp","Resampling","AntiAliasing","Mode","BitGainScale","Bit1","Bit2","Bit3","Bit4","Bit5","Bit6","Bit7","Bit8"],"children":{"AntiAliasing":{"type":0,"value":50},"Bit1":{"string":"Thru","type":4},"Bit2":{"string":"Thru","type":4},"Bit3":{"string":"Thru","type":4},"Bit4":{"string":"Thru","type":4},"Bit5":{"string":"Thru","type":4},"Bit6":{"string":"Thru","type":4},"Bit7":{"string":"Thru","type":4},"Bit8":{"string":"Thru","type":4},"BitGainScale":{"type":0,"value":50},"Drive":{"type":0,"value":6},"FXOut":{"type":0,"value":-12},"Freq":{"type":0,"value":500},"Mix":{"type":0,"value":100},"Mode":{"string":"A","type":4},"Q":{"type":0,"value":0},"Resampling":{"type":0,"value":0.003},"ThresholdComp":{"type":0,"value":-15},"ThresholdExp":{"type":0,"value":-30}}}},"info":{"version":"1.0.9"}}'))) or (type = 'RING MOD' and ((name = 'BRIGHT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":20},"Rate":{"type":0,"value":1428},"Tone":{"type":0,"value":100}}}},"info":{"version":"1.0.9"}}')) or (name = 'HEAVY' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":75},"Rate":{"type":0,"value":694},"Tone":{"type":0,"value":70}}}},"info":{"version":"1.0.9"}}')) or (name = 'MEDIUM' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":35},"Rate":{"type":0,"value":722},"Tone":{"type":0,"value":60}}}},"info":{"version":"1.0.9"}}')) or (name = 'SOFT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":50},"Rate":{"type":0,"value":200},"Tone":{"type":0,"value":30}}}},"info":{"version":"1.0.9"}}'))))
+EOF_PRW
+    _w=$(cat $T.prw)
+    if [ "$("$SQL" -readonly "$DB" "select count(*) from blocks where $_w")" = 0 ]; then
+        touch "$PRF"
+    elif mig_backup sem_presets_nam &&
+        "$SQL" -bail -cmd ".timeout 4000" "$DB" "delete from blocks where $_w"; then
+        touch "$PRF"; echo "v16: presets por modelo do NAM removidos, backup em $MIG_BAK"
+    else
+        mig_falhou; echo "v16: remover presets do NAM pendente"
+    fi
+    rm -f $T.prw
+fi
 BDDI_SQL=/usr/Evil/Scripts/bddi_presets.sql
 if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ] && [ -r "$BDDI_SQL" ] && [ -x "$SQL" ]; then
     if [ "$("$SQL" -readonly "$DB" "select count(*) from settings where id='16ba024c-3b28-479c-a994-2a08faf29465'")" = 0 ]; then
-        bddi_backup=$(mktemp "$DB.antes_bddi_v2.XXXXXX") &&
-        "$SQL" -bail -cmd ".timeout 4000" -readonly "$DB" ".backup '$bddi_backup'" &&
-        [ "$("$SQL" -readonly "$bddi_backup" 'pragma quick_check')" = ok ] &&
+        mig_backup bddi_v2 &&
         "$SQL" -bail -cmd ".timeout 4000" "$DB" < "$BDDI_SQL" &&
-        echo "BDDI v2: banco migrado, backup em $bddi_backup" ||
-        echo "BDDI v2: migracao pendente, conferir o backup e o banco"
+        echo "BDDI v2: banco migrado, backup em $MIG_BAK" ||
+        { mig_falhou; echo "BDDI v2: migracao pendente, conferir o backup e o banco"; }
     fi
 fi
 # Banco V3C com marca propria, inclusive em aparelhos que ja receberam o V2.
 BDDI_V3C_SQL=/usr/Evil/Scripts/bddi_v3c_presets.sql
 if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ] && [ -r "$BDDI_V3C_SQL" ] && [ -x "$SQL" ]; then
     if [ "$("$SQL" -readonly "$DB" "select count(*) from settings where id='dfc55b08-fd87-5d8b-9709-efc480622812'")" = 0 ]; then
-        bddi_v3c_backup=$(mktemp "$DB.antes_bddi_v3c.XXXXXX") &&
-        "$SQL" -bail -cmd ".timeout 4000" -readonly "$DB" ".backup '$bddi_v3c_backup'" &&
-        [ "$("$SQL" -readonly "$bddi_v3c_backup" 'pragma quick_check')" = ok ] &&
+        mig_backup bddi_v3c &&
         "$SQL" -bail -cmd ".timeout 4000" "$DB" < "$BDDI_V3C_SQL" &&
-        echo "BDDI V3C: banco migrado, backup em $bddi_v3c_backup" ||
-        echo "BDDI V3C: migracao pendente, conferir o backup e o banco"
+        echo "BDDI V3C: banco migrado, backup em $MIG_BAK" ||
+        { mig_falhou; echo "BDDI V3C: migracao pendente, conferir o backup e o banco"; }
     fi
 fi
 # B Dist 7000 vX: banco metal (12 presets); troca so os presets antigos do mod iguais ao original. Uma vez so.
 BVX_SQL=/usr/Evil/Scripts/b7000vx_presets.sql
 if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ] && [ -r "$BVX_SQL" ] && [ -x "$SQL" ]; then
     if [ "$("$SQL" -readonly "$DB" "select count(*) from settings where id='da7cd71a-e884-5c7a-a73d-4f0c06af7f88'")" = 0 ]; then
-        bvx_backup=$(mktemp "$DB.antes_b7000vx.XXXXXX") &&
-        "$SQL" -bail -cmd ".timeout 4000" -readonly "$DB" ".backup '$bvx_backup'" &&
-        [ "$("$SQL" -readonly "$bvx_backup" 'pragma quick_check')" = ok ] &&
+        mig_backup b7000vx &&
         "$SQL" -bail -cmd ".timeout 4000" "$DB" < "$BVX_SQL" &&
-        echo "B Dist 7000 vX: banco migrado, backup em $bvx_backup" ||
-        echo "B Dist 7000 vX: migracao pendente, conferir o backup e o banco"
+        echo "B Dist 7000 vX: banco migrado, backup em $MIG_BAK" ||
+        { mig_falhou; echo "B Dist 7000 vX: migracao pendente, conferir o backup e o banco"; }
+    fi
+fi
+# [v11] Tynder (antes Grind CO): banco metal moderno (8 presets TY 01-08, mesmo volume). Uma vez so; nao mexe em preset do usuario.
+GCO_SQL=/usr/Evil/Scripts/tynder_presets.sql
+if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ] && [ -r "$GCO_SQL" ] && [ -x "$SQL" ]; then
+    if [ "$("$SQL" -readonly "$DB" "select count(*) from settings where id='258a6a52-175a-50a3-ab3c-dab5a6d00adb'")" = 0 ]; then
+        mig_backup tynder &&
+        "$SQL" -bail -cmd ".timeout 4000" "$DB" < "$GCO_SQL" &&
+        echo "Tynder: banco instalado, backup em $MIG_BAK" ||
+        { mig_falhou; echo "Tynder: instalacao pendente, conferir o backup e o banco"; }
+    fi
+    # [v12] renomeia os presets "GC 01-08" do banco da v11 para "TY 01-08" (so os 8 do mod, pelo id)
+    # v11: presets do banco com nome antigo (GC 01 / TY 01) ganham os nomes novos; preset renomeado pelo usuario fica como esta
+    if [ "$("$SQL" -readonly "$DB" "select count(*) from blocks where type='ANXIETY OD' and (name glob 'GC [0-9][0-9]' or name glob 'TY [0-9][0-9]') and id in ('7a036357-3987-5cb6-9081-a50697c4af32','b3926a8b-fc47-530c-9041-dc1b73531222','aa714b52-24e1-542c-b603-7dec004dcc7c','a17774bf-7122-505a-b7af-d50d806ab0d0','a62ece43-e02b-5d02-a6ca-57553478fcd8','51fae8c4-3ac3-5ae7-96c6-c34c26dca4b7','aa668f31-6100-59e3-bb3c-a1df039a22b4','763b2ca6-b13b-5c7c-9ef3-a791b0572284')")" != 0 ]; then
+        "$SQL" -bail -cmd ".timeout 4000" "$DB" "update blocks set name=case id when '7a036357-3987-5cb6-9081-a50697c4af32' then 'TY 01 Iron Tight' when 'b3926a8b-fc47-530c-9041-dc1b73531222' then 'TY 02 Wall of Grind' when 'aa714b52-24e1-542c-b603-7dec004dcc7c' then 'TY 03 Razor Clank' when 'a17774bf-7122-505a-b7af-d50d806ab0d0' then 'TY 04 Molten Core' when 'a62ece43-e02b-5d02-a6ca-57553478fcd8' then 'TY 05 Rusted Edge' when '51fae8c4-3ac3-5ae7-96c6-c34c26dca4b7' then 'TY 06 Low Snarl' when 'aa668f31-6100-59e3-bb3c-a1df039a22b4' then 'TY 07 Steel Bite' when '763b2ca6-b13b-5c7c-9ef3-a791b0572284' then 'TY 08 Black Tar' else name end where type='ANXIETY OD' and (name glob 'GC [0-9][0-9]' or name glob 'TY [0-9][0-9]') and id in ('7a036357-3987-5cb6-9081-a50697c4af32','b3926a8b-fc47-530c-9041-dc1b73531222','aa714b52-24e1-542c-b603-7dec004dcc7c','a17774bf-7122-505a-b7af-d50d806ab0d0','a62ece43-e02b-5d02-a6ca-57553478fcd8','51fae8c4-3ac3-5ae7-96c6-c34c26dca4b7','aa668f31-6100-59e3-bb3c-a1df039a22b4','763b2ca6-b13b-5c7c-9ef3-a791b0572284')" &&
+        echo "Tynder: presets renomeados (nomes novos)" || echo "Tynder: renomear presets falhou"
     fi
 fi
 # v9.6: gate do NAM -60 dB. Migracao unica dos rigs/presets ajustados a mao (ver gate60.sql), antes de abrir o Evil.
 GATE_SQL=/usr/Evil/Scripts/gate60.sql
 if [ "$MODE" = boot ] && [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -f "$DB" ] && [ -r "$GATE_SQL" ] && [ -x "$SQL" ]; then
     if [ "$("$SQL" -readonly "$DB" "select count(*) from settings where id='7b0f6a52-96c1-4c1e-9b1a-6a3e6f0c9a60'")" = 0 ]; then
-        gate_backup=$(mktemp "$DB.antes_gate60.XXXXXX") &&
-        "$SQL" -bail -cmd ".timeout 4000" -readonly "$DB" ".backup '$gate_backup'" &&
-        [ "$("$SQL" -readonly "$gate_backup" 'pragma quick_check')" = ok ] &&
+        mig_backup gate60 &&
         "$SQL" -bail -cmd ".timeout 4000" "$DB" < "$GATE_SQL" &&
-        echo "gate60: rigs migrados, backup em $gate_backup" ||
-        echo "gate60: migracao pendente, conferir o backup e o banco"
+        echo "gate60: rigs migrados, backup em $MIG_BAK" ||
+        { mig_falhou; echo "gate60: migracao pendente, conferir o backup e o banco"; }
     fi
+fi
+# v11: cria a pasta NAM no drive se faltar e completa so o que falta (nunca apaga nem sobrescreve nada)
+if [ "${NAM_SYNC_DRY:-0}" != 1 ] && [ -z "${NAM_SYNC_DIR:-}" ] && grep -q " ${NAM%/NAM} " /proc/mounts 2>/dev/null; then
+	[ -d "$NAM" ] || { mkdir -p "$NAM" && echo "pasta NAM criada"; }
+	[ -d "$NAM" ] && [ ! -e "$NAM/LEIA-ME_NAM.txt" ] && {
+		printf '%s\r\n' "MX5 VENENO - pasta NAM" "" \
+		"Coloque aqui os modelos .nam (ate 101). Ao ligar o MX5 ou ao sair da transferencia USB eles sao numerados" \
+		"(NNN - nome.nam) e aparecem pelo nome no knob MODEL do NAM A2 Pro e do NAM LITE. Modelo com defeito vai para _com_defeito." \
+		"Relatorio da ultima sincronizacao: nam_sync_relatorio.txt" "" \
+		"Opcoes (crie o arquivo de texto com este nome):" \
+		"  nam_sync_off.txt      desliga a sincronizacao" \
+		"  nam_restart_off.txt   nao reinicia o aplicativo depois de sincronizar" \
+		"  nam_config.txt        linha quality=switch|auto|full|lite" "" \
+		"Place your .nam models here (up to 101). They are numbered and shown by name on the MODEL knob of NAM A2 Pro and NAM LITE" \
+		"when the MX5 starts or leaves USB transfer. Report: nam_sync_relatorio.txt." > "$NAM/LEIA-ME_NAM.txt" 2>/dev/null && sync
+	}
 fi
 [ -d "$NAM" ] && [ -f "$DB" ] && [ -x "$SQL" ] || { echo "nada a fazer (sem pasta NAM, banco ou sqlite)"; exit 0; }
 [ -e "$NAM/nam_sync_off.txt" ] && { echo "desligado por nam_sync_off.txt"; exit 0; }
@@ -281,37 +388,45 @@ update rigs set content = json_set(content, (select p from fix f where f.id = ri
 update rigs set content = json_set(content, (select p from fix f where f.id = rigs.id and f.k = 2 and f.np is not null), (select (np + 3) / 1000.0 from fix f where f.id = rigs.id and f.k = 2 and f.np is not null)) where id in (select id from fix where k = 2 and np is not null);
 update rigs set content = json_set(content, (select p from fix f where f.id = rigs.id and f.k = 3 and f.np is not null), (select (np + 3) / 1000.0 from fix f where f.id = rigs.id and f.k = 3 and f.np is not null)) where id in (select id from fix where k = 3 and np is not null);
 update rigs set content = json_set(content, (select p from fix f where f.id = rigs.id and f.k = 4 and f.np is not null), (select (np + 3) / 1000.0 from fix f where f.id = rigs.id and f.k = 4 and f.np is not null)) where id in (select id from fix where k = 4 and np is not null);
-insert into log select 'preset removido: ' || name from blocks where type = '8-BIT CRUSH'
-	and name glob '[0-9][0-9][0-9] - *' and name not in (select name from want);
-delete from blocks where type = '8-BIT CRUSH'
-	and name glob '[0-9][0-9][0-9] - *' and name not in (select name from want);
+-- [v11 rev4] NAM LITE (Ring Mod): o modelo e o Rate em Hz (200 = modelo 0). Mesma correcao de posicao do NAM A2 Pro.
+create temp table fixl as
+	select r.id id, r.name rn, j.fullkey p, o.name mn, o.pos op, w.pos np,
+		row_number() over (partition by r.id order by j.fullkey) k
+	from rigs r, json_tree(r.content) j
+	join old o on o.pos = cast(j.atom + 0.5 as integer) - 200
+	left join want w on w.name = o.name
+	where (select ok from st) and json_valid(r.content) and j.key = 'value' and j.type in ('integer', 'real')
+		and j.path glob '$.data.Patch.children."Ring Mod*".children.Rate'
+		and (w.pos is null or w.pos != o.pos);
+insert into log select 'rig corrigido (NAM LITE): ' || rn || ': ' || mn || ' (modelo ' || op || ' -> ' || np || ')' from fixl where np is not null;
+insert into log select 'ATENCAO rig ' || rn || ' (NAM LITE) usa um modelo que saiu da pasta: ' || mn || ' (modelo ' || op || ')' from fixl where np is null;
+update rigs set content = json_set(content, (select p from fixl f where f.id = rigs.id and f.k = 1 and f.np is not null), (select 200 + np from fixl f where f.id = rigs.id and f.k = 1 and f.np is not null)) where id in (select id from fixl where k = 1 and np is not null);
+update rigs set content = json_set(content, (select p from fixl f where f.id = rigs.id and f.k = 2 and f.np is not null), (select 200 + np from fixl f where f.id = rigs.id and f.k = 2 and f.np is not null)) where id in (select id from fixl where k = 2 and np is not null);
 -- presets de fabrica do 8-Bit Crush nao servem para o NAM A2 Pro (so estes nomes; os do usuario ficam)
 insert into log select 'preset de fabrica do 8-Bit Crush removido: ' || name from blocks where type = '8-BIT CRUSH'
 	and name in ('+A DEFAULT','+B DEFAULT','+C DEFAULT','+D DEFAULT','+E DEFAULT','+F DEFAULT','+G DEFAULT','+H DEFAULT','+I DEFAULT','+RECTIFY DEFAULT','REPOSSESED','RESAMPLE 1','RESAMPLE 2','RESO CRUSH');
 delete from blocks where type = '8-BIT CRUSH'
 	and name in ('+A DEFAULT','+B DEFAULT','+C DEFAULT','+D DEFAULT','+E DEFAULT','+F DEFAULT','+G DEFAULT','+H DEFAULT','+I DEFAULT','+RECTIFY DEFAULT','REPOSSESED','RESAMPLE 1','RESAMPLE 2','RESO CRUSH');
+-- v16: Ring Mod virou NAM LITE; os presets de fabrica dele nao servem (so estes nomes; os do usuario ficam)
+insert into log select 'preset de fabrica do Ring Mod removido: ' || name from blocks where type = 'RING MOD'
+	and ((name = 'BRIGHT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":20},"Rate":{"type":0,"value":1428},"Tone":{"type":0,"value":100}}}},"info":{"version":"1.0.9"}}')) or (name = 'HEAVY' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":75},"Rate":{"type":0,"value":694},"Tone":{"type":0,"value":70}}}},"info":{"version":"1.0.9"}}')) or (name = 'MEDIUM' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":35},"Rate":{"type":0,"value":722},"Tone":{"type":0,"value":60}}}},"info":{"version":"1.0.9"}}')) or (name = 'SOFT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":50},"Rate":{"type":0,"value":200},"Tone":{"type":0,"value":30}}}},"info":{"version":"1.0.9"}}')));
+delete from blocks where type = 'RING MOD' and ((name = 'BRIGHT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":20},"Rate":{"type":0,"value":1428},"Tone":{"type":0,"value":100}}}},"info":{"version":"1.0.9"}}')) or (name = 'HEAVY' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":75},"Rate":{"type":0,"value":694},"Tone":{"type":0,"value":70}}}},"info":{"version":"1.0.9"}}')) or (name = 'MEDIUM' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":35},"Rate":{"type":0,"value":722},"Tone":{"type":0,"value":60}}}},"info":{"version":"1.0.9"}}')) or (name = 'SOFT' and json(content) = json('{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":50},"Rate":{"type":0,"value":200},"Tone":{"type":0,"value":30}}}},"info":{"version":"1.0.9"}}')));
+-- v16: sem preset o Evil insere o pedal com os valores de fabrica (NAM A2 PRO com OUTPUT +12 dB e EQ torto; os dois no
+-- ultimo modelo). Cada um ganha um "+DEFAULT" neutro (modelo 0, 0 dB, EQ plano, LOW CUT off), so leitura.
+create temp table dflt(ty text, ct text);
+insert into dflt values ('8-BIT CRUSH', '{"data":{"8-Bit Crush":{"childorder":["Freq","Q","Drive","FXOut","Mix","ThresholdExp","ThresholdComp","Resampling","AntiAliasing","Mode","BitGainScale","Bit1","Bit2","Bit3","Bit4","Bit5","Bit6","Bit7","Bit8"],"children":{"AntiAliasing":{"type":0,"value":50},"Bit1":{"string":"Thru","type":4},"Bit2":{"string":"Thru","type":4},"Bit3":{"string":"Thru","type":4},"Bit4":{"string":"Thru","type":4},"Bit5":{"string":"Thru","type":4},"Bit6":{"string":"Thru","type":4},"Bit7":{"string":"Thru","type":4},"Bit8":{"string":"Thru","type":4},"BitGainScale":{"type":0,"value":50},"Drive":{"type":0,"value":6},"FXOut":{"type":0,"value":-12},"Freq":{"type":0,"value":500},"Mix":{"type":0,"value":100},"Mode":{"string":"A","type":4},"Q":{"type":0,"value":0},"Resampling":{"type":0,"value":0.003},"ThresholdComp":{"type":0,"value":-15},"ThresholdExp":{"type":0,"value":-30}}}},"info":{"version":"1.0.9"}}'),
+	('RING MOD', '{"data":{"Ring Mod":{"childorder":["Rate","Mix","Tone"],"children":{"Mix":{"type":0,"value":50},"Rate":{"type":0,"value":200},"Tone":{"type":0,"value":50}}}},"info":{"version":"1.0.9"}}');
+insert into log select '+DEFAULT neutro atualizado: ' || b.type from blocks b join dflt d on d.ty = b.type where b.name = '+DEFAULT' and b.content <> d.ct;
+delete from blocks where name = '+DEFAULT' and type in (select ty from dflt) and content <> (select ct from dflt where ty = blocks.type);
+insert into log select '+DEFAULT neutro criado: ' || ty from dflt where ty not in (select type from blocks where name = '+DEFAULT');
+insert into blocks (id, type, name, content, is_readonly)
+	select case ty when '8-BIT CRUSH' then '6e0a5d16-0001-4a16-a016-000000000001' else '6e0a5d16-0002-4a16-a016-000000000002' end, ty, '+DEFAULT', ct, 1
+	from dflt where ty not in (select type from blocks where name = '+DEFAULT');
 -- a v7 guardava os presets do NAM no Anxiety OD; na v8 ele voltou a ser o pedal original
 insert into log select 'preset antigo do Anxiety OD (NAM da v7) removido: ' || name from blocks where type = 'ANXIETY OD'
 	and name glob '[0-9][0-9][0-9] - *' and name in (select name from want);
 delete from blocks where type = 'ANXIETY OD' and name glob '[0-9][0-9][0-9] - *' and name in (select name from want);
-insert into log select 'posicao mudou: ' || b.name || ' -> modelo ' || w.pos from blocks b join want w on w.name = b.name
-	where b.type = '8-BIT CRUSH' and json_valid(b.content)
-	and abs(ifnull(json_extract(b.content, '$.data."8-Bit Crush".children.Resampling.value'), -9) * 1000 - w.pos - 3) > 0.5;
-update blocks set content = json_set(content, '$.data."8-Bit Crush".children.Resampling.value',
-		(select (pos + 3) / 1000.0 from want w where w.name = blocks.name))
-	where type = '8-BIT CRUSH' and json_valid(content) and name in (select name from want)
-	and abs(ifnull(json_extract(content, '$.data."8-Bit Crush".children.Resampling.value'), -9) * 1000
-		- 3 - (select pos from want w where w.name = blocks.name)) > 0.5;
-insert into log select 'novo preset: ' || name || ' (modelo ' || pos || ')' from want
-	where name not in (select name from blocks where type = '8-BIT CRUSH');
-insert into blocks (id, type, name, content, is_readonly)
-	select lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-a'
-		|| substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6))), '8-BIT CRUSH', name,
-		'{"data":{"8-Bit Crush":{"childorder":["Freq","Q","Drive","FXOut","Mix","ThresholdExp","ThresholdComp","Resampling","AntiAliasing","Mode","BitGainScale","Bit1","Bit2","Bit3","Bit4","Bit5","Bit6","Bit7","Bit8"],"children":{'
-		|| '"AntiAliasing":{"type":0,"value":50},"Bit1":{"string":"Thru","type":4},"Bit2":{"string":"Thru","type":4},"Bit3":{"string":"Thru","type":4},"Bit4":{"string":"Thru","type":4},"Bit5":{"string":"Thru","type":4},"Bit6":{"string":"Thru","type":4},"Bit7":{"string":"Thru","type":4},"Bit8":{"string":"Thru","type":4},'
-		|| '"BitGainScale":{"type":0,"value":50},"Drive":{"type":0,"value":6},"FXOut":{"type":0,"value":-12},"Freq":{"type":0,"value":500},"Mix":{"type":0,"value":100},"Mode":{"string":"A","type":4},"Q":{"type":0,"value":50},'
-		|| '"Resampling":{"type":0,"value":' || ((pos + 3) / 1000.0) || '},"ThresholdComp":{"type":0,"value":-15},"ThresholdExp":{"type":0,"value":-30}}}},"info":{"version":"1.0.9"}}', 0
-	from want where name not in (select name from blocks where type = '8-BIT CRUSH');
+-- v16: sem presets por modelo (posicao mudou / novo preset sairam; ver passo 4 no topo)
 -- v9.1: o Drop Starcz mora no Panner; saem os presets de fabrica do Panner e entram os do Drop Starcz
 insert into log select 'preset de fabrica do Panner removido: ' || name from blocks where type = 'PANNER' and name in ('+DEFAULT','MACHINE','PING PONG','STEREO FAKE','VIBRO');
 delete from blocks where type = 'PANNER' and name in ('+DEFAULT','MACHINE','PING PONG','STEREO FAKE','VIBRO');
